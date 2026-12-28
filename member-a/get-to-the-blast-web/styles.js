@@ -1,0 +1,36 @@
+// 스타일 표. 그림체와 시점은 모두 여기 숫자로 정한다. 새 스타일은 한 항목을 더하면 된다.
+// px: 화면 픽셀 하나의 크기 / cam: 시점 / pal: 색 제한(없으면 levels 단계로만 줄임)
+const $ = id => document.getElementById(id);
+const STYLES = [
+  { id:'flat', name:'원본 컷아웃', view:'평면', note:'굵은 선, 납작한 색' },
+  { id:'gothic', name:'고딕 야경', view:'낮은 정면', note:'남색과 자홍, 거대한 배경', px:4, dither:.10, edge:.35, vig:.35, outline:'#f0b8c8', body:'#54508c', lift:.06,
+    pal:['#07060f','#100e22','#1b1938','#2a2752','#3c3a70','#57558f','#7d7fb4','#b9bcdc','#3a1038','#6a1a50','#a42a68','#e0508c','#ffa0b4','#5a2a28','#a04a34','#e07a48','#6e5c1e','#b89a30','#f4dc6a','#fff4d0','#2e7a78','#58c8b8','#7a48b0','#3f8fd0'],
+    A:{ fov:32, yaw:0, pitch:39, floor:.062, see:[[0,2.7,-6]] }, B:{ fov:26, yaw:0, pitch:5 },
+    sky:['#0c0b1c','#2b2150'], amb:['#8a86d8', .78], sun:['#ffb0a0', .75, [-3, 6, 5]], tile:['#4a4066','#574a74'], tileK:'slab', high:'#c8406c', base:'#241f40', house:['#a04a5c','#6b5aa0','#b07848','#5a7fa8'], houseTop:'#f0c878',
+    soil:[['#6b4a6e','#523858','#221a38'],['#3f4f86','#30406e','#181c3c'],['#a03050','#7c2444','#380f2c']], ore:'#f4dc6a', hard:'#8a8cb0', plank:'#4c3560', wall:'#352a58', ui:['#120f24','#f3e2d4','#8d5a86','#e8547c','#f4dc6a','#241c40'] },
+  { id:'ruin', name:'이끼 낀 폐허', view:'낮은 원근', note:'먼 곳은 흐리게, 풀과 반딧불', px:4, levels:20, dither:.05, edge:.55, vig:.25, blur:1, outline:'#e8f0c0', body:'#4a4a78',
+    A:{ fov:56, yaw:0, pitch:37, floor:.062, see:[[0,1.7,-3.4]] }, B:{ fov:52, yaw:0, pitch:13 },
+    sky:['#123c48','#3a1440'], amb:['#8ab8b8', .72], sun:['#e8ffd8', .62, [5, 7, 3]], tile:['#6f7a7c','#5f7376'], tileK:'cobble', high:'#e8a050', base:'#2a2c38', house:['#b0a48c','#8a9a94','#a8745c','#7d8a6c'], houseTop:'#dfe0c0',
+    soil:[['#6d6a58','#575a4e','#24282a'],['#4e6a70','#3e585e','#182a30'],['#7c4450','#643844','#2c1624']], ore:'#ffd060', hard:'#a8b0b0', plank:'#6a4a3a', wall:'#4c4a50', grass:['#3f8a3c','#8cc83c','#1f5a44'], ui:['#16272c','#e6efd6','#5f8c80','#ff9a5c','#ffd868','#213a3e'] },
+  { id:'torch', name:'횃불 신전', view:'대칭 부감', note:'어둠 속 네 개의 횃불', px:3, levels:18, dither:.09, edge:.4, vig:.6, outline:'#ffe9a8', body:'#4c4770',
+    A:{ fov:34, yaw:0, pitch:46, floor:.075, see:[[-3.2,1.2,-3.5],[3.2,1.2,-3.5]] }, B:{ fov:34, yaw:0, pitch:12 },
+    sky:['#000000','#050507'], amb:['#7078a0', .42], sun:['#8890b0', .22, [0, 8, 4]], torch:1, tile:['#a8a884','#98997a'], tileK:'slab', high:'#ff9a3c', base:'#1c1e26', house:['#a49c84','#7c8478','#9c7858','#6c7488'], houseTop:'#e8e4b8',
+    soil:[['#8c8468','#746e58','#1c1b18'],['#66708c','#525c78','#14161e'],['#9c5038','#7c3e2e','#200c08']], ore:'#ffd23c', hard:'#b8bcc8', plank:'#4a4438', wall:'#3c3e48', ui:['#0c0c10','#f4ecc8','#77715a','#ff6a5c','#ffd23c','#1d1c1f'] },
+  { id:'diorama', name:'기울인 디오라마', view:'비스듬한 부감', note:'손에 든 모형, 눈과 사암', px:3, levels:26, dither:.03, edge:.75, vig:.12, outline:'#1a1420', body:'#45466e', solid:1, shadow:1, snow:1,
+    A:{ ortho:1, yaw:-15, pitch:52, roll:-4, see:[[0,1.7,-3.4],[-3.4,.4,3],[3.4,.4,3]] }, B:{ ortho:1, yaw:-15, pitch:20, roll:-3 },
+    sky:['#33262b','#33262b'], amb:['#c8d4ec', .66], sun:['#fff0d8', .62, [-4, 8, 4]], tile:['#c8d2d6','#b8c6ce'], tileK:'snow', high:'#ffb45c', base:'#9aa8b4', house:['#b88a5c','#c8a070','#8c8478','#a8684c'], houseTop:'#eef4f4',
+    soil:[['#b08c60','#987650','#4c3a30'],['#8c98a4','#788692','#38404a'],['#c85c3c','#a84a34','#4a1e1c']], ore:'#ffd23c', hard:'#5c6068', plank:'#8c6844', wall:'#a88458', ui:['#2b2024','#f6eee2','#a88868','#ff8a5c','#ffd06a','#3d2f32'] },
+  { id:'ember', name:'잔불 격자', view:'전술 부감', note:'검은 바닥, 빛나는 칸', px:3, levels:22, dither:.04, edge:.3, vig:.5, glow:1, outline:'#c8c8d8', body:'#3c3c60',
+    A:{ fov:30, yaw:0, pitch:58 }, B:{ fov:30, yaw:0, pitch:16 },
+    sky:['#040608','#0a0c10'], amb:['#a0a8c0', .62], sun:['#d0d8f0', .38, [2, 9, 2]], tile:['#33343c','#2b2c34'], tileK:'plate', high:'#ff9a2c', base:'#16171c', house:['#565864','#484a56','#646068','#50545e'], houseTop:'#8c90a0',
+    soil:[['#4a4648','#3c393c','#121114'],['#383e4c','#2e3340','#0d0f14'],['#58302a','#482620','#180a08']], ore:'#ffa02c', hard:'#8c8e9c', plank:'#2c2d34', wall:'#3a3b44', ui:['#050507','#ffffff','#ffffff','#ff9a3c','#ffc86a','#16161a'] },
+  { id:'toy', name:'16색 장난감', view:'흔들리는 모형', note:'아주 큰 픽셀, 16색', px:6, dither:.0, edge:0, vig:0, outline:'#000000', body:'#1d2b53', solid:1, sway:1,
+    pal:['#000000','#1d2b53','#7e2553','#008751','#ab5236','#5f574f','#c2c3c7','#fff1e8','#ff004d','#ffa300','#ffec27','#00e436','#29adff','#83769c','#ff77a8','#ffccaa'],
+    A:{ fov:32, yaw:-14, pitch:44 }, B:{ fov:30, yaw:-10, pitch:14 },
+    sky:['#000000','#000000'], amb:['#ffffff', .82], sun:['#ffffff', .3, [-3, 8, 5]], tile:['#5f574f','#7a6e62'], tileK:'plank', high:'#ffa300', base:'#1d2b53', house:['#ab5236','#83769c','#ff77a8','#c2c3c7'], houseTop:'#fff1e8',
+    soil:[['#ab5236','#8c4430','#40201c'],['#83769c','#6c6088','#1d2b53'],['#ff004d','#c00848','#7e2553']], ore:'#ffec27', hard:'#c2c3c7', plank:'#ab5236', wall:'#7e2553', ui:['#000000','#fff1e8','#83769c','#ff004d','#ffec27','#1d2b53'] },
+  { id:'iso', name:'아이소 블록', view:'아이소메트릭', note:'흙과 잔디 블록, 흰 외곽선', px:3, levels:16, dither:.02, edge:.5, vig:.2, outline:'#ffffff', body:'#46507c', shadow:1,
+    A:{ ortho:1, yaw:45, pitch:36, floor:.07, see:[[-2.5,1.6,-3]] }, B:{ ortho:1, yaw:26, pitch:22 },
+    sky:['#160e0c','#1c1210'], amb:['#d8d0e8', .72], sun:['#fff4d8', .52, [6, 9, 2]], tile:['#a86450','#98584a'], tileK:'dirt', high:'#f0c040', base:'#5a3644', house:['#7a5668','#8c6a5c','#6c6a88','#94584c'], houseTop:'#7cc83c',
+    soil:[['#a05c48','#884c40','#3a2028'],['#6e5a78','#5c4a68','#281e34'],['#b04038','#90342f','#3c1418']], ore:'#ffd23c', hard:'#a8a0b0', plank:'#5a3644', wall:'#6c4450', grass:['#6cb030','#a8e048','#3c7c30'], ui:['#0b0a0a','#ffffff','#ffffff','#ee4b2b','#a8e048','#1d1a1a'] }
+];
