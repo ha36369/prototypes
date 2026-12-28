@@ -14,6 +14,11 @@ const folders = (dir) =>
     .filter((d) => d.isDirectory() && !/^[._]/.test(d.name) && !SKIP.has(d.name))
     .map((d) => d.name);
 
+// 게임 폴더에 이 이름으로 넣은 파일을 갤러리에 씁니다. 앞에 있는 것부터 찾습니다.
+const COVER = ["cover.png", "cover.jpg", "cover.jpeg", "cover.webp", "cover.gif"];
+const PREVIEW = ["preview.mp4", "preview.webm"];
+const pick = (path, names) => names.find((n) => existsSync(join(root, path, n)));
+
 const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -45,22 +50,32 @@ for (const member of folders(root)) {
     const clean = (s) => s.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const title = clean(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "") || escape(game);
     const note = clean(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "");
-    games.push({ member, path, title, note, updated: updatedAt(path) });
+    games.push({ member, path, title, note, updated: updatedAt(path), cover: pick(path, COVER), preview: pick(path, PREVIEW) });
     cpSync(join(root, path), join(dist, path), { recursive: true });
   }
 }
 games.sort((a, b) => b.updated.localeCompare(a.updated));
 
+// 대표 이미지가 없으면 제목으로 색을 정해 첫 글자 표지를 만듭니다.
+const hue = (s) => [...s].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 360, 7);
+
 const rows = games.map((g) => {
   const url = g.path.split("/").map(encodeURIComponent).join("/") + "/";
-  return `<li><a href="${url}" data-updated="${g.updated}">
-  <span class="title">${g.title}<b hidden>업데이트</b></span>
+  const v = `?v=${Date.parse(g.updated)}`;
+  const cover = g.cover
+    ? `<img src="${url}${g.cover}${v}" alt="" loading="lazy">`
+    : `<span class="made" style="--h:${hue(g.path)}">${[...g.title][0]}</span>`;
+  const video = g.preview ? `<video src="${url}${g.preview}${v}" muted loop playsinline preload="none"></video>` : "";
+  return `<li data-member="${escape(g.member)}"><a href="${url}" data-updated="${g.updated}">
+  <span class="cover">${cover}${video}<b hidden>업데이트</b></span>
+  <span class="title">${g.title}</span>
   <span class="note">${g.note}</span>
-  <span class="meta">${escape(g.member)} · <time datetime="${g.updated}">${g.updated.slice(0, 10)}</time></span>
+  <span class="meta">${escape(g.member.replace(/^member-/i, ""))} · <time datetime="${g.updated}">${g.updated.slice(0, 10)}</time></span>
 </a></li>`;
 }).join("\n");
 
 const page = readFileSync(join(root, "scripts", "list.html"), "utf8")
+  .replace("<!--COUNT-->", () => String(games.length))
   .replace("<!--GAMES-->", () => rows || "<li class=\"empty\">아직 게임이 없습니다. 폴더를 추가하고 push하세요.</li>");
 writeFileSync(join(dist, "index.html"), page);
 console.log(`게임 ${games.length}개 → dist/`);
