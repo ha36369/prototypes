@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>호명록 — 사건 선택</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1817;--panel:#172622;--paper:#eee9dc;--muted:#a8bdb1;--line:#3b5147;--gold:#dbb17a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#22372a 0%,var(--bg) 72%);color:var(--paper);font:15px/1.8 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}.skip{position:absolute;left:12px;top:-70px;background:var(--gold);color:#16231a;padding:8px 14px;z-index:10}.skip:focus{top:12px}.page{max-width:1080px;margin:0 auto;padding:42px 28px 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}.wordmark{font:700 24px/1.4 Batang,"AppleMyungjo",serif;letter-spacing:.22em;color:var(--gold)}.edition{font-size:12px;color:var(--muted)}.intro{padding:60px 0 34px;max-width:740px}.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:var(--gold)}h1{margin:0 0 18px;font:400 clamp(30px,4.6vw,48px)/1.4 Batang,"AppleMyungjo",serif;letter-spacing:.03em}.intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.95}.chapters{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chapter{display:flex;flex-direction:column;min-width:0;padding:26px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(145deg,#1a2d23,#14221c);box-shadow:0 12px 36px #0002}.chapter.first{border-color:#8c7955}.chapter-number{margin:0 0 12px;font-size:11px;letter-spacing:.16em;color:var(--gold)}h2{margin:0 0 10px;font:400 26px/1.5 Batang,"AppleMyungjo",serif}.role{margin:0 0 14px;color:var(--gold);font-size:12px}.description{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.95}.open{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;min-height:50px;padding:11px 15px;border:1px solid #728063;border-radius:4px;text-decoration:none;font-size:14px;font-weight:700;transition:background .15s,border-color .15s}.open:hover{background:#2b412e;border-color:var(--gold)}.first .open{background:var(--gold);border-color:var(--gold);color:#202d22}.first .open:hover{background:#e8c18d}.open span:last-child{font-weight:400;font-size:18px}.howto{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.howto h2{font:700 13px/1.8 "Malgun Gothic",sans-serif;color:var(--gold);margin-bottom:7px}.howto p{margin:0;color:var(--muted);font-size:12px;line-height:1.95}.footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;color:#829b8c;font-size:11px}.footer p{margin:0}.footer a{color:var(--muted);text-underline-offset:3px}kbd{font:11px "Malgun Gothic",sans-serif;border:1px solid #62735b;border-radius:3px;padding:1px 4px;color:var(--gold)}
+@media(max-width:700px){.page{padding:24px 18px}.intro{padding:36px 0 26px}.chapters{grid-template-columns:1fr;gap:14px}.chapter{padding:22px}.howto{grid-template-columns:1fr;gap:18px;margin-top:24px}.edition{font-size:11px}.wordmark{font-size:22px}.description{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#chapters">사건 선택으로 이동</a>
+<main class="page">
+  <header class="topbar"><div class="wordmark">호명록</div><span class="edition">브라우저 플레이 · v0.12</span></header>
+  <section class="intro" aria-labelledby="game-title"><p class="eyebrow">기록과 기억을 대조하는 추리 게임</p><h1 id="game-title">잃어버린 이름을<br>다시 부르는 일</h1><p>손상된 명부와 업경에 남은 장면을 맞춰 사건을 복원합니다.<br>처음이라면 호명사자의 첫 임무부터 시작하십시오.</p></section>
+  <section id="chapters" class="chapters" aria-label="플레이할 사건 선택">
+    <article class="chapter first"><p class="chapter-number">제1사건 · 튜토리얼</p><h2>마지막 문단속</h2><p class="role">호명사자 단독</p><p class="description">창고 문턱에 남은 시신의 이름을 찾습니다. 공개된 기록과 연속된 기억을 대조하며 판별·업경 조회·명부 복원·호명을 익힙니다.</p><a class="open" href="first-call-play.html"><span>제1사건 열기</span><span aria-hidden="true">→</span></a></article>
+    <article class="chapter"><p class="chapter-number">제2사건</p><h2>마지막 나룻배</h2><p class="role">호명사자와 환혼사자</p><p class="description">나루의 기록과 기억을 따라 이름과 사고의 경위를 조사합니다. 망자를 인도하는 일과 아직 살아 있는 혼을 몸에 돌려보내는 일을 함께 맡습니다.</p><a class="open" href="last-ferry-play.html"><span>제2사건 열기</span><span aria-hidden="true">→</span></a></article>
+  </section>
+  <section class="howto" aria-label="실행과 조작 안내"><div><h2>설치 없이 실행</h2><p>Chrome 또는 Edge에서 플레이할 수 있습니다. 인터넷 연결이나 별도 서버가 필요하지 않습니다. 압축 파일로 받았다면 먼저 압축을 푼 뒤 이 화면을 여십시오.</p></div><div><h2>조사와 저장</h2><p>마우스와 키보드로 조작합니다. 게임 안의 메뉴에서 단축키를 확인하고 <kbd>Esc</kbd>로 열린 창을 닫을 수 있습니다. 이어서 하려면 같은 브라우저와 파일 위치를 유지하십시오.</p></div></section>
+  <footer class="footer"><p>진행과 메모는 이 브라우저에 저장됩니다. 다른 기기와 자동 동기화되지 않습니다.</p><p>호명록 · 로컬 브라우저판</p></footer>
+</main>
+</body>
+</html>
