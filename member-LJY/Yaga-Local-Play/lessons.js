@@ -1,0 +1,61 @@
+// Each introductory order has its own board, cast and available tools.
+(function(root){
+'use strict';
+const brass=(...cells)=>cells.map(i=>[i,'solo']);
+const lessons=[
+ {guest:'꼬빗',art:4,title:'첫 번째 태엽',topic:'인형과 태엽',days:1,target:20,energy:[2],
+  request:'기도하는 작은 인형을 보고 싶어요. 저녁까지 신앙을 20만 모아 주실래요?',
+  brief:'단추를 기도대에 올리고 태엽을 두 번 돌려 주세요.',
+  layout:brass(11,12),stock:{solo:2},supply:{prayer:1},setup:{12:'prayer'},positions:[11]},
+ {guest:'톡밤',art:5,title:'포근한 기도실',topic:'배치 조합',days:1,target:28,energy:[2],
+  request:'기도대 양옆에 쉴 곳이 있으면 좋겠어요. 의자는 가져왔으니 침대 한 개만 놓아 주세요.',
+  brief:'기도대 오른쪽 빈칸에 황동 침대를 놓으면 양쪽의 쉼터가 완성돼요.',
+  layout:brass(11,12,13),stock:{solo:3},supply:{prayer:1,chair:1,bed:1},
+  setup:{11:'chair',12:'prayer'},positions:[12]},
+ {guest:'솔뭉',art:6,title:'황금실 한 타래',topic:'연쇄 작업',days:1,target:24,energy:[3],
+  request:'실을 잣고, 향을 빚고, 기도까지 스스로 하는 작은 공방을 만들어 주세요.',
+  brief:'단추를 B2 실 잣는 틀에 놓으세요. 순행판이 매 턴 다음 작업으로 데려다줘요.',
+  layout:[[6,'cw']],stock:{cw:1},supply:{produce:1,craft:1,prayer:1,chair:1},
+  setup:{6:'produce',7:'craft',12:'prayer',11:'chair'},positions:[11]},
+ {guest:'퐁울',art:7,title:'두 목소리의 합주',topic:'공방 특기',days:1,target:52,energy:[2,2,2],
+  request:'저주에 잠긴 예배당이에요. 두 인형의 기도 소리로 이곳을 깨워 주세요.',
+  brief:'단추를 B3 기도대로 옮기면 방울과 합주해요. 잉크는 정화 솔에서 저주를 지워요.',
+  trait:'가운데 기도대에 저주 1단계',curse:'center',
+  layout:brass(6,7,8,11,12,13),stock:{solo:6},supply:{prayer:2,chair:1,produce:1,craft:1,clean:1},
+  setup:{6:'chair',7:'produce',8:'craft',11:'prayer',12:'prayer',13:'clean'},positions:[6,12,13]},
+ {guest:'별솜',art:8,title:'별을 담는 태엽',topic:'밤의 부품',days:2,target:60,energy:[2,2,2],
+  request:'의자와 침대 사이에서 시작한 기도에 다른 목소리도 보태 주세요. 밤에는 제가 부품을 가져올게요.',
+  brief:'도구함에서 기도대와 가구를 꺼내세요. 가구 사이의 기도대와 다른 기도대에서 동시에 일하면 돼요.',
+  trial:{name:'쉼터에서 합주',need:1,tip:'가구 두 개 사이의 기도대에서 한 인형이 기도할 때, 다른 인형도 두 번째 기도대에서 함께 기도해야 해요.',hint:'윗줄에는 가구, 기도대, 가구를 차례로 놓아 보세요. 아래쪽 기도대도 비워 두지 마세요.'},
+  layout:brass(6,7,8,11,12,13),stock:{solo:7},supply:{prayer:2,chair:1,bed:1,craft:1,produce:1},
+  setup:{6:'chair',11:'produce',12:'prayer',13:'craft'},positions:[11,12,6],
+  pool:['prism','bell','hourglass','locket']},
+ {guest:'솜똑',art:1,title:'여우의 낮잠',topic:'오늘의 부탁',days:2,target:56,energy:[3,3,2],
+  request:'잠에서 막 깬 인형이 올리는 기도를 두 번 듣고 싶어요. 기도대가 하나뿐이니 자리를 교대해야겠죠?',
+  brief:'의자와 기도대를 번갈아 쓰세요. 기도하는 인형의 자리를 매 턴 바꾸면 휴식 효과를 이어 갈 수 있어요.',
+  trial:{name:'휴식 후 기도',need:2,tip:'가구에서 쉰 인형이 휴식 효과를 받아 기도하면 한 번으로 세요. 기도대를 두고 두 인형이 번갈아 일해 보세요.',hint:'기도대를 중심에 놓고 위아래에 가구를 두세요. 한 체가 쉴 동안 다른 한 체가 기도한 뒤 자리를 바꿔 보세요.'},
+  trait:'둘째 날 기도대에 저주 1단계',curse:'fox',
+  tasks:['rest','wash'],layout:brass(7,11,12,13,17),stock:{solo:8},
+  supply:{prayer:1,produce:1,craft:1,clean:1,bed:1,chair:1,tent:1},
+  setup:{7:'chair',11:'produce'},positions:[7,11,17]},
+ {guest:'실몽',art:2,title:'달빛 아래 마감',topic:'난이도와 마감',days:3,target:54,energy:[3,3,2],
+  request:'달이 세 번 뜨면 축제가 시작돼요. 회전판에서 황금실이 빛나는 순간, 두 인형의 목소리가 겹치면 좋겠어요.',
+  brief:'생산 → 제작 → 기도가 이어지게 놓으세요. 인형을 고른 뒤 순행판에 마우스를 올리면 예상 동선이 보여요.',
+  trial:{name:'순행판 황금실 합주',need:1,tip:'한 인형이 생산과 제작을 거쳐 순행판에서 기도하는 턴에 다른 인형도 동시에 기도하세요.',hint:'실 잣는 틀에서 시계 방향으로 두 칸을 채우고 다른 기도대는 황동판에 두세요. 정화 솔을 순행판 가까이에 두면 좋아요.'},
+  trait:'매일 순행판에 저주 1단계',curse:'owl',tasks:['combo','wash','spin'],
+  layout:[[6,'cw'],...brass(8,13,17)],stock:{cw:1,solo:5},
+  supply:{prayer:2,produce:1,craft:1,chair:2,clean:1,bed:1,tent:1},
+  setup:{6:'produce',11:'chair',13:'chair',17:'clean'},positions:[11,13,17]},
+ {guest:'틸깁',art:3,title:'거울성의 초대장',topic:'수첩과 기념품',days:3,target:76,energy:[4,4,3],
+  request:'거울성의 가구는 매번 좌우가 뒤집혀요. 두 가구 사이에서 황금실을 빛낼 길을 찾아 주세요.',
+  brief:'거울판은 가구만 뒤집어요. 한 인형을 직접 옮겨 실을 잣고, 향을 만들고, 가구 사이에서 기도하게 하세요.',
+  trial:{name:'거울판 쉼터의 황금실',need:1,tip:'한 인형이 생산과 제작을 마친 뒤 거울판의 가구 두 개 사이에서 기도하세요. 기도하는 순간 양쪽의 쉼터가 켜져 있어야 해요.',hint:'거울판의 가운데 열에 기도대를 놓고 양옆을 의자로 채우세요. 한 인형이 직접 생산과 제작을 거쳐 이곳에 도착하도록 하세요.'},
+  trait:'매일 거울판에 저주 2단계',curse:'mirror',tasks:['wash','duet','boost'],
+  layout:[[5,'mirror'],...brass(8,13,18)],stock:{mirror:1,solo:5},
+  supply:{prayer:2,produce:1,craft:1,chair:2,clean:1,bed:1,tent:1},
+  setup:{8:'prayer',10:'bed',11:'clean',15:'produce'},positions:[15,13,11]}
+];
+root.Lessons=lessons;
+if(typeof module!=='undefined')module.exports=lessons;
+})(globalThis);
+
