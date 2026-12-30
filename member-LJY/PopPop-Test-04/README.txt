@@ -1,4 +1,4 @@
-두부와 열두 날의 축제  |  테스트 빌드 10
+Get to Pop, Corns!
 
 실행
 압축을 풀고 index.html을 Chrome 또는 Edge로 열어 주세요.
