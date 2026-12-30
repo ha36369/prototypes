@@ -77,7 +77,7 @@ function commit(fn,keep=false,inspect=null){
 }
 function header(){
   return `<header>
-    <div class="brand"><span class="banner">${gear}</span>태엽 공방</div>
+    <div class="brand"><span class="banner">${gear}</span>${esc(document.title)}</div>
     <nav>${unsaved?'<small>저장 불가</small>':''}
       ${s.phase==='counter'&&level()>=7?btn('journal',icon('star')+'<span>수첩</span>','plain','aria-label="공방 수첩"'):''}
       ${!['counter','bench'].includes(s.phase)&&level()>=3?btn('effects',gear+'<span>효과</span>','plain','aria-label="효과"'):''}

@@ -1,4 +1,4 @@
-태엽 공방 · 작은 신들의 주문 v8
+Get to Pray, Dolls!
 
 실행하기
 단일 파일을 받았다면 Chrome에서 Clockwork-Atelier-v8.html을 여세요.
