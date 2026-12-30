@@ -15,9 +15,8 @@ const folders = (dir) =>
     .map((d) => d.name);
 
 // 게임 폴더에 이 이름으로 넣은 파일을 갤러리에 씁니다. 앞에 있는 것부터 찾습니다.
-const COVER = ["cover.png", "cover.jpg", "cover.jpeg", "cover.webp", "cover.gif"];
+const COVER = ["cover.png", "Cover.png", "cover.jpg", "cover.jpeg", "cover.webp", "cover.gif"];
 const PREVIEW = ["preview.mp4", "preview.webm"];
-const pick = (path, names) => names.find((n) => existsSync(join(root, path, n)));
 
 const escape = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -50,7 +49,10 @@ for (const member of folders(root)) {
     const clean = (s) => s.trim().replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const title = clean(html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "") || escape(game);
     const note = clean(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "");
-    games.push({ member, path, title, note, updated: updatedAt(path), cover: pick(path, COVER), preview: pick(path, PREVIEW) });
+    // Windows에서도 배포할 파일의 실제 대소문자로 링크를 만듭니다.
+    const files = readdirSync(join(root, path));
+    const pick = (names) => names.find((name) => files.includes(name));
+    games.push({ member, path, title, note, updated: updatedAt(path), cover: pick(COVER), preview: pick(PREVIEW) });
     cpSync(join(root, path), join(dist, path), { recursive: true });
   }
 }
