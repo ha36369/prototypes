@@ -995,6 +995,281 @@ body[data-mode=prep] #banner06:after{margin-left:9px}
 #play #totals08 .row{padding-block:8px}
 #modal:has(.terms10) .picklist small{font-size:16px}
 
+body[data-focus11=full] #stage>header{display:flex!important;position:absolute!important;left:auto!important;top:19px!important;right:24px!important;width:auto!important;height:auto!important;z-index:60!important;background:none!important;pointer-events:none}
+body[data-focus11=full] #stage>header>*:not(.tools05),body[data-focus11=full] #stage>header .book05{display:none!important}
+body[data-focus11=full] #stage>header .tools05{display:flex!important;position:static!important;inset:auto!important;transform:none!important;gap:10px!important;width:auto!important;pointer-events:auto}
+body[data-focus11=full] #stage>header button.round{width:53px!important;height:53px!important;padding:6px;box-shadow:0 5px #422437}
+body[data-focus11=full] #screen.fullScreen11{position:absolute!important;inset:0!important;width:1920px!important;height:1080px!important;padding:0!important;margin:0!important;display:block!important;max-width:none!important;overflow:hidden}
+body[data-mode=round11] #screen{background:#321c3bbb;backdrop-filter:blur(7px)}
+.recap11{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:1010px;border-radius:36px;border:7px solid #422437;box-shadow:0 16px 0 #422437,0 35px 75px #20112475;background:#fff6d9;text-align:center;overflow:hidden;padding-bottom:42px}
+.recap11 h1{font-size:46px;line-height:1.3;margin:26px 0 18px}
+.ribbon11{background:#aa3436;border-bottom:5px solid #422437;color:#fff4cf;font-size:26px;padding:17px}
+.roundNumbers11{margin:20px 74px}.roundNumbers11 .row{padding:11px 0;border-bottom:2px dashed #d0a076;font-size:26px}.roundNumbers11 .row:last-child{color:#096758;font-size:30px}
+.roundButtons11,.cupShelf11{display:flex;align-items:center;justify-content:center;gap:20px}.roundButtons11 button{font-size:29px;padding:14px 40px}
+.cupShelf11{overflow-x:auto;justify-content:safe center;margin:0 42px;background:#f6e1b2;padding:20px;border-radius:22px}
+.cupShelf11>span{display:grid;justify-items:center;min-width:135px;gap:8px;font-size:22px}.cupShelf11 svg{width:128px;height:128px}
+.recap11 p{font-size:24px;margin:22px;color:#734937}
+.firstNight11{display:flex;padding:20px;gap:20px;align-items:center}.firstNight11 svg{width:265px;flex:none}.firstNight11 h3{font-size:32px;color:#992b30}.firstNight11 p{margin:15px 0;line-height:1.6;font-size:24px;word-break:keep-all}
+.manual11 h3{font-size:20px;color:#a23331;margin:12px 0 5px}.manual11 p{font-size:17px;line-height:1.52;word-break:keep-all}
+.treeTabs11{display:flex;gap:.8cqw}.treeModal .tr-window .treeTabs11 button{background:#ffebbd;color:#49233a;border-radius:.7cqw;font-size:1.25cqw;padding:.4cqw .9cqw;height:auto;box-shadow:0 .2cqw #442436}
+.treeModal .tr-window .treeTabs11 button.selected11{background:#ffbc34}
+#hint11{background:#482136ec;border:3px solid #efbb69;color:#fff0c4;border-radius:18px;padding:12px 17px;font-size:21px;line-height:1.38;word-break:keep-all}
+#game{touch-action:none}#potWrap #pot{height:19%;top:2%}#again08{display:none!important}
+.guidance11{display:grid;gap:4px}#venue08 .guidance11 b{font-size:24px}
+#play #totals08 .row{padding-block:5px}
+
+#pinTip11{position:absolute;z-index:80;width:415px;transform:translateX(-50%);background:#fff6dc;border:4px solid #452337;border-radius:21px;padding:0;box-shadow:0 6px #3115304d,0 12px 21px #2f193955;pointer-events:none;user-select:none;word-break:keep-all;line-height:1.34;text-align:left;color:#4b2834}
+#pinTip11::after{position:absolute;content:"";width:19px;height:19px;bottom:-13px;left:calc(50% + var(--tip-offset));transform:translateX(-50%) rotate(45deg);border-right:4px solid #452337;border-bottom:4px solid #452337;background:#f8dfac;border-radius:0 0 5px 0}
+#pinTip11>div{background:#562639;color:#fff5d7;display:flex;gap:10px;align-items:center;padding:9px 15px;border-radius:15px 15px 0 0}
+#pinTip11 i{width:23px;height:23px;border:2px solid #ffe9b8;box-shadow:inset 2px 3px #fff7,inset -2px -4px #46264044;border-radius:50%;background:var(--tip-accent)}
+#pinTip11 b{font-size:23px}#pinTip11 strong{margin-left:auto;font-size:19px;background:#ffe7ac;padding:3px 10px;border-radius:16px;color:#612335}
+#pinTip11 p{margin:0;padding:11px 17px;font-size:20px;line-height:1.42}
+#pinTip11 small{display:block;font-size:17px;color:#6b3929;background:#f8dfac;border-radius:0 0 16px 16px;padding:6px 17px;text-align:center}
+
+
+
+/* The set fills the same 16:9 stage as the cooking machine. */
+.lobby11 {
+  position:absolute; inset:0; overflow:hidden; background:#602639;
+  --lcink:#422437; --butter:#fff4cf; --shine:#ffc551; --lobby-red:#cc3034;
+  color:var(--lcink); isolation:isolate;
+}
+.lobby11 .lcSet11 { position:absolute;inset:0;width:100%;height:100%;pointer-events:none }
+.lobby11 button { letter-spacing:-.8px; font-weight:900; transition: translate .14s ease,filter .14s ease }
+.lobby11 button:enabled:hover { translate:0 -4px; filter:brightness(1.06) }
+.lobby11 button:enabled:active { translate:0 3px }
+.lobby11 button:focus-visible { outline:6px solid #7cf6cf;outline-offset:6px }
+.lobby11 .lcStaff11 { width:100%; height:auto; pointer-events:none }
+.lcBlink11 {transform-origin:200px 210px; animation:lcBlink11 6s ease-in-out infinite}
+.lcTicket11 .lcBlink11 { animation-delay:1.35s }
+@keyframes lcBlink11 {0%,50%,54%,100%{ transform:scaleY(1) }52%{transform:scaleY(.12)}}
+@keyframes lcBob11 {from {transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes lcUp11 { from { opacity:.3; transform: translateY(34px) } }
+.lcDesk11 { position:absolute;left:0;right:0;top:735px;bottom:0;z-index:1;
+  background:repeating-linear-gradient(90deg,#5b243d 0 6px,#d5543a 7px 14px,#94303a 15px 66px,#852e39 67px 75px);
+  border-top:8px solid #482235; box-shadow:inset 0 -18px #51233a,inset 0 -27px #d57b4d,inset 0 -32px #63283b,inset 0 75px #62223d;
+}
+.lcDesk11:before {content:'';display:block;height:66px;border-bottom:7px solid #492332;
+ background:linear-gradient(#ffdb87 0 9%,#fcab65 10% 39%,#e6935f 40% 47%,#803445 48% 55%,#bb5a45 56% 88%,#e59157 89% 100%) }
+.lcDesk11>div {position:absolute;inset:87px 0 50px;
+  background:radial-gradient(circle at 50% 54%,#5c4440 0,#3f2338 88%);border-block:7px solid #e9954b;
+  box-shadow:0 5px #542135,0 -5px #542135}
+.lcWhen11 {position:absolute;left:60px;top:35px;display:flex;gap:14px;align-items:center;z-index:2}
+.lcWhen11>span,.lcWhen11>b {border:5px solid #492235;height:78px;display:flex;align-items:center;gap:13px;padding:0 24px;
+ border-radius:40px;box-shadow:0 5px 0 #502035, inset 0 4px #fff6d9, inset 0 -5px #eab46e;
+ background:#fff2c8;font-size:27px;white-space:nowrap}
+.lcWhen11>b {background:#422437;color:#ffdf7a;box-shadow:0 5px 0 #421b2f,inset 0 0 0 3px #ec9a5c}
+.lcLimit11 {position:absolute;right:249px;top:35px;display:flex;align-items:center;justify-content:center;
+ background:#44233a;color:#fff7d9;gap:12px;border:4px solid #4a2031;height:77px;min-width:300px;padding:0 22px;
+ border-radius:39px;box-shadow:0 5px #482235,inset 0 0 0 3px #e99252;font-size:25px}
+.lcLimit11 b {color:#ffda72;font-size:29px}
+.lcGauge11 {position:absolute;z-index:3;bottom:78px;left:79px;width:394px;background:var(--butter);border:5px solid var(--lcink);
+ border-radius:22px;padding:12px 22px;box-shadow:0 6px 0 #402033,inset 0 0 0 4px #ffd083}
+.lcGauge11 .gauge05 .row {font-size:22px!important}
+.lcGauge11 .gauge05 progress {height:20px;margin-block:7px}
+.lcGauge11 .gauge05 .row:last-child span {font-size:20px}
+.lcGauge11 .gauge05 .row:last-child b {font-size:24px}
+.lobby11 .lcOptions11,.lobby11 .lcStart11,.lobby11 .lcSupply11 {position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;
+ height:103px;bottom:95px;border-radius:23px;gap:14px;border-width:5px;line-height:1.24}
+.lobby11 .lcOptions11{left:511px;width:258px;font-size:31px}
+.lobby11 .lcOptions11 .ico{width:51px;height:51px}
+.lobby11 .lcStart11 {left:804px; width:365px;height:122px;bottom:86px;font-size:41px;
+ background:linear-gradient(#ff6449,#d9282f);box-shadow:0 8px var(--lcink),inset 0 7px #ff9a73,inset 0 -9px #a72934;gap:24px}
+.lobby11 .lcStart11 span,.lobby11 .lcHello11 button span { color:#ffe783 }
+.lobby11 .lcSupply11 {left:1205px;width:630px;bottom:82px;height:129px;flex-direction:column;gap:3px;
+ background:linear-gradient(#baf9d3,#65d7b5);box-shadow:0 7px #452133,inset 0 -7px #33978c,inset 0 5px #edffde;
+ color:#233237}
+.lcSupply11>span {display:flex;align-items:center;gap:12px;font-size:24px;}
+.lcSupply11>span b {color:#fff4cb;background:#29524d;border-radius:23px;padding:0 12px;min-width:49px}
+.lcSupply11>span .ico {width:37px;height:37px}
+.lcSupply11>span .ico:not(:first-child){margin-left:30px}
+.lcSupply11>b {font-size:32px}
+.lcSupply11 i {font-size:39px;font-style:normal;margin-left:6px}
+.lcAttention11:before {content:'';position:absolute;left:calc(50% - 22px);top:-57px;
+  border-right:21px solid transparent;border-left:21px solid transparent;border-top:30px solid #ffe487;
+  filter:drop-shadow(0 4px 0 #653044);animation:lcBob11 .48s ease-in-out infinite alternate}
+.lobby11 .lcBubble11 { position:absolute;z-index:2;top:185px;min-height:128px;min-width:450px;
+ border:5px solid var(--lcink);padding:19px 22px 21px;border-radius:31px;background:#fff8e2;color:var(--lcink);
+ box-shadow:0 6px #552336,inset 0 -5px #ffdda1;text-align:center;line-height:1.45;font-size:26px;
+ font-weight:800;letter-spacing:-.6px;animation:lcUp11 .25s ease-out}
+.lcBubble11:after {content:'';position:absolute;bottom:-17px;left:39%;width:30px;height:30px;background:#fff8e2;
+ border-right:5px solid #422437;border-bottom:5px solid #422437;transform:rotate(45deg);box-shadow:4px 4px 0 #552336}
+.lcBubble11 b {color:#b42c2c}
+.lobby11 .lcRight11 {left:1046px;width:459px}
+.lobby11 .lcLeft11 {left:404px;width:453px}
+.lobby11 .lcLeft11:after {left:54%}
+.lobby11 .lcHost11,.lobby11 .lcTicket11 {position:absolute;top:335px;left:1037px;width:430px;animation:lcBob11 2.1s ease-in-out infinite alternate}
+.lobby11 .lcTicket11,.lobby11 .lcTicket11:active:enabled {left:445px;border:0;padding:0;box-shadow:none;background:transparent;animation-delay:.76s}
+.lcStorage11 {position:absolute;left:492px;top:411px;width:282px;height:347px;border:9px solid #571f36;background:#77323d;
+ display:flex;flex-direction:column;justify-content:space-evenly;box-shadow:inset 0 0 0 7px #c06a45;border-radius:20px}
+.lcStorage11:before {content:'';border:6px solid #562134;border-radius:9px;position:absolute;inset:-16px -20px auto;height:23px;
+ background:#e98f56;box-shadow:inset 0 6px #ffc677}
+.lcStorage11>div {display:flex;align-items:end;justify-content:center;gap:2px;height:104px;
+ border-bottom:20px solid #f09651;box-shadow:0 6px #572438,inset 0 -16px #55233a}
+.lcStorage11>div .ico{width:72px;height:84px}
+.lcStorage11 i{display:none}
+.lobby11 .lcPoster11 {position:absolute;top:237px;left:118px;width:297px;height:454px;transform:rotate(-2deg);
+ border:6px solid #421e35;background:#e59554;box-shadow:0 10px #481a33,inset 0 0 0 5px #ffd36d;padding:13px;border-radius:17px}
+.lobby11 .lcPoster11 .lcPosterArt11 {width:100%;height:auto;border-radius:7px}
+.lobby11 .lcPoster11 span {position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;
+ left:13px;right:13px;bottom:14px;height:85px;font-size:28px;border-radius:6px 6px 12px 12px;background:#ffeeb9;letter-spacing:-.8px}
+.lobby11 button.lcPoster11 {padding-bottom:107px}
+.lobby11 button.lcPoster11 span {background:linear-gradient(#ffdf6d,#ffac3e);
+ box-shadow:inset 0 4px #fff1ad,inset 0 -5px #ce6435,0 4px #64333a;font-size:32px}
+.lobby11 button.lcPoster11 span:after{content:'›';font-size:42px}
+.lobby11 .lcMachine11 {position:absolute;top:270px;left:1503px;width:290px;height:474px;padding:36px 22px 34px;display:flex;flex-direction:column;align-items:center;gap:20px;
+ background:linear-gradient(120deg,#58c5aa,#318575 74%);box-shadow:0 8px #461e32,inset 0 0 0 6px #27746e,inset 0 0 0 11px #aef3d1,inset 0 -40px #206663;border-radius:47px 47px 14px 14px;border-width:7px}
+.lcMachine11:before {content:'';width:135px;height:72px;position:absolute;top:-35px;background:#ffc351;z-index:-1;border-radius:70px 70px 0 0;border:6px solid #452336}
+.lcVents11 {width:111px;height:21px;background:repeating-linear-gradient(90deg,#224a54 0 6px,transparent 6px 14px);border-radius:5px}
+.lcNodeIcon11 {display:grid;place-items:center;width:179px;height:179px;border:7px solid #632c39;border-radius:50%;
+ background:linear-gradient(155deg,#fff8da,#ffcb72);box-shadow:0 5px #22595a,0 0 0 5px #ffa542}
+.lcNodeIcon11 .ico {height:120px;width:120px}
+.lcMachine11 b {font-size:34px;line-height:1.2;color:#fff8df;text-shadow:0 4px #255755;letter-spacing:-1.2px}
+.lcSlot11 {width:144px;height:30px;border-radius:10px;background:#321728;border:5px solid #fbb652;box-shadow:0 3px #225153}
+
+.lcIntro11>.lcSet11 {filter:blur(5px) brightness(.74);transform:scale(1.02)}
+.lcIntro11:before {content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 44% 52%,#ffcf6255,transparent 57%)}
+.lcIntro11>.lcDesk11 {top:830px;z-index:3}
+.lcIntro11>.lcDesk11>div {bottom:49px;opacity:.35}
+.lcHelloArt11 {position:absolute;width:689px;left:220px;top:181px;z-index:2;animation:lcBob11 2.1s ease-in-out infinite alternate}
+.lcHello11 {position:absolute;z-index:5;top:283px;right:194px;width:791px;background:var(--butter);
+ border:7px solid #482032;border-radius:50px;box-shadow:0 13px #492336,inset 0 0 0 9px #ffca72,0 24px 45px #3c15255e;
+ padding:66px 45px 48px 65px;animation:lcUp11 .32s ease-out}
+.lcHello11:before {content:'';position:absolute;left:-27px;top:196px;width:43px;height:43px;transform:rotate(45deg);background:var(--butter);
+ border-bottom:7px solid #482032;border-left:7px solid #482032}
+.lcHello11 .lcWho11 {position:absolute;top:-45px;left:49px;background:#11766a;color:#fff6cc;border:6px solid #482032;
+ border-radius:46px;font-size:32px;padding:12px 37px;box-shadow:inset 0 5px #49bfa0}
+.lcHello11 h2 {font-size:52px;line-height:1.23;margin:0 0 25px}
+.lcHello11 p {font-size:31px;line-height:1.47;margin:0 0 19px;letter-spacing:-.85px}
+.lobby11 .lcHello11 button {margin-top:12px;font-size:34px;line-height:1.3;min-height:96px;border:5px solid #431d30;
+ display:inline-flex;align-items:center;justify-content:center;gap:27px;padding:0 51px;border-radius:25px}
+#modal:not(.treeModal):has(.lcSurvey11) { width:min(800px,93vw); max-width:94vw }
+.lcSurvey11 {display:grid;grid-template-columns:33% 1fr;align-items:center;gap:4%;margin:1em 0}
+.lcSurvey11 .lcPosterArt11 {width:100%;border-radius:9px;box-shadow:0 6px #401d33}
+.lcSurvey11 p,.lcComment11 p {line-height:1.45}
+.lcSurveyName11 {font-size:1.42em;font-weight:900;margin-bottom:.54em;color:#983633}
+.lcChoice11 {display:flex;align-items:center;gap:12px;font-size:1.3em;margin:.37em 0;color:#10685c}
+.lcChoice11 svg {width:2.6em;height:2.6em}
+.lcPrice11 {display:block;font-size:1.46em;color:#bd342d;margin-top:.2em}
+.lcComment11 {display:flex;gap:17px;align-items:center;border-radius:17px;
+ padding:13px 20px 13px 9px;background:#ffedba;font-size:.94em}
+.lcComment11 .lcStaff11 {width:5.4em;height:auto;flex:none}
+.lcComment11 b {display:block;color:#1e6965;margin-bottom:.24em}
+@media(max-width:560px){.lcSurvey11{grid-template-columns:29% 1fr}.lcSurvey11 .lcSurveyName11,.lcPrice11{font-size:1.1em}.lcChoice11{font-size:1em}.lcComment11 .lcStaff11{width:4em}}
+@media(prefers-reduced-motion:reduce){.lobby11 *,.lcBlink11{animation:none!important}}
+
+
+/* Kettle scene, on the same 1920 x 1080 stage as the counter. */
+body:has(#wheel11) #mask{background:linear-gradient(180deg,#291632a8,#42193474 50%,#29122bc2);backdrop-filter:blur(6px)}
+#wheel11{position:absolute;inset:0;isolation:isolate;color:var(--ink);font-weight:800;letter-spacing:-.9px}
+#wheel11:before{position:absolute;content:'';inset:0;background:radial-gradient(ellipse at 50% 45%,#ffce6326 0%,transparent 62%);pointer-events:none}
+#rwArt11{position:absolute;top:128px;left:0;width:1920px;height:704px;pointer-events:none}
+.rwTop11{position:absolute;z-index:4;left:50%;top:20px;transform:translateX(-50%);display:flex;align-items:center;flex-direction:column;gap:7px}
+.rwInfo11{position:absolute;left:45px;top:35px;display:flex;gap:0;background:var(--paper);border:4px solid var(--ink);box-shadow:0 5px var(--ink),inset 0 -5px #f6d8a5;border-radius:19px;white-space:nowrap;align-items:center;padding:10px 21px 13px 16px;font-size:25px}
+.rwInfo11 .ico{width:37px;height:37px}
+.rwInfo11 span{display:flex;align-items:center;gap:10px;padding-right:20px}
+.rwInfo11 b{padding-left:20px;border-left:3px solid #dbb999;color:#a62f35}
+.rwSlots11{display:flex;gap:13px;align-items:center;justify-content:center}
+.rwSlot11,.rwLock11{position:relative;display:grid;place-items:center;width:81px;height:79px;padding:6px;border:4px solid var(--ink);border-radius:18px;box-shadow:0 5px var(--ink),inset 0 -5px #eec38b;background:#fff6d8}
+.rwSlot11>svg,.rwSeedIcon11,.rwSeedIcon11 svg{width:58px;height:58px}
+.rwLock11{background:#493049;box-shadow:0 5px var(--ink),inset 0 3px #825870}
+.rwLock11 svg{width:53px;height:53px}
+.rwSlot11 b{position:absolute;bottom:-5px;right:-6px;font-size:17px;border:3px solid var(--ink);background:var(--paper);min-width:30px;line-height:24px;border-radius:22px}
+.rwSlot11[aria-pressed=true]{background:#96ead2;box-shadow:0 0 0 3px #ffe17c,0 6px 0 #432133,inset 0 -5px #44b799}
+.rwSlot11[aria-pressed=true]:after{position:absolute;content:'✓';background:#1b745b;color:#fffedf;font:900 19px/26px 'Malgun Gothic',sans-serif;width:26px;top:-9px;right:-9px;border:3px solid #432739;border-radius:50%}
+.rwSlot11[aria-disabled=true]{background:#ccbaa8;box-shadow:0 5px var(--ink),inset 0 -5px #aa9a94;cursor:default}
+.rwSlot11[aria-disabled=true]:after{display:none}
+.rwSlot11[aria-disabled=true] b{color:#ac2639}
+.rwSlot11:hover,.rwSlot11:focus-visible{z-index:4}
+.rwSeedIcon11.seed1{filter:hue-rotate(-18deg) saturate(.68) brightness(1.1)}
+.rwSeedIcon11.seed2{filter:hue-rotate(5deg) saturate(1.45)}
+.rwTip11,#rwHover11{width:max-content;max-width:370px;position:absolute;z-index:9;left:50%;bottom:calc(100% + 17px);transform:translateX(-50%);background:#3d2036;color:#fff6d9;border:3px solid #ffd66c;border-radius:16px;padding:13px 20px 15px;box-shadow:0 6px #33152b69;text-align:center;font-size:21px;line-height:1.4;pointer-events:none}
+.rwTip11{display:none}
+.rwTip11 strong,#rwHover11 b{display:block;color:#ffd060;font-size:24px;margin-bottom:2px}
+.rwTip11 small,#rwHover11 small{display:block;margin-top:5px;font-size:19px;color:#a9f9d8}
+.rwSlot11:hover .rwTip11,.rwSlot11:focus-visible .rwTip11{display:block}
+.rwTop11 .rwTip11{top:calc(100% + 18px);bottom:auto}
+#rwHover11{bottom:auto;transform:translate(-50%,-100%);max-width:340px}
+#rwModel11{margin-top:5px;font-size:24px;color:#fff6cd;text-shadow:0 3px #422437,0 0 10px #422437}
+.rwSide11{position:absolute;top:480px;width:446px;transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.rwseed11{left:374px}
+.rwoil11{left:1546px}
+.rwBowlHit11,.rwBowlHit11:active:enabled{position:absolute;top:-160px;border-radius:100%;width:318px;height:318px;background:transparent;border:none;box-shadow:none;padding:0}
+.rwBowlHit11:hover:enabled{box-shadow:0 0 0 5px #ffe787,0 0 32px #ffb93388}
+.rwTag11,.rwCaption11,.rwStats11,.rwCount11{display:flex;align-items:center;justify-content:center;border:4px solid var(--ink);border-radius:20px;box-shadow:0 5px var(--ink);gap:14px}
+.rwTag11{position:absolute;top:-235px;min-width:214px;background:linear-gradient(#bd3b3a,#9b2033);color:#fff1c2;text-shadow:0 2px #741f2d;padding:5px 25px;font-size:30px;box-shadow:0 4px var(--ink),inset 0 0 0 3px #facf6a}
+.rwTag11 svg{width:46px;height:46px}
+.rwCaption11{z-index:1;pointer-events:none;margin-top:127px;font-size:31px;line-height:1.3;min-width:238px;min-height:72px;padding:10px 24px;background:linear-gradient(#fffcf2,#ffecb4);box-shadow:0 5px var(--ink),inset 0 -4px #e7b980}
+.rwCaption11 span{font-size:26px;color:#b42a31;border-left:3px solid #ddbb98;padding-left:15px}
+.rwRemain11{font-size:24px;padding:12px 10px 10px;color:#fff5da;text-shadow:0 2px 2px #432036,0 0 8px #432036}
+.rwRemain11 b{color:#ffda74}
+.rwChange11{width:222px;min-height:66px;padding:9px 22px 12px;font-size:25px;background:#87e1c2;box-shadow:0 5px var(--ink),inset 0 -5px #40ab97,inset 0 4px #bef9dd}
+.rwChange11 span{display:inline-block;margin-left:7px}
+.rwChange11[aria-expanded=true] span{transform:rotate(180deg)}
+.rwGallery11{margin-top:17px;background:#442338db;padding:14px 18px 18px;border-radius:24px;border:3px solid #ffce76;position:relative;z-index:6}
+.rwAction11{position:absolute;left:50%;transform:translateX(-50%);top:865px;display:flex;align-items:center;flex-direction:column;gap:17px}
+#rwGo11{border-radius:31px;min-width:418px;min-height:95px;font-size:38px;letter-spacing:-1.6px;padding:14px 48px 19px;border-width:5px}
+#rwGo11.primary{background:linear-gradient(#ff7950,#e03128 67%);box-shadow:0 7px #3b2238,inset 0 0 0 3px #ffd25c,inset 0 -11px #bd4827,inset 0 7px #ffab6b}
+#rwGo11:active:enabled{transform:translateY(4px)}
+.rwAction11 p{margin:2px 0 0;white-space:nowrap;text-align:center;font-size:25px;color:#fffbe5;line-height:1.3;letter-spacing:-.45px;text-shadow:0 2px #351e30,0 0 10px #381729}
+.rwExit11{position:absolute;left:48px;bottom:39px;min-width:186px;font-size:24px}
+.rwCount11{background:linear-gradient(#a73440,#782438);border-radius:28px;box-shadow:0 5px var(--ink),inset 0 0 0 3px #ffd46c;color:#fff3ce;padding:11px 32px 25px;position:relative;min-width:340px;overflow:hidden}
+.rwCount11 b{font-size:54px;line-height:1.06;letter-spacing:-2px;color:#ffdf64;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.rwCount11 span{font-size:30px;letter-spacing:-1px}
+.rwCount11>div{position:absolute;bottom:13px;left:30px;right:30px;height:7px;background:#4d2436;border-radius:5px;overflow:hidden}
+.rwCount11 i{display:block;width:100%;height:100%;background:#ffd75f;transform-origin:left center}
+.rwStats11{position:absolute;left:50%;transform:translateX(-50%);top:789px;background:var(--paper);border-radius:20px;color:var(--ink);font-size:23px;white-space:nowrap;padding:9px 25px 11px;gap:0}
+.rwStats11 span{padding:0 14px;border-right:2px solid #d8b58a}
+.rwStats11 span:last-child{border-right:none}
+.rwStats11 b{color:#b52d36;margin-left:4px}
+.rwBurst11{position:absolute;pointer-events:none;z-index:20;inset:0;display:grid;place-items:center;overflow:hidden}
+.rwBurst11 svg{position:absolute;width:673px;filter:drop-shadow(0 14px #8c2f3077);animation:rwPop11 .88s both;transform-origin:center}
+.rwBurst11 i{position:absolute;display:block;width:15px;height:34px;box-shadow:0 0 0 3px #49293b;border-radius:7px;background:var(--rwC);animation:rwFlare11 .83s both}
+@keyframes rwPop11{0%{transform:scale(.23) rotate(7deg);opacity:0}18%{transform:scale(1.13) rotate(-9deg);opacity:1}46%{transform:scale(.97) rotate(-6deg)}65%{transform:scale(1) rotate(-6deg);opacity:1}100%{transform:scale(1.33) rotate(-8deg);opacity:0}}
+@keyframes rwFlare11{0%{transform:rotate(var(--rwA)) translateY(110px) scale(.5);opacity:0}24%{opacity:1}100%{transform:rotate(var(--rwA)) translateY(var(--rwD)) rotate(240deg) scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rwBurst11 i{display:none}.rwBurst11 svg{animation:rwQuiet11 .65s both}@keyframes rwQuiet11{65%{opacity:1}100%{opacity:0}}}
+
+#modal:not(.treeModal):has(.pp11){width:min(1090px,95vw);max-width:95vw;max-height:94vh;padding:clamp(16px,2.2vw,34px)}
+#modal:has(.pp11) #closebar{padding:0 0 .8em;margin:0}
+.pp11{font-size:clamp(16px,1.15vw,22px);line-height:1.4;display:grid;gap:.74em;letter-spacing:-.04em}
+.ppFunds11 {display:flex;align-items:center;justify-content:space-between;gap:.5em;flex-wrap:wrap;background:#195d53;border-radius:.85em;padding:.5em .95em;color:var(--paper)}
+.ppFunds11 span {display:inline-flex;gap:.5em;align-items:center;font-size:1em}
+.ppFunds11 b {color:#ffdb69;font-size:1.16em}
+.ppFunds11 .ico {width:1.7em;height:1.7em}
+.ppLead11 {font-size:1em;text-align:center;color:#71493b}
+.ppTwo11 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75em}
+.ppSection11 {display:flex;flex-direction:column;align-items:stretch;border:2px solid #dfb581;background:#fffdf3;border-radius:1em;padding:.64em;gap:.5em}
+.ppSection11 h3 {font-size:1.15em;margin:.15em .2em .2em;display:flex;align-items:center;justify-content:space-between;gap:.3em;color:#753642}
+.ppSection11 h3 span {font-size:.78em;letter-spacing:-.03em;color:#175e51}
+.ppSection11 .ppNeed11 {color:#b3332e}
+#modal:not(.treeModal) .pp11 button.ppItem11,#modal:not(.treeModal) .pp11 .pickRow {font-size:1em;border-radius:.75em;min-height:3.4em;border:2px solid #d8ae7d;background:#fff8e6;padding:.32em .6em;box-shadow:0 .15em #d8ae7d;display:flex;align-items:center;gap:.56em;text-align:left;margin:0 0 .07em}
+#modal:not(.treeModal) .pp11 button.ppItem11:hover:enabled,#modal:not(.treeModal) .pp11 button.pickRow:hover:enabled,#modal:not(.treeModal) .pp11 button:is(.ppItem11,.pickRow):focus-visible {border-color:#21836e;box-shadow:0 .15em #21836e;background:#c3f6df}
+.ppItem11>span,.ppItem11>b {display:flex;flex-direction:column}
+.ppItem11>span:last-child {margin-left:auto;text-align:right;color:#ac3530}
+.ppItem11 .ico,.pp11 .pickRow .ico {width:2.25em;height:2.25em}
+#modal:not(.treeModal) .pp11 .ppItem11 small {font-size:.78em}
+#modal:not(.treeModal) .pp11 .ppItem11 span:last-child small {color:#146757}
+.ppRecap11 {border-radius:.65em;padding:.59em 1em;text-align:center;background:#ffebb0;font-size:.95em}
+.ppRecap11 b {display:block;color:#0a6655;margin-bottom:.2em}
+.ppButtons11 {display:flex;justify-content:center}
+#modal:not(.treeModal) .ppButtons11 button {width:100%;padding:.58em;font-size:1.07em}
+.ppLayout11 {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.ppLayout11 .pickRow .label {font-size:.8em}
+.ppLayout11 .pickRow .value {font-size:1em;display:flex;flex-wrap:wrap;gap:0 .3em;line-height:1.35}
+#modal .ppLayout11 .pickRow .value small {font-size:.8em}
+.ppLayout11 .pickRow .chevron {font-size:1.75em;margin-left:auto}
+.ppPins11 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+.ppSelect11 {display:grid;grid-template-columns:1.45em 1fr;column-gap:.32em;row-gap:.13em;align-items:center;background:#fff3d3;border-radius:.7em;padding:.32em .45em;cursor:pointer;font-size:.88em}
+.ppSelect11 .cornArt05,.ppSelect11 .ppDust11 {width:1.42em;height:1.42em}
+.ppDust11 {background:radial-gradient(circle at 65% 22%,white 9%,transparent 10%),var(--pow);border:3px dotted #5d3539;border-radius:50%}
+.ppSelect11 select {grid-column:1/-1;padding:.16em .4em;border-radius:.5em;box-shadow:none;border:2px solid #DABC93;background:#fffef8;min-width:0;width:100%;font-size:1em;line-height:1.4;min-height:2em}
+.ppHint11 {font-size:.84em;color:#785342;margin:.1em .2em}
+.ppShortcuts11 {display:flex;flex-wrap:wrap;justify-content:center;gap:.62em;margin:.2em 0}
+#modal:not(.treeModal) .pp11 .ppShortcuts11 button {border:3px solid var(--ink);border-radius:.84em;min-height:3.1em;font-size:.88em;line-height:1.15;display:flex;flex:1;align-items:center;justify-content:center;gap:.4em;padding:.5em .56em;white-space:nowrap;box-shadow:0 .2em var(--ink), inset 0 -.21em #a9622627}
+.ppShortcuts11 button svg {width:1.75em;height:1.75em;flex-shrink:0}
+.ppShortcuts11 .ppNew11 {background:#b1f0d7}
+@media(max-width:800px){.ppTwo11 {grid-template-columns:1fr}.ppSection11{padding:.55em}.pp11{font-size:16px}.ppShortcuts11 button{min-width:9em}}
+
 </style></head>
 <body>
 <div id="world" aria-hidden="true"></div>
@@ -1016,67 +1291,66 @@ body[data-mode=prep] #banner06:after{margin-left:9px}
 </header>
 <section id="screen"></section>
 <section id="play" class="playgrid" hidden>
-<aside class="cashier"><article id="bill"></article><article id="totals08"></article><button id="wave09" onclick="useWave09()"></button><button id="back08" class="wide" onclick="gotoScreen('prep')">← 장사 준비</button></aside><button id="venue08" onclick="tasksPanel09()"></button>
+<aside class="cashier"><article id="bill"></article><article id="totals08"></article><div id="hint11"></div><button id="wave09" onclick="useWave09()"></button><button id="back08" class="wide" onclick="gotoScreen('prep')">← 장사 준비</button></aside><button id="venue08" onclick="tasksPanel09()"></button>
 <div class="machine"><div id="potWrap">
 <canvas id="game" width="1920" height="1580" aria-label="팝콘 조리 기계"></canvas>
 <button id="pot" class="pot" aria-label="팝콘 튀기기" onclick="usePot()"></button>
 <button id="pause" onclick="pauseGame()">Ⅱ 정지</button><button id="speed" onclick="speedUp()">×1</button>
-<div id="again08" hidden><p>한 번 더 돌리면 지금 결과는 사라져요.</p><div class="pair"><button onclick="keepSpin08(run)">그대로 튀기기</button><button class="primary" onclick="retrySpin08(run)">다시 돌리기</button></div></div></div></div>
+</div></div>
 <nav id="order" aria-label="주문서"></nav><article id="guest"><div id="stock"></div><div id="service07"></div><button id="finish07" class="mint wide" onclick="endDay07()">장사 종료</button></article>
 </section>
-</main>
+<aside id="pinTip11" role="tooltip" hidden></aside></main>
 <dialog id="modal"></dialog>
 <script>
-const reservation=true,extraGoal08=25
+const reservation=true
 const $=id=>document.getElementById(id),g=$('game'),ctx=g.getContext('2d'),d=$('modal'),won=n=>n.toLocaleString('ko-KR')+'원',row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>'
 function beep(f,t=.07){if(!sound)return;try{ac??=new AudioContext();ac.resume();let o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.8,ac.currentTime+t);a.gain.value=.04;a.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t);o.connect(a).connect(ac.destination);o.start();o.stop(ac.currentTime+t)}catch{}}
 
 
 const syr=['소금','캐러멜','딸기','민트','초코'],mult=[1,1.48,1.54,1.60,1.7],colors=['#fff3bb','#ffa332','#ff7991','#63e6bc','#96523e']
-const unlockDays=[0,1,2,3,5],animals=['일반','강아지','고양이','토끼','곰'],cupsizes=['기본 컵','큰 컵','왕 컵'],factors=[1,1.3,1.6]
+const animals=['일반','강아지','고양이','토끼','곰'],cupsizes=['기본 컵','큰 컵','왕 컵'],factors=[1,1.3,1.6]
 const playSeed=typeof location==='object'?Number(new URLSearchParams(location.search).get('seed'))>>>0:0
 const slot07=typeof location==='object'&&new URLSearchParams(location.search).get('slot')==='b'?'b':''
-const key='dubuTest10'+slot07+(playSeed?'seed'+playSeed:''),week='월화수목금토일',dates=[5,9,12],rent=20000,medical=[90000,370000,845000],due=medical.map(x=>x+rent)
+const key='cornsCinema11'+slot07+(playSeed?'seed'+playSeed:''),week='월화수목금토일',dates=[5,9,12],rent=20000,medical=[90000,370000,905000],due=medical.map(x=>x+rent)
 const spots=[['골목길',0,1,1],['달빛극장',4700,1.32,2],['별빛랜드',10700,1.65,4],['시네마 로얄',20200,1.90,7],['은하수 파크',32000,2.12,10]]
 const skills=[
 ['낙하 속도','',[3500,7500]],['옥수수 냄비','',[10500,21000,51500]],
 ['오일 해금','',[5400,6000,7200]],['씨앗 해금','',[3500,9400]],
 ['단체 손님','',[7500]],['자동 판매','',[5000]],['핀 추가','',[12500]],
 ['농장 관리','',[5800,11500]],['나초판','',[15200]],['컵 크기','',[7500,15800]],['열 조절','',[2800,4200,6700]],['룰렛 감속','',[3700,4800]]]
-const levels=[1,[3,6,7],[2,4,9],1,4,1,6,2,10,[6,8],[1,2,4],[2,6]],oils=['식용유','버터','올리브유','트러플유'],seeds=['기본','찰옥수수','황금옥수수'],oilCost=[1400,3100,3700,5500]
+const levels=[2,[3,6,7],[2,4,9],2,4,3,6,3,10,[6,8],[2,3,5],[2,6]],oils=['식용유','버터','올리브유','트러플유'],seeds=['기본','찰옥수수','황금옥수수'],oilCost=[700,1550,1850,2750]
 const pinNames=['점프','시럽','복제','동물','파우더'],pinColors=['#dcf5ff','#ffb746','#67dfbc','#ffa6b5','#ffe7a9'],types=[1,1,0,3,3,2,4,0,2,4]
 const screenEl=$('screen')
-function fresh(){return {state:'dawn',seed09:playSeed||Math.floor(Math.random()*4294967296),charms09:[],hard09:false,tier09:0,day:1,cash:18000,site:0,oil:0,seed:0,corn:[0,0,0],stock:[0,2,0,0,0],slots:[1,1],shapes:[1,2],pins:[4,6],retryToken:false,booking:null,tomorrow:null,lv:Array(12).fill(0),menu:0,cup:0,auto:true,pet:0,powder:[1,2],fields:[null,null],history:[],stars:0,paid:0,spent:0,investment:0,seen:[],speed:1,sound:true}}
+function fresh(){return {...cinemaSave11(),state:'intro',seed09:playSeed||Math.floor(Math.random()*4294967296),charms09:[],hard09:false,tier09:0,day:1,cash:18000,site:0,oil:0,seed:0,corn:[1,0,0],stock:[0,2,0,0,0],slots:[1,1],shapes:[1,2],pins:[4,6],booking:null,tomorrow:null,lv:Array(48).fill(0),menu:0,cup:0,auto:true,pet:0,powder:[1,2],fields:[null,null],history:[],stars:0,paid:0,spent:0,investment:0,seen:[],speed:1,sound:true}}
 let s=fresh(),saved=true
 try{let data=JSON.parse(localStorage.getItem(key));if(data&&data.day>=1&&data.day<=12)s=data}catch{saved=false}
 let sound=s.sound,ac,run=null,pick=-1,dawnTimer,prevState='',notice=''
-if(s.state==='sell'||s.state==='cook'){run=s.pending07;run.hud09=0;delete s.pending07}
+if(s.pending07){run=s.pending07;run.hud09=0;delete s.pending07}
 const live=()=>['ready','cook','sell'].includes(s.state),prep=()=>s.state==='prep'
 const spot=()=>spots[s.site],idx=()=>dates.findIndex(n=>n>=s.day)
-const amount=()=>36+s.lv[1]*9+s.seed*2+[4,6,2,2][s.oil]-s.menu*5
+const amount=()=>20+s.lv[1]*5+s.seed*2+[0,2,-1,-1][s.oil]-s.menu*3
 const spotRate=(site=s.site,seed=s.seed)=>seed||site<3?spots[site][2]:[1.8,1.95][site-3]
 const unit=()=>Math.round(4000*spotRate()*(1+s.seed*.06+farmExtra07()+[0,.05,.15,.25][s.oil]+s.menu*.17)*factors[s.cup]*(charm09('farm')&&s.seed?1.04:1)*(1+Math.min(5,Math.floor(s.stars/3))*.02))
-const wholesale06=()=>1500+(s.day>=10?18000:s.day>=7?6000:0)
-const food=()=>extraCorn()+oilFee09()+(s.seed?0:wholesale06()),fee=()=>placeFee09()+food()
+
+const food=()=>extraCorn(),fee=()=>placeFee09()+food()
 const sale=()=>s.day===4?1:[1,2,3,4,1,2,4][(s.day-1)%7],cost=k=>Math.round([0,2500,3000,3600,5200][k]*(sale()==k?.5:1))
 
-const rawChance=(level=s.lv[10])=>[.50,.30,.15,.05][level], shapeNames05=[...animals,'덜 익은 옥수수']
+const shapeNames05=[...animals,'덜 익은 옥수수']
 const potCharge10=()=>[0,1200,2400,9000][s.lv[1]]
 const pinCharge10=()=>s.lv[6]?8000:0
 const extraCorn=()=>potCharge10()+pinCharge10()
-const thresholds10=[0,35000,85000,180000,220000]
+const thresholds10=[20000,35000,85000,180000,220000]
 function share10(r=run){
- if(!r||!s.site||r.credit)return 0
- return Math.round(Math.max(0,r.gross-r.premium-(r.tips10||0)-thresholds10[s.site])*.6)
+ if(!r||r.credit)return 0
+ const x=Math.max(0,r.gross-r.premium-(r.tips10||0)-thresholds10[s.site])
+ return Math.round(x*.60+Math.max(0,x-50000)*.20+Math.max(0,x-150000)*.14)
 }
-
-
 
 function btn(t,fn,off=false,cl=''){return '<button class="'+cl+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+t+'</button>'}
 function select(k,opts,v){let desc=({"s.site":"장소","s.seed":"옥수수","s.oil":"오일","s.menu":"메뉴","s.slots[0]":"시럽 핀 1","s.slots[1]":"시럽 핀 2"})[k];return '<select aria-label="'+desc+'" onchange="'+k+'=+this.value;render()">'+opts.map(([t,off],i)=>'<option value="'+i+'" '+(off?'disabled ':'')+(i==v?'selected':'')+'>'+t+'</option>').join('')+'</select>'}
 function save(){
  try{
-  const inShift=(s.state==='cook'||s.state==='sell')&&run
+  const inShift=!!run
   localStorage.setItem(key,JSON.stringify(inShift?{...s,pending07:run,rolling08:rolling06}:s))
  }catch{saved=false}
 }
@@ -1095,22 +1369,88 @@ function confirmReset(){
 function gotoScreen(st){
 if(st==='farm'&&!s.lv[3])return
 pick=-1;notice='';s.state=st;render()}
-function reset(tier=0){const unlocked=hasTier09();s=fresh();s.tier09=Number(tier===1&&unlocked);s.unlocked09=unlocked;sound=true;run=null;d.close();gotoScreen('dawn')}
+function reset(tier=0){const unlocked=hasTier09();s=fresh();s.tier09=Number(tier===1&&unlocked);s.unlocked09=unlocked;sound=true;run=null;d.close();gotoScreen('intro')}
+// One screening admits one batch for every 40 expected visitors.
+function demand11(day=s.day){return day<3?1:Math.ceil(film11(day).audience/40)}
+function cinemaSave11(){
+ return {left11:1,rounds11:1,wheel11:0,wheels11:2,oils11:[1,0,0,0],proc11:0,oilSpent11:0,savedOil11:0,loan11:0,guided11:{},survey11:0,
+ pin11:{flavor:1,layers:1,strength:0,animal:1,growth:0,powder:1}}
+}
+function firstShift11(){if(s.state==='intro'){s.site=0;syncPins08();gotoScreen('ready')}}
+function filmTip11(cup){const m=film11();return s.day>=3&&m.bonus&&matches(cup,m)?m.bonus:0}
+function cornPrice11(i){return i===0?[750,1250,1750][s.day>=10?2:s.day>=7?1:0]:i===1?2200:3600}
+function dustRate11(){return 90+70*s.lv[20]}
+function cupLabel11(x){
+ const f=x.layers>1?syr.filter((a,i)=>x.glazeMask&(1<<i)).join('+'):syr[x.f]
+ return (x.layers===3?'트리플 ':x.layers===2?'더블 ':'')+f+' · '+animals[x.a]+' · '+oils[x.oil]
+}
+function aromas(){return [...new Set(s.slots.filter(k=>k&&s.stock[k]>0))]}
+function syncPins08(){
+ const p=s.pin11
+ p.flavor=1+s.lv[12];p.strength=s.lv[13];p.layers=1+s.lv[14];p.animal=1+s.lv[16];p.growth=s.lv[17];p.powder=1+s.lv[19];s.wheels11=2+s.lv[22]
+ const resize=(a,n,max,zero=false)=>Array.from({length:n},(_,i)=>a[i]!=null&&a[i]<=max?a[i]:i%max+1)
+ s.slots=resize(s.slots,2+s.lv[15],p.flavor)
+ s.shapes=s.day>=3?resize(s.shapes,1+s.lv[18],p.animal):[]
+ s.powder=s.day>=4?resize(s.powder,1+s.lv[6]+s.lv[21],p.powder):[]
+ s.pins=[4,6,-1,-1,-1,-1,-1,-1,-1,-1]
+ if(s.day>=2)s.pins[2]=38
+ if(s.day>=3)s.pins[3]=26
+ if(s.shapes.length>1)s.pins[4]=28
+ if(s.day>=4)s.pins[6]=16
+}
+function pins(){
+ const grid=Array.from({length:55},(_,i)=>({x:75+81*(i%11),y:213+65*Math.floor(i/11),type:i===49&&s.day>=2?6:5,k:0,animal:0}))
+ const place=(index,type,k=0,animal=0)=>Object.assign(grid[index],{type,k,animal})
+ s.slots.forEach((v,i)=>{if(v&&s.stock[v]>0)place([4,6,27,39][i],1,v)})
+ if(s.day>=2)place(38,0)
+ if(s.day>=3)place(14,2)
+ s.shapes.forEach((v,i)=>place([26,28,46][i],3,0,v))
+ s.powder.forEach((v,i)=>place([16,40,24,30][i],4,v))
+ if(s.lv[6]){place(42,0);place(18,2)}
+ if(s.lv[23])place(15,7)
+ if(s.lv[23]>1)place(25,8)
+ if(s.lv[23]>2)place(29,9)
+ return grid
+}
+function have11(){return s.corn.some(n=>n>0)&&s.oils11.some(n=>n>0)}
+function credit11(){
+ if(!prep()||run||s.loan11||have11())return
+ let charge=0
+ if(!s.corn.some(Boolean)){charge+=cornPrice11(0);s.corn[0]=1}
+ if(!s.oils11.some(Boolean)){charge+=oilFee09(0);s.oilSpent11+=oilFee09(0);s.oils11[0]=1}
+ if(charge<=s.cash){s.cash-=charge}else{s.loan11=charge;s.site=0}
+ s.proc11+=charge;d.close();render()
+}
+function pickAvailable11(){
+ if(!s.corn[s.seed])s.seed=Math.max(0,s.corn.findIndex(n=>n>0))
+ if(!s.oils11[s.oil])s.oil=Math.max(0,s.oils11.findIndex(n=>n>0))
+ for(let i=0;i<s.slots.length;i++)if(s.slots[i]&&!s.stock[s.slots[i]]&&s.stock.some(n=>n>0))s.slots[i]=Math.max(0,s.stock.findIndex(n=>n>0))
+}
+function pickWheel11(k,i){
+ if(s.state!=='ready'||!Number.isInteger(i)||i<0)return
+ if(k==='wheel11'?i>=s.wheels11:k==='seed'?i>s.lv[3]||!s.corn[i]:k==='oil'?i>s.lv[2]||!s.oils11[i]:true)return
+ s[k]=i;render()
+}
+function wheelBack11(){if(s.state==='ready'&&!run&&s.day>=2)gotoScreen('prep')}
+function ready(){
+ if(!prep()||run)return
+ if(!have11()){supply11();return}
+ if(s.cash<fee()&&s.site){
+   panel('대여료가 부족해요','<p>장소를 바꾸거나 오늘은 기본 대여료가 없는 골목길에서 시작할 수 있어요.</p>'+btn('골목길로 이동','s.site=0;d.close();ready()',false,'mint'));return
+ }
+ if(d.open)d.close()
+ syncPins08();pickAvailable11();gotoScreen('ready')
+}
 function help(){
- const section=(t,content,expanded=false)=>'<details'+(expanded?' open':'')+'><summary>'+t+'</summary><p>'+content+'</p></details>'
- panel('놀이 방법',section('조리와 판매','냄비를 누르고 금색이 화살표에 올 때 다시 누르세요. 3.5초 뒤 자동으로 멈춰요. 금색은 컵 기본 단가의 15%, 초록은 10%를 더해요. 잘 익은 면적만큼 주고 시럽이나 파우더 배율은 이 보너스에 적용하지 않아요. 조리 배속은 회전 속도에 영향을 주지 않아요.</p><p>팝콘이 빨간 선을 넘으면 컵이 오른쪽으로 움직여요. 주문서를 고르고 컵을 선택한 뒤 판매 금액을 누르세요. 숫자 1~4로 주문서를 고르고 Enter로 추천 컵을 선택해 다시 Enter로 팔 수 있어요. 마지막에 장사 종료를 누르세요.',true)+
- section('별 핀과 팝 웨이브','금색 별 한 개가 그 알의 기본 평가액에 25%를 더해요. 민트색 회전 핀이 꺼진 별을 모두 켜요. 하루 두 번까지예요. 팝콘이 내려올 때 핀 사이를 클릭해 주변 알을 띄워 보세요. W 키나 팝 웨이브 버튼을 누르면 알이 모인 곳을 골라 줘요. 띄운 팝콘이 새로운 핀을 맞히면 공중 콤보로 그 알의 값이 한 번만 15% 올라요. 빗나가면 기회를 쓰지 않아요.'+(s.day>1?' 거품이 가득 찬 탄산 핀은 이웃의 팝콘을 튕겨 올려요.':''))+
- section('장소와 운영비','영업을 시작하면 기본 대여료와 재료비를 내요. 유료 장소에서는 매출이 기준을 넘으면 초과분의 60%를 추가 대여료로 내요. 예약 수당과 팁, 의뢰·전시 수입에는 추가 요금이 없어요. 영화표는 기본 대여료만 할인해요. 장소를 고를 때 기준을, 정산 후 수익 내역에서 실제 비용을 볼 수 있어요.')+
- section('수레 장식과 의뢰','1·4·7·10일차에 수레 장식을 하나씩 고를 수 있어요. 효과는 이번 열두 날 동안 쌓여요. 장사 준비 화면에서 오늘의 의뢰를 누르면 더 큰 수당을 받는 도전 의뢰로 바꿀 수 있어요. 5·9·12일차 축제에서는 두 조건을 함께 완성하세요.')+
- section('두부의 보물밭','저녁에 두부 옆의 보물밭을 열고 반짝이는 흙을 파 보세요. 매일 세 번, 두부를 쓰다듬으면 한 번 더 팔 수 있어요. 전시한 기념품은 다음 날부터 매일 하나에 250원씩 벌어 줘요.')+
- section('마무리 핀과 연장전','기본 핀은 알을 튕기고 기능 핀은 자동으로 들어와요. 서로 다른 두 줄에 닿으면 그 알에 6%, 세 줄 이상이면 15%가 붙어요. 두 줄에 닿은 덜 익은 옥수수가 맨 아래 불꽃 핀을 지나면 한 판에 '+recoverMax09()+'알까지 다시 튀겨요.</p><p>세 줄 이상에 닿은 팝콘이 '+extraGoal08+'알 이상이면 다음 날 한 번 더 돌릴 수 있어요. 금색이면 기회를 아껴요. 다시 돌리면 첫 결과는 사라져요. 기회는 한 번까지만 저장해요.')+
- section('태그와 가격','덜 익은 옥수수는 컵을 채우지만 값이 붙지 않아요. 시럽은 마지막에 닿은 맛만 남아요. 잘 튀겨진 알 중 가장 넓은 면적을 차지하는 맛과 동물이 태그가 돼요.'+(s.day>=2?' 파우더는 닿은 알로 옮겨 가고 종류마다 각 알의 가격이 1.2배가 돼요.':'')+' 주문에 딱 맞으면 9%를 더 받아요. 별 세 개마다 다음 날 단가가 2%씩, 최대 10% 올라요.')+
- section('마감 후 농장과 내일의 예약','씨앗을 해금하면 저녁에 심을 수 있어요. 하루 한 밭만 돌볼 수 있어요. 물을 주면 한 판 더 수확하고 솎으면 특품이 돼요. 직송 옥수수는 기본 배송비가 들지 않아요.</p><p>내일의 예약에서 한 곳을 골라 다음 날 주문서 두 장을 예약으로 받아요. 한 컵씩 맞출 때마다 수당을 받아요. 조건이 맞지 않으면 일반 주문서로 팔 수 있어요.')+
- '<details><summary>월세와 두부의 병원비</summary>'+dates.map((n,i)=>row(n+'일차 청구',won(bill09(i)))).join('')+'<p>각 청구액에 월세 '+won(rent)+'이 포함돼요.</p></details><hr>'+btn('매출 현황','report()'))
+ const step=(n,t)=>'<h3>'+n+'</h3><p>'+t+'</p>'
+ panel('매점 근무 수첩','<div class="manual11">'+step('첫 출근','옥수수와 오일 한 판분이 준비돼 있어요. 재료와 룰렛을 고른 다음 팝콘 만들기를 누르세요. Space로 돌리고 멈출 수도 있어요.')+
+ step('룰렛과 핀볼','10초가 지나면 멈춰요. 알의 중심이 걸친 칸이 꽝, 배율 또는 맛을 정해요. 5초 뒤 팝콘이 터지면 A와 D로 아래 막대를 짧게 튕기세요. 핀에 마우스를 올리면 효과를 볼 수 있어요. 핀을 누르면 들어가고 다시 누르면 나와요. 핀 사이를 누르거나 W로 알을 띄워요.')+
+ step('한 컵 판매하기','쌓인 알이 빨간 선에 닿으면 컵이 오른쪽으로 빠져요. 위의 주문서와 완성 컵을 누른 뒤 금액을 눌러 파세요. 1~4로 주문서를 고르거나 Enter 두 번으로 추천 컵을 팔 수 있어요. 정산은 버튼으로 직접 진행해요.')+
+ (s.day>=2?step('아침 발주','둘째 날까지는 룰렛이 하루 1회예요. 옥수수 한 판과 오일 한 판이 있어야 한 번 돌려요. 발주에서 부족한 판 수만큼 구입하세요. 룰렛이나 재료가 먼저 소진되면 마감해요. 남은 재료는 다음 날로 넘어가요. 매장 대여료와 설비비는 하루 한 번만 내요.'):'')+
+ (s.day>=3?step('상영작과 수요','셋째 날부터 영화 관객 40명당 한 판씩, 남는 인원도 한 판으로 계산해요. 포스터나 매표소에서 인기 맛과 모양을 확인하세요. 맞춘 컵마다 추가 수당이 붙어요. 추가 대여료는 수당과 팁을 제외한 매출에서 장소별 기준을 넘은 금액에만 붙어요. 초과분 중 처음 5만 원은 60%, 다음 10만 원은 80%, 나머지는 94%예요.'):'')+
+ step('청구일','두부의 병원비와 월세는 5·9·12일차 저녁에 자동 납부해요. 마감할 때 잔액이 음수면 영업을 마쳐요.')+'</div>')
 }
 
-// Hand-drawn art for the recipe books, bottle shelf and takeaway cups.
-// Artwork shares the cart's enamel palette and has no document-global SVG IDs.
 const foodArt05=(()=>{
   const plum='#432537',cream='#fff6cd',peach='#f99579',gold='#ffca46'
   const colors=[
@@ -1242,12 +1582,12 @@ function galleryCard05(art,name,caption,color){
  return '<div class="galleryCard05"><div class="sample05" style="--tint:'+color+'">'+art+'</div><b>'+name+'</b><small>'+caption+'</small></div>'
 }
 function syrupBook05(){
- let cards=syr.map((name,i)=>i&&s.day>=unlockDays[i]?galleryCard05(cornArt05(0,i),name,'×'+mult[i].toFixed(2),colors[i]):'').join('')
- panel('시럽 도감','<div class="gallery05">'+cards+'</div><div class="caption05">시럽 핀에 닿은 팝콘에 마지막 맛의 배율만 적용돼요.</div>')
+ const cards=syr.map((name,i)=>i&&i<=s.pin11.flavor?galleryCard05(cornArt05(0,i),name,'×'+(mult[i]+.08*s.pin11.strength).toFixed(2),colors[i]):'').join('')
+ panel('시럽 도감','<div class="gallery05">'+cards+'</div><div class="caption05">처음 닿은 시럽부터 최대 '+s.pin11.layers+'겹을 인정해요. 더블과 트리플은 추가 맛의 가산분을 55%씩 더해요.</div>')
 }
 function cornBook05(){
- let cards=shapeNames05.map((name,i)=>i&&i<5&&s.day<2?'':galleryCard05(cornArt05(i,0),i===0?'일반 팝콘':name,i===5?'덜 익을 확률 '+rawChance()*100+'%':i?'크기 ×1.1':'기본 모양',i===5?'#ffa55c':'#f5d178')).join('')
- panel('팝콘 도감','<div class="gallery05">'+cards+'</div><div class="caption05">덜 익은 옥수수는 컵을 채우지만 판매가는 0원이에요. 열 조절을 올리면 더 잘 튀겨져요.'+(s.day>=2?'<br>서로 다른 동물 핀에 닿을 때마다 크기가 1.1배가 돼요.':'')+'</div>')
+ const cards=shapeNames05.map((name,i)=>i&&i<5&&(s.day<3||i>s.pin11.animal)?'':galleryCard05(cornArt05(i,0),i===0?'일반 팝콘':name,i===5?'꽝 판정':i?'크기 ×'+(1.1+.05*s.pin11.growth).toFixed(2):'기본 모양',i===5?'#ffa55c':'#f5d178')).join('')
+ panel('팝콘 도감','<div class="gallery05">'+cards+'</div><div class="caption05">덜 익은 알은 0원이에요.'+(s.day>=3?' 동물 핀을 맞힐 때마다 최대 3배까지 커지고 마지막 모양이 남아요.':'')+(s.day>=4?' 파우더는 맨 알에만 옮고 한 알에 '+dustRate11()+'원씩 더해져요.':'')+'</div>')
 }
 
 function report(){panel('매출 현황',ledger())}
@@ -1255,21 +1595,21 @@ function ledger(){return '<div id="sales">'+(s.history.map(h=>row(h.day+'일 · 
 // Each leaf is one purchase. Brass junctions group purchases without adding new requirements.
 // Each leaf corresponds to one tier. Junctions are labels, not additional purchases.
 // Each leaf corresponds to one tier. Junctions are labels, not additional purchases.
-const shopTree=[
- [1,1,424,87,'기계','옥수수 냄비','한 판에 9알을 더 넣어요. 추가 재료비는 매일 1,200원이에요.'],
- [1,2,260,79,'기계','옥수수 냄비','기본보다 18알을 더 넣어요. 추가 재료비는 매일 총 2,400원이에요.'],
- [1,3,96,79,'기계','옥수수 냄비','기본보다 27알을 더 넣어요. 추가 재료비는 매일 총 9,000원이에요.'],
+const basicTree11=[
+ [1,1,424,87,'기계','옥수수 냄비','한 판에 5알을 더 넣어요. 추가 재료비는 매일 1,200원이에요.'],
+ [1,2,260,79,'기계','옥수수 냄비','기본보다 10알을 더 넣어요. 추가 재료비는 매일 총 2,400원이에요.'],
+ [1,3,96,79,'기계','옥수수 냄비','기본보다 15알을 더 넣어요. 추가 재료비는 매일 총 9,000원이에요.'],
  [9,1,600,87,'기계','컵 크기','장사 준비에서 더 큰 컵을 고를 수 있어요. 기본 컵보다 용량은 약 20%, 한 컵 가격은 30% 늘어요.'],
  [9,2,762,79,'기계','컵 크기','가장 큰 컵을 쓸 수 있어요. 기본 컵보다 용량은 약 40%, 한 컵 가격은 60% 늘어요.'],
  [0,1,928,79,'기계','낙하 속도','중력을 10% 낮춰 팝콘이 더 천천히 떨어져요.'],
  [0,2,1092,79,'기계','낙하 속도','중력이 처음보다 20% 낮아져 팝콘이 더 천천히 떨어져요.'],
  [2,1,240,236,'조리','버터','식용유보다 한 판에 2알 더 넣고 한 컵 가격이 5% 올라요.'],
- [2,2,94,236,'조리','올리브유','한 컵 가격이 15% 올라요. 식용유보다 한 판에 2알 줄어요.'],
- [2,3,94,393,'조리','트러플유','한 컵 가격이 25% 올라요. 식용유보다 한 판에 2알 줄어요.'],
- [8,1,230,393,'조리','나초판','메뉴에 나초가 생겨요. 한 판 수량은 5개 줄고 한 컵 가격은 17% 올라요.'],
- [10,1,372,525,'조리','열 조절','덜 익은 알은 컵 가격에 보탬이 되지 않아요.'],
- [10,2,230,551,'조리','열 조절','열을 고르게 나눠 더 많은 알을 팝콘으로 튀겨요.'],
- [10,3,94,551,'조리','열 조절','냄비 온도를 일정하게 유지해 덜 익은 알을 더 줄여요.'],
+ [2,2,94,236,'조리','올리브유','한 컵 가격이 15% 올라요. 식용유보다 한 판에 1알 줄어요.'],
+ [2,3,94,393,'조리','트러플유','한 컵 가격이 25% 올라요. 식용유보다 한 판에 1알 줄어요.'],
+ [8,1,230,393,'조리','나초판','메뉴에 나초가 생겨요. 한 판 수량은 3개 줄고 한 컵 가격은 17% 올라요.'],
+ [10,1,372,525,'조리','열 조절','냄비의 꽝 구간이 9.5%p 줄어들어요. 최소 8%는 남아요.'],
+ [10,2,230,551,'조리','열 조절','꽝 구간을 총 17.1%p 줄여요. 최소 8%는 남아요.'],
+ [10,3,94,551,'조리','열 조절','꽝 구간을 총 22.5%p 줄여요. 최소 8%는 남아요.'],
  [6,1,1092,242,'영업','핀 추가','점프·복제·파우더 핀이 하나씩 늘어요. 핀 재료비가 매일 8,000원 추가돼요.'],
  [5,1,1092,398,'영업','자동 판매','손님에게 팔기 좋은 컵을 골라 자동으로 팔아요. 영업 중에 켜고 끌 수 있어요.'],
  [4,1,1092,554,'영업','단체 손님','첫 손님이 두 컵을 주문해요. 두 컵 모두 12% 비싸게 사요.'],
@@ -1277,10 +1617,10 @@ const shopTree=[
  [3,2,376,681,'재배','황금옥수수','황금옥수수를 심을 수 있어요. 수확하면 한 판에 4알, 한 컵 가격에 12%가 더해져요.'],
  [7,1,797,681,'재배','빠른 재배','새로 심은 옥수수를 다음 날 아침에 바로 수확해요.'],
  [7,2,945,681,'재배','풍년','한 번 수확할 때 3회분 대신 4회분을 얻어요.'],
- [11,1,762,232,'기계','룰렛 감속','초당 1.6회전에서 1.24회전으로 느려져요. 금색 칸에서 멈추기 쉬워져요.'],
- [11,2,928,232,'기계','룰렛 감속','초당 0.95회전까지 느려져요. 조리 배속과 관계없이 같은 속도로 돌아요.']
+ [11,1,762,232,'기계','룰렛 감속','초당 1.32회전에서 1.02회전으로 느려져요. 원하는 칸을 노려 보세요.'],
+ [11,2,928,232,'기계','룰렛 감속','초당 0.78회전까지 느려져요. 조리 배속과 관계없이 같은 속도로 돌아요.']
 ]
-const shopTreePaths=[
+const basicPaths11=[
  'M600 237C472 237 568 87 424 87','M424 87C343 87 341 79 260 79','M260 79H96',
  'M600 237V87','M600 87C680 87 681 79 762 79',
  'M600 237C905 237 780 79 928 79','M928 79H1092',
@@ -1318,6 +1658,60 @@ function shopTreeIcon(id,tier=1){
  }
  return '<svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#462737" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+picture+'</svg>'
 }
+let shopTree=basicTree11,shopTreePaths=basicPaths11,treePage11=0
+const pinTree11=[],pinPaths11=[]
+function branch11(i,cat,x,y,list){
+ list.forEach(([title,day,cost,tx,ty,desc],index)=>{
+   pinTree11.push([i,index+1,tx,ty,cat,title,desc])
+   pinPaths11.push('M'+x+' '+y+'L'+tx+' '+ty)
+   x=tx;y=ty
+ })
+ skills[i]=[cat,'',list.map(l=>l[2])]
+ levels[i]=list.map(l=>l[1])
+}
+branch11(12,'시럽',600,237,[['딸기',2,1600,440,88,'딸기 시럽 해금. 두 병을 받아요.'],['민트',4,3200,280,88,'민트 시럽 해금. 두 병을 받아요.'],['초코',5,4800,115,88,'초코 시럽 해금. 두 병을 받아요.']])
+branch11(13,'시럽',600,237,[['농축',3,5200,750,88,'묻은 시럽 한 겹당 배율에 0.08을 더해요.'],['농축',6,8100,930,88,'한 겹당 배율이 총 0.16 더 높아져요.']])
+branch11(14,'시럽',600,237,[['더블 시럽',3,3800,752,234,'먼저 맞은 두 시럽까지 인정해요. 추가 시럽의 가산분 55%를 받아요.'],['트리플 시럽',5,6500,922,234,'최대 세 겹으로 코팅해요. 색이 다른 줄무늬가 생겨요.']])
+branch11(15,'시럽',600,237,[['시럽 핀',2,2300,450,234,'시럽 핀을 한 개 추가해요. 영업 준비에서 맛을 고를 수 있어요.'],['시럽 핀',5,6100,279,234,'시럽 핀을 총 네 개로 늘려요.']])
+branch11(16,'동물',362,370,[['고양이',3,1800,221,366,'고양이 모양을 쓸 수 있어요.'],['토끼',4,2800,88,366,'토끼 모양을 쓸 수 있어요.'],['곰',6,4200,88,217,'곰 모양을 쓸 수 있어요.']])
+branch11(17,'동물',362,370,[['크기',4,4500,359,517,'동물 핀마다 1.15배 커져요. 최대 3배예요.'],['크기',7,7100,226,659,'동물 핀마다 1.2배 커져요. 최대 3배예요.']])
+branch11(18,'동물',362,370,[['동물 핀',3,2700,218,514,'동물 핀이 두 개로 늘어요. 마지막에 닿은 모양이 남아요.'],['동물 핀',6,5800,87,517,'동물 핀이 세 개로 늘어요.']])
+branch11(19,'파우더',838,370,[['치즈',4,1800,972,367,'치즈 파우더를 쓸 수 있어요.'],['갈릭',5,2900,1102,367,'갈릭 파우더를 쓸 수 있어요.'],['바질',7,4600,1102,219,'바질 파우더를 쓸 수 있어요.']])
+branch11(20,'파우더',838,370,[['단가',4,3600,846,515,'파우더가 묻은 알마다 90원 대신 160원을 더해요.'],['단가',6,6900,976,657,'파우더를 입힌 알 한 개에 230원을 더해요.']])
+branch11(21,'파우더',838,370,[['가루 핀',4,3500,977,514,'파우더 핀 한 개를 추가해요.'],['가루 핀',7,7200,1108,518,'파우더 핀 한 개를 더 추가해요.']])
+branch11(22,'룰렛',600,505,[['세 배 도전',2,2800,435,656,'세 번째 룰렛을 열어요. ×3 구간을 노려요.'],['시럽 파티',4,5300,595,657,'시럽 구간이 있는 네 번째 룰렛을 열어요.'],['황금 피날레',8,12700,765,665,'황금 피날레 룰렛을 열어요.']])
+branch11(23,'특수 핀',362,370,[['코팅 핀',3,2100,477,370,'울퉁불퉁한 팝콘을 동그랗게 감싸요.'],['팽이 핀',5,3700,601,370,'회전이 빨라지고 팝콘이 힘차게 튕겨요.'],['꿀 핀',7,5500,723,370,'끈끈한 팝콘이 다른 팝콘과 붙어 함께 움직여요.']])
+function treeTabs11(){
+ return '<nav class="treeTabs11">'+['설비와 재료','룰렛과 핀'].map((k,i)=>btn(k,'setTree11('+i+');nodes()',false,treePage11===i?'selected11':'')).join('')+'</nav>'
+}
+function treeIcon11(i,level){
+ if(i===14||(i>=19&&i<=21)||(i===23&&level===3))return branchArt11(i,level)
+ return i==='lock'||i<12?shopTreeIcon(i,level):i>=12&&i<=15?cornArt05(0,i===12?level+1:1):i<=18?cornArt05(i===16?level+1:1,0):i<22?charmIcon09('star'):i===22?shopTreeIcon(11,1):charmIcon09(['fire','oil','wind','farm'][level])
+}
+function setTree11(n){treePage11=n;shopTree=n?pinTree11:basicTree11;shopTreePaths=n?pinPaths11:basicPaths11}
+function rewardNode11(i,l){
+ if(i===12){s.stock[l+1]+=2;s.slots[s.slots.length-1]=l+1}
+ if(i===16)s.shapes[s.shapes.length-1]=l+1
+ if(i===19)s.powder[s.powder.length-1]=l+1
+ if(i===22)s.wheel11=l+1
+}
+
+function branchArt11(i,l){
+ const sugar=['#fff7e1','#ffbd48','#ffe082','#7bce87'][i===19?l:0]
+ let art=''
+ if(i===14){
+  const items=l===1?['#ffa332','#ff7991']:['#ffa332','#ff7991','#945949']
+  const shape='M12 55Q0 76 24 88Q41 95 52 84Q69 101 91 79Q101 51 80 40Q83 9 51 10Q21 10 22 40Q15 44 12 55Z'
+  art='<path d="'+shape+'" fill="'+items[0]+'"/><svg x="0" y="0" width="100" height="100" stroke="none"><path d="M40 14Q71 3 79 29Q87 59 66 89L47 78Q57 31 40 14" fill="'+items[1]+'"/>'+(l===2?'<path d="M77 39Q103 58 87 79Q77 88 65 89Q77 70 77 39" fill="'+items[2]+'"/>':'')+'</svg><path d="'+shape+'" fill="none"/><path d="M34 37Q33 26 45 24" fill="none" stroke="#fff6c8"/>'
+ }else if(i>=19&&i<=21){
+  art='<g transform="rotate(22 50 50)"><rect x="24" y="23" width="52" height="68" rx="13" fill="#fffdf0"/><path d="M25 47Q38 34 51 45T75 47V79Q75 90 63 90H36Q25 90 25 79Z" fill="'+sugar+'"/><rect x="20" y="12" width="60" height="21" rx="7" fill="#83dac6"/><path d="M36 21h1m13 0h1m13 0h1" stroke-width="7"/><path d="M50 49L55 60L66 61L58 69L60 80L50 74L40 80L42 69L34 61L45 60Z" fill="#fd9154" stroke-width="3"/></g>'
+ }else if(i===23&&l===3){
+   art='<path d="M24 32H76Q103 64 78 87Q50 98 22 87Q-1 64 24 32Z" fill="#ffbc2f"/><path d="M22 30Q10 53 28 50T44 60Q59 77 60 50Q85 58 79 30Z" fill="#ffe583"/><rect x="17" y="12" width="66" height="22" rx="8" fill="#d77343"/><path d="M27 63L31 73" stroke="#fff6c1"/>'
+ }
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" stroke="#462737" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+art+'</svg>'
+}
+
+
 function shopTreeState(n){
  const [i,level]=shopTree[n],lv=s.lv[i],price=skills[i][2][level-1]
  let required=[]
@@ -1327,7 +1721,7 @@ function shopTreeState(n){
  if(lv<level-1)required.push('앞 단계 노드를 먼저 해금하세요.')
  return {price,owned:lv>=level,locked:required.length!==0,required:required.join(' ')}
 }
-function exitShopTree(){
+function exitShopTree(){setTree11(0);
  d.classList.remove('treeModal')
 }
 function closeShopTree(){exitShopTree();d.close()}
@@ -1346,8 +1740,11 @@ function treeMove(event,n){
  })
  if(best!==n){nodes(best);d.querySelector('.tr-leaf[aria-pressed=true]')?.focus({preventScroll:true})}
 }
+function nodeCategory11(t){
+ return t==='동물'&&s.day<3||t==='파우더'&&s.day<4||t==='특수 핀'&&s.day<3?'미공개':t
+}
 function nodes(selected,paid=false){
- if(!prep())return
+ if(!prep()||s.day<2)return
  const marks=shopTree.map((item,n)=>shopTreeState(n))
  if(!Number.isInteger(selected)||!shopTree[selected]){
   const affordable=p=>!p.owned&&!p.locked&&p.price<=s.cash
@@ -1358,23 +1755,23 @@ function nodes(selected,paid=false){
  const [i,level,,,branch,name,effect]=shopTree[selected],p=marks[selected]
  const track=(path,kind)=>'<path class="tr-rim" d="'+path+'"/><path class="tr-wire '+kind+'" d="'+path+'"/>'
  const map='<svg viewBox="0 0 1200 780" preserveAspectRatio="none" aria-hidden="true" class="tr-paths"><g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">'+track('M600 237V505 M362 370H838','tr-open')+shopTreePaths.map((path,n)=>track(path,marks[n].locked?'tr-closed':marks[n].owned?'tr-owned':'tr-open')).join('')+'</g></svg>'
- const signs=[[600,237,'기계'],[362,370,'조리'],[838,370,'영업'],[600,505,'재배']].map(([x,y,t])=>'<div class="tr-label" style="left:'+x/12+'%;top:'+y/7.8+'%">'+t+'</div>').join('')
+ const signs=[[600,237,treePage11?'시럽':'기계'],[362,370,treePage11?'동물':'조리'],[838,370,treePage11?'파우더':'영업'],[600,505,treePage11?'룰렛':'재배']].map(([x,y,t])=>'<div class="tr-label" style="left:'+x/12+'%;top:'+y/7.8+'%">'+nodeCategory11(t)+'</div>').join('')
  const leaves=shopTree.map(([idx,l,x,y,b,title],n)=>{
-   let st=marks[n],display=st.locked?'미공개':title+(skills[idx][2].length>1&&idx!==2&&idx!==3&&idx!==7?' '+l:'')
+   let st=marks[n],display=st.locked?'미공개':title+(skills[idx][2].length>1&&![2,3,7,12,14,16,19,22,23].includes(idx)?' '+l:'')
    let hint=st.locked?st.required:st.owned?'해금 완료':won(st.price)
-   return '<button class="tr-leaf '+(st.locked?'tr-locked':st.owned?'tr-learned':'tr-next')+'" aria-label="'+b+' · '+display+' · '+hint+'" aria-pressed="'+(selected===n)+'" tabindex="'+(selected===n?0:-1)+'" style="left:'+x/12+'%;top:'+y/7.8+'%" onclick="nodes('+n+')" onkeydown="treeMove(event,'+n+')">'+shopTreeIcon(st.locked?'lock':idx,l)+(st.owned?'<span class="tr-tick">✓</span>':'')+(st.locked?'':'<span class="tr-name">'+display+'</span>')+'</button>'
+   return '<button class="tr-leaf '+(st.locked?'tr-locked':st.owned?'tr-learned':'tr-next')+'" aria-label="'+nodeCategory11(b)+' · '+display+' · '+hint+'" aria-pressed="'+(selected===n)+'" tabindex="'+(selected===n?0:-1)+'" style="left:'+x/12+'%;top:'+y/7.8+'%" onclick="nodes('+n+')" onkeydown="treeMove(event,'+n+')">'+treeIcon11(st.locked?'lock':idx,l)+(st.owned?'<span class="tr-tick">✓</span>':'')+(st.locked?'':'<span class="tr-name">'+display+'</span>')+'</button>'
  }).join('')
  const insufficient=p.price>s.cash,afterFee=fee()+(i===1?[0,1200,2400,9000][level]-potCharge10():i===6?8000:0)
- const heat=i===10&&!p.locked?'<span class="tr-heat">한 알이 덜 익을 확률 <strong>'+Math.round(rawChance(level-1)*100)+'% → '+Math.round(rawChance(level)*100)+'%</strong></span>':''
- const detail='<div class="tr-detail" aria-live="polite"><div class="tr-category">'+branch+(p.locked?'':' · '+level+'단계')+'</div>'+
- '<div class="tr-pic '+(p.locked?'tr-shade':'')+'">'+shopTreeIcon(p.locked?'lock':i,level)+'</div>'+
- '<h3>'+(p.locked?'미공개 노드':name)+'</h3><p>'+(p.locked?p.required:heat+effect)+'</p>'+
+
+ const detail='<div class="tr-detail" aria-live="polite"><div class="tr-category">'+nodeCategory11(branch)+(p.locked?'':' · '+level+'단계')+'</div>'+
+ '<div class="tr-pic '+(p.locked?'tr-shade':'')+'">'+treeIcon11(p.locked?'lock':i,level)+'</div>'+
+ '<h3>'+(p.locked?'미공개 노드':name)+'</h3><p>'+(p.locked?p.required:effect)+'</p>'+
  (p.owned?'<div class="tr-complete">✓ '+(paid?'해금했어요!':'해금 완료')+'</div>':p.locked?'<div class="tr-wait">해금 조건 미달</div>':
  '<div class="tr-price"><span>비용</span><b>'+won(p.price)+'</b></div>'+
  '<button class="tr-buy" onclick="learn('+i+','+level+')"'+(insufficient?' disabled':'')+'>'+(insufficient?'잔액 부족':'해금하기')+'</button>'+
  '<div class="tr-left">'+(insufficient?won(p.price-s.cash)+' 더 필요해요':s.cash-p.price<afterFee?'구매 후 영업비가 부족해요.':'구매 후 '+won(s.cash-p.price))+'</div>')+'</div>'
- const root='<div class="tr-root">'+shopTreeIcon('cart')+'</div>'
- const content='<div class="tr-window"><div class="tr-head"><h2>업그레이드 노드</h2><div class="tr-funds">'+shopTreeIcon('coin')+won(s.cash)+'</div><button class="tr-close" aria-label="닫기" onclick="closeShopTree()">×</button></div>'+
+ const root=treePage11?'':'<div class="tr-root">'+shopTreeIcon('cart')+'</div>'
+ const content='<div class="tr-window"><div class="tr-head"><h2>업그레이드 노드</h2>'+treeTabs11()+'<div class="tr-funds">'+shopTreeIcon('coin')+won(s.cash)+'</div><button class="tr-close" aria-label="닫기" onclick="closeShopTree()">×</button></div>'+
  '<div class="tr-inner"><div class="tr-board" role="group" aria-label="업그레이드 선택" aria-describedby="tr-controls">'+map+signs+root+leaves+'</div>'+detail+'</div>'+
  '<div class="tr-footer"><span class="tr-total">해금 '+marks.filter(m=>m.owned).length+' / '+marks.length+'</span><span id="tr-controls">노드를 누르거나 방향키로 이동해 효과와 비용을 확인하세요.</span></div></div>'
  if(d.classList&&!d.classList.contains('treeModal')){
@@ -1386,13 +1783,13 @@ function nodes(selected,paid=false){
  if(keyboard)d.querySelector('.tr-leaf[aria-pressed=true]')?.focus({preventScroll:true})
 }
 function learn(i,level=s.lv[i]+1){
- if(!prep()||level!==s.lv[i]+1)return
+ if(!prep()||s.day<2||level!==s.lv[i]+1)return
  const n=shopTree.findIndex(([index,t])=>index===i&&t===level)
  if(n<0)return
  let p=shopTreeState(n)
  if(p.locked||p.owned||s.cash<p.price)return
  s.cash-=p.price;s.investment+=p.price;s.lv[i]++
- syncPins08()
+ syncPins08();rewardNode11(i,level)
  beep(670);render();nodes(n,true)
 }
 
@@ -1407,17 +1804,25 @@ $('day').textContent=(s.tier09?'야간 · ':'')+s.day+'일차 · '+week[(s.day-1
 $('cash').textContent=won(s.cash+(run?.gross||0)-share10());$('wallet').hidden=['pet','dawn'].includes(s.state)
 }
 function render(){
-clearTimeout(dawnTimer);setWorld();header();save()
-$('play').hidden=!live();screenEl.hidden=live();screenEl.className=['pet','dawn'].includes(s.state)?'immersive':prevState!==s.state?'entering':''
-if(prevState!==s.state&&!(live()&&['ready','cook','sell'].includes(prevState)))window.scrollTo(0,0)
-prevState=s.state
-if(live()){$('order')._last=null;update();draw(0);return}
-if(s.state=='dawn'){screenEl.innerHTML=dawnHTML();dawnTimer=setTimeout(finishDawn,matchMedia('(prefers-reduced-motion: reduce)').matches?450:1900);return}
-if(s.state=='prep'){screenEl.innerHTML=prepHTML();draw(0);$('sample08').getContext('2d').drawImage(g,0,0);return}
-const scroll05=$('sales05')?.scrollLeft||0
+ clearTimeout(dawnTimer);setWorld();header();save()
+ const wheel=wheelScreen11(),play=live()&&!wheel
+ const over=wheel||['prep','intro','round11'].includes(s.state)
+ document.body.dataset.focus11=over?'full':play?'field':'rest'
+ $('play').hidden=!play;screenEl.hidden=play;screenEl.className=over?'fullScreen11':s.state==='dawn'?'immersive':''
+ $('syrBookBtn').hidden=$('cornBookBtn').hidden=s.day===1
+ if(prevState!==s.state)window.scrollTo(0,0)
+ prevState=s.state
+ if(play){screenEl.innerHTML='';$('order')._last=null;update();draw(0);return}
+ if(wheel){screenEl.innerHTML=rouletteHTML11();drawWheel11(0);return}
+ if(s.state==='intro'){screenEl.innerHTML=introHTML11();return}
+ if(s.state==='round11'){screenEl.innerHTML=roundHTML11();return}
+ if(s.state==='prep'){screenEl.innerHTML=lobbyHTML11();return}
+ if(s.state==='dawn'){screenEl.innerHTML=dawnHTML();dawnTimer=setTimeout(finishDawn,matchMedia('(prefers-reduced-motion: reduce)').matches?450:1700);return}
+ const scroll05=$('sales05')?.scrollLeft||0
  screenEl.innerHTML=evening05()
  if(scroll05&&$('sales05'))$('sales05').scrollLeft=scroll05
 }
+
 function heading(t,sub=''){return '<div class="bar sectionHead"><h2>'+t+'</h2>'+sub+'</div>'}
 function coach(k,t){return '<div class="coach"><b>'+k+'</b><span>'+t+'</span></div>'}
 const stageEl=$('stage')
@@ -1461,31 +1866,8 @@ function setWorld(){
  worldKey=key
  }
 }
-function banner06(){
- const board=$('banner06'),notes=[]
- if(prep()||live()){
-  if(s.day===1)notes.push('첫 영업 · 캐러멜 시럽 2병')
-  if(powderDays.includes(s.day))notes.push(powders[powderDays.indexOf(s.day)]+' 파우더 도착')
-  if(dates.includes(s.day))notes.push('오늘 납부 마감')
-  for(const [name,,,day] of spots)if(day===s.day&&day>1)notes.push(name+' 개장')
-  if(s.day>1&&unlockDays.includes(s.day))notes.push(syr[unlockDays.indexOf(s.day)]+' 시럽 입고')
-  if(s.harvest===s.day)notes.push(seeds[s.harvestType]+' 수확')
-  if(!notes.length&&farmStatus07())notes.push(farmStatus07())
-  if(!notes.length&&s.day>=7)notes.push('상위 두 장소는 농장 직송 우대')
-  if(!notes.length)notes.push(spot()[0]+' · '+(prep()?'영업 준비':'영업 중'))
- }else if(s.state!=='dawn'&&s.day<12&&s.cash>=0){
-  if(s.tomorrow)notes.push('내일 예약 · '+bookingLabel07(s.tomorrow))
-  if(farmStatus07())notes.push(farmStatus07())
-  else if(s.lv[3]&&s.day+(s.lv[7]?1:2)<=12)notes.push('빈 밭에 옥수수를 심을 수 있어요')
-  else if(!s.petted)notes.push('오늘 영업을 마쳤어요')
- }
- board.hidden=!notes.length
- const parts=notes.slice(0,prep()?1:3)
- while(parts.length>1&&parts.join(' · ').length>25)parts.pop()
- const content=parts.join(' · ')
- board.style.fontSize=content.length>22?'20px':content.length>19?'22px':'24px'
- if(board.textContent!==content)board.textContent=content
-}
+function banner06(){$("banner06").hidden=true}
+
 function headingTip06(){return prepHint08()}
 function gauge05(){
  const j=idx(),gap=dates[j]-s.day,t=bill09(j),available=Math.max(0,s.cash+bonus09()-share10()+(run?.gross||0)-(run?.credit?run.fee:0)),met=available>=t
@@ -1495,22 +1877,22 @@ function gauge05(){
 const choices={
  cup:{title:'컵 크기',symbol:9,options:()=>s.lv[9]?cupsizes.slice(0,s.lv[9]+1).map((n,i)=>[n,'단가 ×'+factors[i]]):[]},
  site:{title:'장소',symbol:'place',options:()=>spots.filter(x=>s.day>=x[3]).map(([n,p,m],site)=>[n,won(placeFee09(site))+' · ×'+spotRate(site)+(site>=3&&s.seed?' 직송':'')])},
- seed:{title:'옥수수',symbol:3,options:()=>seeds.slice(0,s.lv[3]+1).map((n,i)=>[i?n:'기본 옥수수',i?farmStock07(i):won(wholesale06()+extraCorn()),i&&!s.corn[i]])},
+ seed:{title:'옥수수',symbol:3,options:()=>seeds.slice(0,s.lv[3]+1).map((n,i)=>[i?n:'기본 옥수수',i?farmStock07(i):won(cornPrice11(0)),i&&!s.corn[i]])},
  oil:{title:'오일',symbol:2,options:()=>oils.slice(0,s.lv[2]+1).map((n,i)=>[n,won(oilFee09(i))])},
- menu:{title:'메뉴',symbol:8,options:()=>s.lv[8]?[['팝콘','기본'],['나초','−5알 · 단가 +17%']]:[]}
+ menu:{title:'메뉴',symbol:8,options:()=>s.lv[8]?[['팝콘','기본'],['나초','−3알 · 단가 +17%']]:[]}
 }
 function setRecipe(k,i){
  if(!prep()||!choices[k])return
  let o=choices[k].options()[i]
  if(!o||o[2])return
- s[k]=i;d.close();render()
+ s[k]=i;d.close();render();choices11()
 }
 function choose(k){
  let a=choices[k]
  if(!a||s.state!='prep')return
  let options=a.options()
  if(!options.length)return
- panel(a.title+' 선택',(k==='site'?'<p class="terms10">예약 수당·팁을 뺀 매출 중 기준을 넘은 금액의 60%가 대여료에 더해져요.</p>':'')+'<div class="picklist">'+options.map(([name,cost,off],i)=>btn(icon(a.symbol,i)+name+'<small>'+cost+(k==='site'&&i?'<br>기준 '+won(thresholds10[i]):'')+(i==s[k]?' ✓':'')+'</small>',"setRecipe('"+k+"',"+i+")",off,i==s[k]?'chosen':'')).join('')+'</div>')
+ panel(a.title+' 선택',(k==='site'?'<p class="terms10">수당과 팁을 뺀 매출이 장소별 기준을 넘으면 추가 대여료가 붙어요. 초과분 중 처음 5만 원은 60%, 다음 10만 원은 80%, 나머지는 94%예요.</p>':'')+'<div class="picklist">'+options.map(([name,cost,off],i)=>btn(icon(a.symbol,i)+name+'<small>'+cost+(k==='site'?'<br>기준 '+won(thresholds10[i]):'')+(i==s[k]?' ✓':'')+'</small>',"setRecipe('"+k+"',"+i+")",off,i==s[k]?'chosen':'')).join('')+'</div>')
 }
 function recipeRow(k){
  let a=choices[k],list=a.options()
@@ -1519,64 +1901,141 @@ function recipeRow(k){
  return list.length==1?'<div class="pickRow static">'+content+'</div>':btn(content+'<span class="chevron">›</span>',"choose('"+k+"')",false,'pickRow')
 }
 // The same board supplies the preview, physics and order generator.
-const autoLayout08=[4,6,38,26,28,14,16,40,18,5]
-function syncPins08(){
- s.pins=autoLayout08.slice(0,s.day===1?2:s.lv[6]?10:7)
+// Orders are measured in pans. The purchase and its receipt share one quote.
+function canPrep11(){
+ return s.state==='prep'&&s.day>=2
 }
-function pins(){
- const board=Array.from({length:55},(_,i)=>({x:75+81*(i%11),y:240+72*Math.floor(i/11),type:i===49?6:5,k:0,animal:0}))
- for(const [i,place] of s.pins.entries()){
-  const p=board[place],type=types[i]
-  p.type=type
-  if(type===1){p.k=s.slots[i];if(!p.k)p.type=5}
-  if(type===3)p.animal=s.shapes[i-3]
-  if(type===4)p.k=s.powder[i===6?0:1]
+function stockPlan11(){
+ const count=a=>a.reduce((total,x)=>total+(x||0),0)
+ const n=s.left11,c=count(s.corn),o=count(s.oils11)
+ const corn=Math.max(0,n-c),oil=Math.max(0,n-o)
+ const bundle=corn*cornPrice11(0)+oil*oilFee09(0)
+ const first=(c?0:cornPrice11(0))+(o?0:oilFee09(0))
+ return {n,c,o,corn,oil,bundle,first}
+}
+function procure11(kind,i=0){
+ if(!canPrep11()||!Number.isInteger(i)||i<0)return false
+ let corn=0,oil=0
+ if(kind==='bundle'){
+  if(i!==0)return false
+  const p=stockPlan11()
+  corn=p.corn;oil=p.oil
+ }else if(kind==='corn'&&i<=s.lv[3]&&i<s.corn.length)corn=1
+ else if(kind==='oil'&&i<=s.lv[2]&&i<s.oils11.length)oil=1
+ else return false
+ if(!(corn+oil))return false
+ const oilCostNow=oil?oil*oilFee09(i):0
+ const costNow=oilCostNow+(corn?corn*cornPrice11(i):0)
+ if(!Number.isFinite(costNow)||costNow<0||costNow>s.cash)return false
+ s.cash-=costNow
+ s.proc11=(s.proc11||0)+costNow
+ if(corn)s.corn[i]=(s.corn[i]||0)+corn
+ if(oil){
+   s.oils11[i]=(s.oils11[i]||0)+oil
+   s.oilSpent11=(s.oilSpent11||0)+oilCostNow
+   s.savedOil11=(s.savedOil11||0)+oil*oilCost[i]-oilCostNow
  }
- return board
+ const name=kind==='bundle'?'부족한 재료':corn?(i?seeds[i]:'기본 옥수수'):oils[i]
+ beep(692,.09)
+ render()
+ supply11(name+' 발주 완료　−'+won(costNow))
+ return true
 }
-function aromas(){return [...new Set(s.slots.filter(Boolean))]}
-function ingredients08(){
- const list=(k,i,name,values,min,tint,preview='')=>{
-  const v=s[k][i],id=k+i
-  const opts=values.map((item,n)=>n<min?'':'<option value="'+n+'" '+(n===v?'selected ':'')+(k==='slots'&&n&&!s.stock[n]?'disabled ':'')+'>'+item+'</option>').join('')
-  return '<label class="flavorRow08" for="'+id+'">'+(preview||'<i style="background:'+tint+'">✦</i>')+'<span>'+name+' '+(i+1)+'</span><select aria-label="'+name+' '+(i+1)+'" id="'+id+'" onchange="s.'+k+'['+i+']=+this.value;render()">'+opts+'</select></label>'
+function prepFunds11(){
+ return '<div class="ppFunds11"><span>'+icon('coin')+'보유금 <b>'+won(s.cash)+'</b></span><span>오늘 영업비 <b>'+won(fee())+'</b></span></div>'
+}
+function supplyList11(kind,n,held){
+ const corn=kind==='corn',name=corn?'옥수수':'오일',count=Math.max(0,n-held)
+ const list=corn?seeds:oils,cap=corn?s.lv[3]:s.lv[2]
+ const lines=list.slice(0,cap+1).map((label,i)=>{
+    const title=corn&&!i?'기본 옥수수':label,price=corn?cornPrice11(i):oilFee09(i)
+    const have=(corn?s.corn:s.oils11)[i]||0
+    const off=price>s.cash?' disabled':''
+    const aria=title+' 1판 발주 '+won(price)
+    return '<button class="ppItem11"'+off+' aria-label="'+aria+'" onclick="procure11(\''+kind+'\','+i+')">'+
+      icon(corn?3:2,i)+'<span><b>'+title+'</b><small>보유 '+have+'판</small></span><span><b>'+won(price)+'</b><small>+1판</small></span></button>'
+ }).join('')
+ return '<section class="ppSection11"><h3>'+name+' <span class="'+(count?'ppNeed11':'')+'">'+held+' / '+n+'판　'+(count?count+'판 부족':'준비 완료')+'</span></h3>'+lines+'</section>'
+}
+function supply11(message=''){
+ if(!canPrep11())return
+ const p=stockPlan11()
+ const note='룰렛 한 번마다 옥수수와 오일이 한 판씩 필요해요.'
+ let action='',tip=''
+ if(p.first>s.cash){
+   tip='한 판을 만들 재료비가 모자라요. 골목길에서 외상으로 한 판만 시작할 수 있어요.'
+   action=btn('한 판 외상 발주','d.close();credit11()',false,'primary')
+ }else if(p.bundle){
+   action=btn('기본 재료로 부족분 채우기　'+won(p.bundle),"procure11('bundle')",p.bundle>s.cash,'primary')
+   tip='기본 옥수수 '+p.corn+'판과 식용유 '+p.oil+'판을 더 준비해요.'
+   if(p.bundle>s.cash)tip='전부 사기 어렵다면 한 판씩 발주하세요.'
+   else if(p.bundle+fee()>s.cash)tip='모두 발주하면 영업비가 부족해요. 장소를 바꾸거나 한 판씩 발주하세요.'
+ }else if(fee()>s.cash){
+   tip='재료는 충분하지만 영업비가 모자라요. 영업 준비에서 장소를 다시 골라 보세요.'
+   action=btn('다른 장소 고르기','choices11()',false,'mint')
+ }else{
+   tip='두 재료가 모두 준비됐어요. 조리할 때 원하는 품종과 오일을 고르세요.'
+   action=btn('발주 마치기','d.close()',false,'mint')
  }
- let items=s.slots.map((v,i)=>list('slots',i,'시럽',syr.filter((_,k)=>unlockDays[k]<=s.day).map((name,k)=>k?name+' · '+s.stock[k]+'병':'사용 안 함'),0,colors[v],cornArt05(0,v))).join('')
- if(s.day>=2){
-  items+=s.shapes.map((v,i)=>list('shapes',i,'동물',animals,1,'',cornArt05(v,0))).join('')
-  items+=s.powder.slice(0,s.lv[6]?2:1).map((v,i)=>list('powder',i,'파우더',powders.filter((_,k)=>powderDays[k]<=s.day),1,powderColors[v])).join('')
+ panel('옥수수와 오일 발주','<div class="pp11">'+prepFunds11()+
+  '<p class="ppLead11">'+note+'</p><div class="ppTwo11">'+supplyList11('corn',p.n,p.c)+supplyList11('oil',p.n,p.o)+'</div>'+
+  '<div class="ppRecap11" role="status">'+(message?'<b>'+message+'</b>':'')+tip+'</div><div class="ppButtons11">'+action+'</div></div>')
+}
+function prepOptions11(key){
+ const p=s.pin11
+ if(key==='slots')return syr.slice(0,p.flavor+1).map((name,i)=>({k:i,title:i?name+' ('+(s.stock[i]||0)+'병)':'시럽 없음',off:i>0&&!s.stock[i]}))
+ if(key==='shapes'&&s.day>=3)return animals.slice(1,p.animal+1).map((name,i)=>({k:i+1,title:name}))
+ if(key==='powder'&&s.day>=4)return powders.slice(1,p.powder+1).map((name,i)=>({k:i+1,title:name}))
+ return []
+}
+function setPinChoice11(key,index,value){
+ if(!canPrep11())return false
+ const entry=prepOptions11(key).find(o=>o.k===value&&!o.off)
+ if(!entry||!Number.isInteger(index)||index<0||index>=s[key].length)return false
+ s[key][index]=value
+ beep(538,.06);render();choices11();return true
+}
+function pinChoices11(key,name){
+ const list=prepOptions11(key)
+ if(!list.length||!s[key]?.length)return ''
+ const selectors=s[key].map((v,i)=>{
+   const options=list.map(o=>'<option value="'+o.k+'"'+(v===o.k?' selected':'')+(o.off?' disabled':'')+'>'+o.title+'</option>').join('')
+   const symbol=key==='powder'?'<span class="ppDust11" style="--pow:'+powderColors[v]+'"></span>':cornArt05(key==='shapes'?v:0,key==='slots'?v:0)
+   const label=name+' 핀 '+(i+1)
+   return '<label class="ppSelect11">'+symbol+'<span>'+label+'</span><select aria-label="'+label+'" onchange="setPinChoice11(\''+key+'\','+i+',Number(this.value))">'+options+'</select></label>'
+ }).join('')
+ return '<div class="ppPins11">'+selectors+'</div>'
+}
+function choices11(){
+ if(!canPrep11())return
+ // A new node can add slots after this morning’s stock check. Retain a
+ // deliberate "no syrup" (0); only substitute depleted/invalid bottles.
+ const first=s.stock.findIndex((n,i)=>i>0&&i<=s.pin11.flavor&&n>0)
+ let fixed=false
+ for(let i=0;i<s.slots.length;i++){
+   const v=s.slots[i]
+   if(first>0&&v!==0&&!(v>0&&v<=s.pin11.flavor&&s.stock[v]>0)){
+    s.slots[i]=Math.max(0,first);fixed=true
+   }
  }
- return '<article class="flavor08"><h2>맛과 모양</h2>'+items+'<p>같은 시럽은 한 병만 써요.</p></article>'
-}
-function prepHTML(){
- const credit=needCredit(),blocked=!credit&&s.cash<fee()
- return launchers09()+'<article class="prepBox"><div class="prepTitle">'+icon(1)+'<h2>장사 준비</h2></div><div class="prepBody">'+['site','menu','seed','oil','cup'].map(recipeRow).join('')+
- '<div class="prepCosts">'+row('한 판 '+amount()+'알','덜 익을 확률 '+(rawChance()*100)+'%')+'</div>'+gauge05()+'</div></article>'+
- '<button id="preview08" aria-label="조리 기계 미리보기에서 영업 준비" onclick="ready()" '+(blocked?'disabled':'')+'><canvas width="1920" height="1580" id="sample08"></canvas></button>'+ingredients08()+
- '<div class="prepBottom">'+btn(icon('tree')+'업그레이드 노드','nodes()',false,'mint iconbtn')+'<aside class="hint">'+icon('dog')+'<span>'+headingTip06()+'</span></aside>'+btn(credit?'골목길 외상 영업':blocked?'영업비 부족':'기계로 이동 →','ready()',blocked,'primary iconbtn')+'</div>'
-}
-function ready(){
- if(!prep())return
- if(needCredit())s.site=s.seed=s.oil=0
- if(!needCredit()&&fee()>s.cash)return
- gotoScreen('ready')
-}
-function feedback08(r){
- const retry=r?.phase==='retry'
- $('again08').hidden=!retry
- $('pot').disabled=s.state==='sell'||retry
-}
-function prepHint08(){
- if(s.cash<fee())return needCredit()?'골목길에서 외상으로 영업할 수 있어요.':'영업비가 부족해요. 장소나 재료를 바꿔 보세요.'
- if(s.day===2)return '냄비가 기울 때 핀 사이를 클릭해 보세요. 다시 뜬 알이 새 핀을 맞히면 값이 15% 올라요.'
- if(s.day===1)return '두부의 병원비를 모으는 첫날이에요. 열 조절을 배우면 덜 익은 알이 줄어요.'
- if(s.booking)return '오늘의 예약　'+bookingLabel07(s.booking)+'　각 1컵'
- if(s.harvest===s.day)return '오늘 수확한 옥수수를 골라 뒀어요. 같은 품종은 특품부터 써요.'
- if(dates.includes(s.day))return '오늘 마감 후 자동으로 납부해요. 설비를 살 때 잔액을 확인하세요.'
- if(!s.lv[3])return '씨앗을 해금하면 마감 후 농장에서 옥수수를 기를 수 있어요.'
- return '화면 아래 불꽃 핀은 덜 익은 옥수수를 한 판에 '+recoverMax09()+'알까지 다시 튀겨 줘요.'
+ if(fixed)save()
+ const next=(fn,label,art,glow)=>btn(art+'<span>'+label+'</span>',fn,false,glow?'ppNew11':'')
+ const hasOffer=charmReady09()
+ const controls=next('charmsPanel09()',hasOffer?'수레 장식 고르기':'수레 장식',charmIcon09('wind'),hasOffer)+
+  (s.day>=3?next('tasksPanel09()','오늘의 의뢰',pennant09(s.hard09),false):'')+
+  next('report()','매출 현황',icon('coin'))+
+  next('syrupBook05()','시럽 도감',cornArt05(0,1))+
+  next('cornBook05()','팝콘 도감',cornArt05(0,0))
+ const pinlist=pinChoices11('slots','시럽')+pinChoices11('shapes','동물')+pinChoices11('powder','파우더')
+ const hint=s.slots.length>1?'여러 핀에 같은 시럽을 쓰면 한 판에 한 병만 들어요.':'시럽은 한 판에 한 병씩 들어요.'
+ panel('영업 준비','<div class="pp11">'+prepFunds11()+
+   '<p class="ppLead11">'+(fee()>s.cash?'영업비가 부족해요. 장소 대여료를 확인하세요.':'영업비에는 기본 대여료와 냄비·핀 추가 재료비가 들어요.')+'</p>'+
+   '<div class="ppTwo11 ppLayout11"><section class="ppSection11"><h3>오늘의 매점</h3>'+['site','menu','cup'].map(recipeRow).join('')+'</section>'+
+   '<section class="ppSection11"><h3>자동 배치 핀</h3>'+pinlist+'<p class="ppHint11">'+hint+'</p></section></div>'+
+   '<div class="ppShortcuts11">'+controls+'</div></div>')
 }
 
+function feedback08(){$('pot').disabled=s.state==='sell'}
 function glassFrame(){
  scene=s.site
  if(bg.width!==1920||bg.height!==1580){bg.width=1920;bg.height=1580}
@@ -1604,19 +2063,7 @@ function glassFrame(){
  for(const x of [321,639])path([x,21,x+3,27,x+9,29,x+3,31,x,37,x-3,31,x-9,29,x-3,27],gold)
  label(spot()[0],480,29,23,cream)
 
- // The two gold rails share the contact surfaces used by rollDownChute.
- path([22,551,655,683,655,770,22,770],'#721f36',3)
- path([940,551,805,683,805,770,940,770],'#721f36',3)
- path([38,574,426,655,38,655],'#91273a',2,'#ab3943')
- path([923,591,858,655,923,655],'#91273a',2,'#ab3943')
- box(0,671,960,118,0,'#462239')
- box(0,675,960,6,0,'#33182e')
- path([20,548,655,680,655,694,20,565],gold,4)
- path([940,548,805,680,805,694,940,569],gold,4)
- path([28,554,647,683],null,3,cream);path([934,560,811,681],null,3,cream)
- for(const [x,y] of [[21,556],[940,557],[651,686],[809,686]]){
-  circle(x,y,8,'#d87933',2.5);circle(x-1,y-1,4,gold)
- }
+
  box(0,764,960,26,0,'#342033',3)
  box(0,766,960,5,0,'#887184')
  box(0,786,960,4,0,red)
@@ -1696,7 +2143,7 @@ const powderSpots07=[
  [[0,-5,1.55],[6,4,1.6],[-6,4,1.6],[-2,0,1.25]]
 ]
 function drawPiece(b,x,y,a,base){
- drawPieceCore07(b,x,y,a,base)
+ paintPop11(b,x,y,a,base)
  if(b.raw||!(b.dust&15))return
  const z=base*b.size,spots=powderSpots07[b.shape?1:s.menu?2:0]
  c.save();c.translate(x,y);c.rotate(b.shape?.18*Math.sin(a):a);c.scale(z,z)
@@ -1756,58 +2203,91 @@ function drawBang(r){
   const a=i*Math.PI/13,rad=i%2?93:130
   points.push(Math.cos(a)*rad,Math.sin(a)*rad*.65)
  }
- path(points,gold,5);label('팡!',0,0,64,red,9);c.restore()
+ path(points,gold,5);label('POP!',0,0,74,red,10);c.restore()
 }
-
-
-
-function needCredit(){return s.cash<extraCorn()+oilFee09(0)+(!s.corn[1]&&!s.corn[2]?wholesale06():0)}
 
 function usePot(){
  if(d.open)return
- if(s.state==='ready')start(needCredit())
- else if(s.state==='cook'&&run.phase==='spin')stopSpin07(run)
+ if(s.state==='ready')start()
+ else if(s.state==='cook'&&run.phase==='spin')stopWheel11(run)
+ else if(s.state==='cook'&&run.phase==='review11')skipWheel11(run)
  else if(s.state==='cook'&&run.phase==='drizzle'){run.wait=0;run.boost=.6;beep(330)}
 }
-function start(credit=false){
- if(s.state!='ready'||(!credit&&fee()>s.cash))return
- save();let count=amount();rolling06=playSeed?(playSeed+Math.imul(s.day-1,1000003))>>>0:Math.floor(Math.random()*4294967296);pending06=0
- run={num:count,left:count,held:count,stream:0,phase:'spin',retryToken:s.retryToken,revived:0,triples:0,bonus:1,grade:'',wait:0,boost:0,time:0,tilt:0,balls:[],fx:[],fill:[],full:[],selected:[],serial:0,cups:0,gross:0,lost:0,copy:0,unit:unit(),gravity:(680+s.day*29)*(1-.1*s.lv[0]),bulk:s.lv[4],extra:s.lv[6],timer:0,flash:[],slide:0,credit,fee:credit?2000:fee(),rent:placeFee09(),food:credit?2000:food(),stars:0,matched:0,orders:initial07(),active:1,lastNo:s.day<4?3:4,reserved:0,premium:0,manual:false,cooled:{},history:[],packing:[],board:pins()}
- initBounce09(run);aim09=null
- if(!credit)s.cash-=fee()
- useCorn07()
- for(let k of aromas())if(k)s.stock[k]--
- s.state='cook';pick=-1;beep(230,.15);render()
+function start(){
+ if(s.state!=='ready'||s.left11<=0||!(s.corn[s.seed]>0&&s.oils11[s.oil]>0)||d.open)return
+ const count=amount()
+ rolling06=playSeed?(playSeed+Math.imul(s.day-1,1000003)+Math.imul(s.rounds11-s.left11,44417))>>>0:Math.floor(Math.random()*4294967296);pending06=0
+ if(!run){
+   run={num:count,left:count,held:count,stream:0,phase:'spin',revived:0,triples:0,bonus:1,grade:'',wait:0,boost:0,time:0,tilt:0,balls:[],fx:[],fill:[],full:[],selected:[],serial:0,cups:0,gross:0,lost:0,copy:0,unit:unit(),gravity:(680+s.day*29)*(1-.1*s.lv[0]),bulk:s.lv[4],extra:s.lv[6],timer:0,flash:[],slide:0,credit:false,fee:fee()+s.proc11,rent:placeFee09(),food:food()+s.proc11,stars:0,matched:0,orders:initial07(),active:1,lastNo:s.day<4?3:4,reserved:0,premium:0,manual:false,cooled:{},history:[],packing:[],board:pins()}
+   run.rounds11=[];run.discard11=0;run.filmBonus11=0
+   s.cash-=fee()+s.loan11
+ }
+ const r=run
+ const first=!r.rounds11.length
+ if(!first){
+   r.earlier11??={}
+   for(const k of ['stars09','fizz09','refresh09','waves09','revived'])r.earlier11[k]=(r.earlier11[k]||0)+(r[k]||0)
+   Object.assign(r,{board:pins(),left:count,num:count,held:count,stream:0,lastCup:null,wait:0,boost:0,time:0,tilt:0,flash:[],balls:[],fx:[],fill:[],full:[],slide:0,cooled:{},packing:[],selected:[],manual:false,finishing:false,phase:'spin',unit:unit(),arms11:null,blocked11:null,blockCount11:0,hud09:0,revived:0,waves09:0,life09:null,lastTriple:0,lastDustFx:0,clink09:0,bell09:0,timer:0})
+   r.orders=r.orders.map((o,i)=>o.vip?o:regular07(o.id,i))
+ }
+ r.begin11={cash:r.gross,cups:r.cups,spills:r.lost,film:r.filmBonus11}
+ if(!s.seed)s.corn[0]--;else useCorn07()
+ s.oils11[s.oil]--;s.left11--
+ for(const k of aromas())s.stock[k]--
+ initBounce09(r);aim09=null
+ initWheel11(r);s.state='cook';pick=-1;beep(230,.15);render()
 }
+function popWheel11(r,results){
+ if(r!==run||r.phase!=='review11'||results.length!==r.num)return
+ r.outcomes11=results
+ r.grade='×3 '+results.filter(k=>k.mult===3).length+'알'
+ r.bonus=1;r.phase='heat';r.heatStart=-.65;r.time=0
+ kettleStep(r,0);render()
+}
+function fieldGuide11(selling,qty){
+ const r=run
+ if(!r)return
+ const b=$('venue08')
+ if(s.day<3){
+   b.innerHTML='<span class="guidance11"><small>'+s.day+'일차 · '+(s.rounds11-s.left11)+' / '+s.rounds11+'판</small><b>'+(selling?(qty?'주문서 → 컵 → 판매':'이번 판을 정산해요'):'A · D로 짧게 튕기세요')+'</b></span>'
+ }
+ const elm=$('hint11')
+ if(elm){
+  const msg=selling?(r.blocked11?r.blocked11+' 때문에 멈췄어요. ':'')+(qty?'추천 컵을 선택하고 판매액을 눌러요.':'오른쪽 아래에서 이번 판을 정산하세요.'):
+   (s.day===1?'핀에 마우스를 올려 효과를 보고, 눌러서 넣고 빼요.':s.day>=3?'오늘의 인기　'+film11().desc+'  +'+won(film11().bonus):'핀을 누르면 어두워져요. 다시 누르면 돌아와요.')
+  if(elm.textContent!==msg)elm.textContent=msg
+ }
+}
+
 const powders=['','슈가','치즈','갈릭','바질'],powderDays=[0,2,3,5,7],powderColors=['','#fff6fc','#ffaa2d','#f5dc78','#86de85']
 const bits07=m=>((m&1)+((m>>1)&1)+((m>>2)&1)+((m>>3)&1)+((m>>4)&1))
 const dustNames07=m=>powders.filter((v,i)=>i&&(m&(1<<(i-1)))).join('·')
 function tagCup(r,pieces){
  const flavorMass=syr.map(()=>0),shapeMass=animals.map(()=>0)
- let mass=0,edible=0,price=0,dust=0,combo=0
+ let mass=0,edible=0,price=0,dust=0,combo=0,sprinkle=0,layers=0,glazeMask=0
  for(const b of pieces){
    const m=b.rad*b.rad
    mass+=m;if(b.raw)continue
    let chain=bits07(b.rows),flour=bits07(b.dust)
    dust|=b.dust;combo=Math.max(combo,chain)
-   edible+=m;price+=m*(1+(b.star09||0))*(b.combo09?1.15:1)*mult[b.f]*Math.pow(1.2,flour)*[1,1,1.06,1.15][Math.min(chain,3)]
-   flavorMass[b.f]+=m;shapeMass[b.shape]+=m
+   edible+=m;price+=m*(1+(b.star09||0))*(b.combo09?1.15:1)*worth11(b)*[1,1,1.06,1.15][Math.min(chain,3)]
+   flavorMass[b.f]+=m;shapeMass[b.shape]+=m;if(b.dust)sprinkle+=dustRate11();layers=Math.max(layers,b.glazes11?.length||0);if(b.glazes11?.length>1)for(const f of b.glazes11)glazeMask|=1<<f
  }
  const f=flavorMass.indexOf(Math.max(...flavorMass))
  const a=!edible?5:shapeMass.slice(1).some(Boolean)?shapeMass.indexOf(Math.max(...shapeMass.slice(1)),1):0
  const uniform=!!f&&flavorMass[f]/edible>=.78
- const value=edible?Math.round(r.unit*(price/mass*(uniform?1.08:1)*(1+.08*(1-shapeMass[0]/edible))+((r.bonus||1)-1)*edible/mass)):0
- return {id:++r.serial,f,a,oil:s.oil,dust,combo,value,uniform,model:s.cup,menu:s.menu,pieces:pieces.map(b=>[b.raw?5:b.shape,b.raw?0:b.f])}
+ const value=edible?sprinkle+Math.round(r.unit*(price/mass*(uniform?1.08:1)*(1+.08*(1-shapeMass[0]/edible))+((r.bonus||1)-1)*edible/mass)):0
+ return {id:++r.serial,layers,sprinkle,glazeMask,f,a,oil:s.oil,dust,combo,value,uniform,model:s.cup,menu:s.menu,pieces:pieces.map(b=>[b.raw?5:b.shape,b.raw?0:b.f])}
 }
 function matches(cup,o){
- return !!cup&&!!o&&cup.a!==5&&(o.f==null||o.f===cup.f)&&(o.a==null||cup.a===o.a)&&(o.oil==null||cup.oil===o.oil)&&(!o.dust||!!(cup.dust&(1<<(o.dust-1))))
+ return !!cup&&!!o&&cup.a!==5&&(o.f==null||o.f===cup.f||(o.f>0&&!!(cup.glazeMask&(1<<o.f))))&&(o.a==null||cup.a===o.a)&&(o.oil==null||cup.oil===o.oil)&&(!o.dust||!!(cup.dust&(1<<(o.dust-1))))
 }
 function quote(cup,o){
- if(o.vip)return matches(cup,o)?Math.round(cup.value*1.09)+payout09(o)+addTip09(cup,o):0
- return Math.round(cup.value*(matches(cup,o)?1.09:(.99-.012*(s.day-1)-(s.tier09?.12:0)))*(o.count===2?1.12:1))+addTip09(cup,o)
+ if(o.vip)return matches(cup,o)?Math.round(cup.value*1.09)+payout09(o)+addTip09(cup,o)+filmTip11(cup):0
+ return Math.round(cup.value*(matches(cup,o)?1.09:(.99-.012*(s.day-1)-(s.tier09?.12:0)))*(o.count===2?1.12:1))+addTip09(cup,o)+filmTip11(cup)
 }
 function regular07(id,index){
- const aromasNow=aromas(),k=aromasNow[0]||0,shapes=s.shapes.filter((a,i)=>s.pins[i+3]>=0)
+ const aromasNow=run&&['cook','sell'].includes(s.state)?[...new Set(run.board.filter(p=>p.type===1).map(p=>p.k))]:aromas(),k=aromasNow[0]||0,shapes=s.shapes
  const f=[k,0,aromasNow[1]||k,0,k][index%5]
  const a=s.day>=4&&index%4===2&&shapes.length?shapes[(s.day+index)%shapes.length]:null
  const oil=s.day>=7&&index%3===0?s.oil:null
@@ -1865,7 +2345,7 @@ function sell(best=false){
  const total=chosen.reduce((sum,cup)=>sum+quote(cup,o),0)
  for(const cup of chosen){
    if(!s.seen.includes(cup.f))s.seen.push(cup.f)
-   if(matches(cup,o))r.matched++;r.tips10=(r.tips10||0)+addTip09(cup,o)
+   r.filmBonus11=(r.filmBonus11||0)+filmTip11(cup);if(matches(cup,o))r.matched++;r.tips10=(r.tips10||0)+addTip09(cup,o)+filmTip11(cup)
    r.history.push({...cup,price:quote(cup,o),match:matches(cup,o),vip:!!o.vip,orderId:o.id})
  }
  if(o.vip){r.clip10=(r.clip10||0)+payout09(o)-o.reward;r.premium+=payout09(o);r.reserved++}
@@ -1883,12 +2363,40 @@ function tickSales07(r,dt){
 }
 function endDay07(){
  if(s.state!=='sell'||!run)return
- if(run.full.length){
-  panel('남은 컵을 정리할까요?','<p>판매하지 않은 '+run.full.length+'컵은 버리고 오늘 영업을 마쳐요.</p><div class="pair">'+btn('계속 판매','d.close()')+btn('남은 컵 버리고 종료','d.close();closeDay()',false,'primary')+'</div>')
- }else closeDay()
+ if(run.full.length)panel('아직 판매할 컵이 있어요','<p>남은 '+run.full.length+'컵은 다음 판에 팔 수 없어요.</p><div class="pair">'+btn('계속 판매','d.close()')+btn('남은 컵 버리고 정산','d.close();recap11()',false,'primary')+'</div>')
+ else recap11()
 }
+function recap11(){
+ if(s.state!=='sell'||!run)return
+ const r=run,o=r.begin11
+ r.discard11+=r.full.length
+ r.rounds11.push({gross:r.gross-o.cash,cups:r.cups-o.cups,film:r.filmBonus11-o.film,spills:r.lost-o.spills,raw:r.outcomes11.filter(k=>!k.mult).length,triple:r.outcomes11.filter(k=>k.mult===3).length})
+ r.full=[];r.selected=[];r.phase='between'
+ gotoScreen('round11')
+}
+function roundHTML11(){
+ const r=run,b=r.rounds11.at(-1),again=s.left11>0&&have11()
+ let why=!s.left11?(s.day<3?'오늘 준비한 한 판을 마쳤어요.':'오늘의 상영 수요를 모두 채웠어요.'):!again?'남은 재료로는 한 판을 더 만들 수 없어요.':'남은 룰렛 '+s.left11+'회  ·  옥수수 '+s.corn.reduce((a,b)=>a+b)+'판  ·  오일 '+s.oils11.reduce((a,b)=>a+b)+'판'
+ const cups=r.history.slice(r.cups-b.cups)
+ return '<article class="recap11"><div class="ribbon11">'+s.day+'일차　/　'+r.rounds11.length+'번째 판</div><h1>판매 정산</h1><div class="cupShelf11">'+(cups.length?cups.map(x=>'<span>'+servedArt05(x)+'<b>'+won(x.price)+'</b></span>').join(''):'<p>판매한 컵이 없어요.</p>')+'</div><div class="roundNumbers11">'+row('이번 판 매출 · '+b.cups+'컵',won(b.gross))+(b.film?row('매출에 포함된 영화 수당','+'+won(b.film)):'')+row('룰렛 ×3 / 꽝',b.triple+'알 / '+b.raw+'알')+row('오늘 누적 매출',won(r.gross))+'</div><p>'+why+'</p><div class="roundButtons11">'+(again?btn('오늘은 여기까지','confirmShift11()')+btn('다음 판 만들기 →','nextBatch11()',false,'primary'):btn('하루 정산과 퇴근 →','finishShift11()',false,'primary'))+'</div></article>'
+}
+function nextBatch11(){
+ if(s.state!=='round11'||!run||!s.left11||!have11())return
+ pickAvailable11();gotoScreen('ready')
+}
+function confirmShift11(){
+ if(s.state!=='round11'&&!(s.state==='ready'&&run))return
+ panel('오늘 영업을 마칠까요?','<p>남은 재료는 보관하고 룰렛 '+s.left11+'회는 오늘로 끝나요.</p>'+btn('퇴근하기','d.close();finishShift11()',false,'primary'))
+}
+function finishShift11(){
+ if(!run||!run.rounds11.length||!['ready','round11'].includes(s.state))return
+ s.state='round11';closeDay()
+}
+function firstNight11(){return '<div class="firstNight11">'+staffArt11(0)+'<div><h3>첫 근무 수고했어!</h3><p>내일은 영화관 로비에서 재료를 발주하고 기계를 키워 보자.</p><p>그 전에 두부도 한 번 쓰다듬어 줄래?</p></div></div>'}
+
 function wireInput07(e){
- if(!live()||d.open||run?.phase==='retry'||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+ if(!live()||d.open||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return
+ if(wheelScreen11()){if(['Enter',' '].includes(e.key)&&e.target.tagName!=='BUTTON'){e.preventDefault();usePot()}return}
  if(e.key==='w'||e.key==='W'||e.code==='KeyW'){e.preventDefault();useWave09();return}
  if(e.key===' '&&(!e.target.closest?.('button')||e.target.id==='pot')){e.preventDefault();usePot();return}
  if(e.key==='Enter'){
@@ -1918,8 +2426,8 @@ function ticketHTML07(){
 }
 function trayCup(cup,o,recommended){
  const selected=run.selected.includes(cup.id),match=matches(cup,o),off=o.vip&&!match
- const name=cup.a===5?'덜 익은 옥수수':syr[cup.f]+' · '+animals[cup.a]+' · '+oils[cup.oil]
- return '<button class="readyCup card07 '+(recommended?'recommended05 ':'')+(selected?'selected':'')+'" aria-pressed="'+selected+'" onclick="chooseCup('+cup.id+')" '+(off?'disabled':'')+'>'+miniCup07(cup)+'<span class="cardtext07"><span class="cupTitle"><b>'+(selected?'✓ ':'')+'#'+cup.id+'</b>'+(recommended?'<em>추천</em>':match?'<em>일치</em>':'')+'<strong>'+ (off?'조건 미달':won(quote(cup,o)))+'</strong></span><span>'+name+'</span>'+(cup.dust?'<small>✦ '+dustNames07(cup.dust)+' 파우더</small>':'')+'</span></button>'
+ const name=cup.a===5?'덜 익은 옥수수':cupLabel11(cup)
+ return '<button class="readyCup card07 '+(recommended?'recommended05 ':'')+(selected?'selected':'')+'" aria-pressed="'+selected+'" onclick="chooseCup('+cup.id+')" '+(off?'disabled':'')+'>'+miniCup07(cup)+'<span class="cardtext07"><span class="cupTitle"><b>'+(selected?'✓ ':'')+'#'+cup.id+'</b>'+(recommended?'<em>추천</em>':match?'<em>일치</em>':'')+'<strong>'+ (off?'조건 미달':won(quote(cup,o)))+'</strong></span><span>'+name+'</span>'+(cup.dust?'<small>✦ '+dustNames07(cup.dust)+' +'+won(cup.sprinkle)+'</small>':'')+'</span></button>'
 }
 function empty07(done){
  return '<div class="empty07">'+(done?wind07():'<div class="ghost07">'+servedArt05({a:0,f:0})+'</div>')+'<span>'+(done?'남은 컵이 없어요':run?'빨간 선을 넘으면 컵이 완성돼요':'냄비를 눌러 시작하세요')+'</span></div>'
@@ -1930,7 +2438,7 @@ function update(){
  const o=order(),selected=r?.full.filter(x=>r.selected.includes(x.id))||[],can=selected.length===o.count,auto=s.lv[5]&&s.auto
  header()
  const bill=gauge05()
- const totals=row('오늘 매출',won(r?.gross||0))+row('판매',(r?.cups||0)+'컵')+row('평판','★ '+s.stars)+(s.site?row(share10()?'추가 대여료':'매출 기준',share10()?'−'+won(share10()):won(thresholds10[s.site])):'')+(r?.reserved?row('예약 수당','+'+won(r.premium)):'')+(bonus09()?row('정산 보너스','+'+won(bonus09())):'')
+ const totals=row('오늘 매출',won(r?.gross||0))+row('판매',(r?.cups||0)+'컵')+row('평판','★ '+s.stars)+(s.day>=3||share10()?row(share10()?'추가 대여료':'매출 기준',share10()?'−'+won(share10()):won(thresholds10[s.site])):'')+(r?.reserved?row('예약 수당','+'+won(r.premium)):'')+(bonus09()?row('정산 보너스','+'+won(bonus09())):'')
 const set=(id,text)=>{let el=$(id);if(el._last!==text){el.innerHTML=text;el._last=text}}
  set('bill',bill);set('totals08',totals);set('order',ticketHTML07());$('back08').hidden=!ready;status09()
  $('speed').textContent='×'+s.speed
@@ -1948,9 +2456,9 @@ const set=(id,text)=>{let el=$(id);if(el._last!==text){el.innerHTML=text;el._las
  }
  const needs=o.vip&&qty&&!topIds.length
  let title=can?won(selected.reduce((v,x)=>v+quote(x,o),0))+' 판매':needs?'다른 주문서를 선택하세요':selling&&!qty?(r.cups?'모두 판매했어요':'완성된 컵이 없어요'):!qty?'완성된 컵 대기 중':auto?'자동 판매 중':o.count+'컵을 고르세요'
- let help=ready?'냄비를 눌러 시작하고 다시 눌러 멈춰요.':r.phase==='spin'?'금색 칸에서 냄비를 누르세요.':r.phase==='retry'?'냄비 아래의 버튼을 선택하세요.':!selling?'핀 사이를 눌러 팝콘을 띄워 보세요.':selling&&!qty?'장사 종료를 누르면 정산해요.':o.vip?'조건에 맞는 컵만 예약으로 팔 수 있어요.':'위 주문서를 고르고 팔 컵을 선택하세요.'
+ let help=ready?'냄비를 눌러 시작하고 다시 눌러 멈춰요.':r.phase==='spin'?'금색 칸에서 냄비를 누르세요.':r.phase==='retry'?'냄비 아래의 버튼을 선택하세요.':!selling?'핀 사이를 눌러 팝콘을 띄워 보세요.':selling&&!qty?'이번 판 정산을 누르세요.':o.vip?'조건에 맞는 컵만 예약으로 팔 수 있어요.':'위 주문서를 고르고 팔 컵을 선택하세요.'
  set('service07','<div class="selected07"><b>'+(o.vip?'예약 ':'주문 ')+String(o.id).padStart(2,'0')+'</b><span>'+condition07(o)+' · '+o.count+'컵</span></div><p>'+help+'</p>'+btn(title,'sell()',!can,'primary wide')+(s.lv[5]?btn(s.auto?'자동 판매 켜짐':'자동 판매 꺼짐','toggleSelling()',false,'small wide '+(auto?'mint':'')):''))
- $('finish07').disabled=!selling
+ $('finish07').disabled=!selling;$('finish07').textContent=selling?'이번 판 정산 →':'조리 중';fieldGuide11(selling,qty)
  if(selling||s.state==='cook')save()
 }
 
@@ -1960,16 +2468,17 @@ function wind07(){
 }
 
 function closeDay(){
-if(!run||s.state!=='sell')return
+if(!run||s.state!=='round11')return
 let r=run,j=dates.indexOf(s.day),bill=j<0?0:bill09(j)
-s.retryToken=!!r.retryToken||r.triples>=extraGoal08
 const commission=share10(r);r.fee+=commission;r.rent+=commission
 const job=task09(),prize=job.ok?job.reward:0,display=gardenIncome09()
-let h={base10:r.rent-commission,cap10:thresholds10[s.site],credit10:r.credit,oil10:r.credit?0:oilFee09(),pin10:r.credit?0:pinCharge10(),discount10:r.credit?0:oilCost[s.oil]-oilFee09(),ticket10:r.credit?0:spot()[1]-placeFee09(),clip10:r.clip10||0,charms10:s.charms09.slice(),share:commission,tips:r.tips10||0,air:r.combo09||0,job:job.name,big09:job.festival,succeeded:job.ok,prize,display,waves:r.waves09,refresh:r.refresh09,starPins:r.stars09,fizz:r.fizz09,revived:r.revived,reroll:!!r.retried08,token:s.retryToken,day:s.day,loc:spot()[0],cups:r.cups,gross:r.gross,food:r.food,rent:r.rent,invest:s.investment,buy:s.spent,net:r.gross+prize+display-r.fee-s.investment-s.spent,bill,lost:r.lost,copy:r.copy,served:r.history,stars:r.stars,grade:r.grade,discard:r.full.length,reserved:r.reserved,premium:r.premium,powder:r.powderTransfers||0,triples:r.triples||0}
+const total11=k=>(r[k]||0)+(r.earlier11?.[k]||0)
+let h={rounds11:r.rounds11,filmBonus11:r.filmBonus11||0,base10:r.rent-commission,cap10:thresholds10[s.site],credit10:r.credit,oil10:s.oilSpent11,pin10:r.credit?0:pinCharge10(),discount10:s.savedOil11,ticket10:r.credit?0:spot()[1]-placeFee09(),clip10:r.clip10||0,charms10:s.charms09.slice(),share:commission,tips:r.tips10||0,air:r.combo09||0,job:job.name,big09:job.festival,succeeded:job.ok,prize,display,waves:total11('waves09'),refresh:total11('refresh09'),starPins:total11('stars09'),fizz:total11('fizz09'),revived:total11('revived'),day:s.day,loc:spot()[0],cups:r.cups,gross:r.gross,food:r.food,rent:r.rent,invest:s.investment,buy:s.spent,net:r.gross+prize+display-r.fee-s.investment-s.spent,bill,lost:r.lost,copy:r.copy,served:r.history,stars:r.stars,grade:r.grade,discard:r.discard11,reserved:r.reserved,premium:r.premium,powder:r.powderTransfers||0,triples:r.triples||0}
 s.cash+=r.gross+prize+display-(r.credit?r.fee:commission)-bill;if(bill&&s.cash>=0)s.paid+=bill-rent
 h.balance=s.cash;s.history.push(h);unlock09();s.spent=s.investment=0;s.petted=false;run=null;gotoScreen('settle')
 }
 // One interactive illustration. The active area includes the visual prompt.
+
 function petArt05(happy=false){
  const heart=(x,y,k=1,tilt=0)=>`<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${k})">
    <path d="M0 14C-28-2-11-20 0-8C11-20 28-2 0 14Z" fill="#fc5961" stroke="#762b42" stroke-width="3.1"/>
@@ -2067,7 +2576,7 @@ function soldGallery05(h){
 function receipt05(){
  const h=s.history.at(-1)
  return '<article class="receipt05"><div class="awning05"><h2>'+s.day+'일차 정산</h2><span>'+h.loc+(h.reserved?' · 예약 '+h.reserved+'건 +'+won(h.premium):'')+'　★ +'+h.stars+'</span></div><div class="numbers05">'+
- row('오늘 매출','<strong>'+won(h.gross)+'</strong>')+row('자리 대여료'+(h.share?'<small>　추가 '+won(h.share)+' 포함</small>':''),won(h.rent))+row(h.credit10?'외상 영업':h.pin10?'옥수수 · 오일 · 핀':'옥수수 · 오일',won(h.food))+(s.day>1?row(s.lv[3]?'전날 마켓 · 파종':'전날 마켓',won(h.buy)):'')+row('업그레이드',won(h.invest))+statement09(h)+
+ row('오늘 매출','<strong>'+won(h.gross)+'</strong>')+row('자리 대여료'+(h.share?'<small>　추가 '+won(h.share)+' 포함</small>':''),won(h.rent))+row('발주 · 설비 재료비',won(h.food))+(s.day>1?row(s.lv[3]?'전날 마켓 · 파종':'전날 마켓',won(h.buy)):'')+row('업그레이드',won(h.invest))+statement09(h)+
  '<div class="net05">'+row('오늘 순익 '+btn('수익 내역 ›','income10()',false,'details10'),won(h.net))+'</div>'+(h.bill?row('오늘 청구액','−'+won(h.bill)):'')+row(h.balance<0?'부족한 금액':'마감 잔액','<strong>'+won(Math.abs(h.balance))+'</strong>')+
  '</div>'+soldGallery05(h)+'</article>'
 }
@@ -2076,24 +2585,24 @@ function income10(){
  if(!h||!['settle','market','farm'].includes(s.state))return
  const feeBase=h.gross-h.premium-h.tips,amt=x=>won(x),term=(label,value)=>row(label,amt(value))
  const bands=h.cap10&&!h.credit10?
-   term('수당·팁 제외 매출',feeBase)+term('장소별 기준',h.cap10)+term('초과분 × 60%',h.share):'<p>골목길에는 추가 대여료가 없어요.</p>'
- const stock=h.credit10?term('골목길 외상',h.food):term('옥수수와 냄비 증설분',h.food-h.oil10-h.pin10)+term('오일',h.oil10)+(h.pin10?term('추가 핀 재료비',h.pin10):'')
+   term('수당·팁 제외 매출',feeBase)+term('장소별 기준',h.cap10)+term('구간별 추가 대여료',h.share)+(h.share?'<small>초과분 중 5만 원까지 60%, 다음 10만 원은 80%, 나머지는 94%</small>':''):'<p>추가 대여료가 없어요.</p>'
+ const stock=h.credit10?term('골목길 외상',h.food):term('옥수수 발주와 냄비',h.food-h.oil10-h.pin10)+term('오일',h.oil10)+(h.pin10?term('추가 핀 재료비',h.pin10):'')
  const perks=h.charms10.map(key=>'<span>'+charmIcon09(key)+charmName09(key)+'</span>').join('')
  panel(h.day+'일차 수익 내역','<div class="finance10">'+
- '<div class="fig10">'+term('컵 판매 매출',h.gross)+term('의뢰와 전시',h.prize+h.display)+term('총지출',h.rent+h.food+h.buy+h.invest)+term('청구 전 순익',h.net)+'</div>'+
+ '<div class="fig10">'+term('컵 판매 매출',h.gross)+(h.day<3?'':term('의뢰와 전시',h.prize+h.display))+term('총지출',h.rent+h.food+h.buy+h.invest)+term('청구 전 순익',h.net)+'</div>'+
  '<div class="duo10"><section><h3>'+h.loc+'</h3>'+term('기본 대여료',h.base10)+bands+term('대여료 합계',h.rent)+'</section>'+
  '<section><h3>재료와 설비</h3>'+stock+term('전날 구입·파종',h.buy)+term('업그레이드',h.invest)+'</section></div>'+
- (perks?'<section class="perks10"><div>'+perks+'</div><p>장식으로 아낀 기본 대여료 '+won(h.ticket10)+' · 오일 '+won(h.discount10)+'<br>장식 덕분에 더 받은 예약 수당 '+won(h.clip10)+' · 팁 '+won(h.tips)+'</p></section>':'')+
- '<p class="note10">절약액과 추가 수입은 위 금액에 이미 반영됐어요. 알의 움직임과 품질을 바꾸는 효과는 컵 가격에 포함돼요.</p></div>')
+ (perks?'<section class="perks10"><div>'+perks+'</div><p>장식으로 아낀 기본 대여료 '+won(h.ticket10)+' · 오일 '+won(h.discount10)+'<br>장식 덕분에 더 받은 예약 수당 '+won(h.clip10)+' · 팁 '+won(Math.max(0,h.tips-h.filmBonus11))+'</p></section>':'')+
+ (h.filmBonus11?'<b>컵 매출 중 영화 수요 보너스 '+won(h.filmBonus11)+'</b>':'')+'<p class="note10">절약액과 추가 수입은 위 금액에 이미 반영됐어요. 알의 움직임과 품질을 바꾸는 효과는 컵 가격에 포함돼요.</p></div>')
 }
 
 function market05(){
  const cards=syr.map((name,i)=>{
-  if(!i||s.day<unlockDays[i])return ''
+  if(!i||i>s.pin11.flavor)return ''
   const discount=i===sale()
-  return '<div class="product05" style="--tint:'+colors[i]+'"><div class="bottle05">'+productArt05(i)+(discount?'<span>반값</span>':'')+'</div><h3>'+name+' <b>×'+mult[i].toFixed(2)+'</b></h3><small>보유 '+s.stock[i]+'병</small><button aria-label="'+name+' 시럽 한 병 구매 '+won(cost(i))+'" onclick="buy('+i+')" '+(s.cash<cost(i)?'disabled':'')+' class="'+(discount?'mint':'')+'">'+won(cost(i))+'</button></div>'
+  return '<div class="product05" style="--tint:'+colors[i]+'"><div class="bottle05">'+productArt05(i)+(discount?'<span>반값</span>':'')+'</div><h3>'+name+' <b>×'+(mult[i]+.08*s.pin11.strength).toFixed(2)+'</b></h3><small>보유 '+s.stock[i]+'병</small><button aria-label="'+name+' 시럽 한 병 구매 '+won(cost(i))+'" onclick="buy('+i+')" '+(s.cash<cost(i)?'disabled':'')+' class="'+(discount?'mint':'')+'">'+won(cost(i))+'</button></div>'
  }).join('')
- return '<div class="promote05">'+week[(s.day-1)%7]+'요일은 '+syr[sale()]+' 시럽 반값! 같은 맛의 핀은 하루에 한 병만 써요.</div><div class="marketGrid05">'+cards+'</div>'
+ return '<div class="promote05">'+week[(s.day-1)%7]+'요일은 '+(sale()<=s.pin11.flavor?syr[sale()]+' 시럽 반값!':'시럽 장터')+' 같은 맛은 한 판에 한 병을 써요.</div><div class="marketGrid05">'+cards+'</div>'
 }
 // Two plots share one evening's tending action. Each crop can be tended once.
 const plotNames07=['햇살밭','바람밭']
@@ -2194,13 +2703,13 @@ function farmView05(){
 
 function bookingOffers07(){
  const day=s.day+1,base=day<6?2100:day<10?5200:9500
- const f=s.stock.findLastIndex((n,i)=>i&&n>0&&unlockDays[i]<=day)
+ const f=s.stock.findLastIndex((n,i)=>i&&n>0&&i<=s.pin11.flavor)
  const o=f>0?f:0
- const flour=s.powder[0],dog=s.shapes[0],cat=s.shapes[1]===dog?dog%4+1:s.shapes[1]
+ const flour=s.powder[0],dog=s.shapes[0],cat=s.shapes[1]??dog
  return [
   {title:'영화관 매점',hint:o?'두 시럽 핀에 같은 맛을 써 보세요.':'시럽을 사면 의뢰할 맛도 바뀌어요.',day,orders:[{f:o,reward:o?base:Math.round(base*.55)},{f:0,reward:Math.round(base*.8)}]},
   day>=5&&day%2===1?{title:'야시장 시식회',hint:'다른 알에 옮겨 간 파우더도 인정해요.',day,orders:[{dust:flour,reward:Math.round(base*.54)},{dust:flour,f:o,reward:Math.round(base*1.09)}]}:
-    {title:'동물 친구들',hint:'각 동물 핀의 모양을 맞춰 보세요.',day,orders:[{a:dog,reward:Math.round(base*.73)},{a:cat,reward:Math.round(base*.73)}]}
+    {title:'동물 친구들',hint:cat===dog?animals[dog]+' 모양 두 컵을 준비해요.':'각 동물 핀의 모양을 맞춰 보세요.',day,orders:[{a:dog,reward:Math.round(base*.73)},{a:cat,reward:Math.round(base*.73)}]}
  ]
 }
 function bookingLabel07(b){return b.orders.map(o=>condition07(o)).join(' / ')}
@@ -2214,29 +2723,29 @@ function book07(i){
  s.tomorrow=bookingOffers07()[i]||null;d.close();beep(520);render()
 }
 
-
-
 function evening05(){
  const end=s.cash<0||s.day===12,field=s.state==='farm'&&s.lv[3]&&!end
  const tabs=end?btn('영업 기록','report()',false,'small'):s.lv[3]?btn(field?'시럽 마켓 ›':'옥수수 농장 ›',field?"gotoScreen('market')":"gotoScreen('farm')",false,'small'):''
- const bothTabs=end?tabs:'<div class="evenButtons08">'+tabs+btn(s.tomorrow?'✓ 예약 변경':'내일의 예약','bookingWindow07()',false,'small mint')+'</div>'
- const main=end?'<div class="end05">'+servedArt05(s.history.at(-1).served[0]||{a:1,f:1})+'<h2>'+(s.cash<0?'납부까지 '+won(-s.cash)+'이 부족해요.':(s.tier09?'두부와 야간 축제까지 완주했어요!':'열두 날 완납! 야간 축제가 열렸어요.'))+'</h2></div>':field?farmView05():market05()
- return '<div class="evening05">'+receipt05()+'<div class="eveningRight05"><article class="market05"><div class="awning05"><h2>'+(end?'영업 종료':field?'옥수수 농장':'시럽 마켓')+'</h2>'+bothTabs+'</div><div class="shopArea05">'+main+'</div><div id="find09">'+gardenButton09()+'</div><div id="petSpot05">'+petArt05(s.petted)+'</div></article>'+
+ const bothTabs=end||s.day<3?tabs:'<div class="evenButtons08">'+tabs+btn(s.tomorrow?'✓ 예약 변경':'내일의 예약','bookingWindow07()',false,'small mint')+'</div>'
+ const main=end?'<div class="end05">'+servedArt05(s.history.at(-1).served[0]||{a:1,f:1})+'<h2>'+(s.cash<0?'납부까지 '+won(-s.cash)+'이 부족해요.':(s.tier09?'두부와 야간 축제까지 완주했어요!':'열두 날 완납! 야간 축제가 열렸어요.'))+'</h2></div>':field?farmView05():s.day===1?firstNight11():market05()
+ return '<div class="evening05">'+receipt05()+'<div class="eveningRight05"><article class="market05"><div class="awning05"><h2>'+(end?'영업 종료':field?'옥수수 농장':s.day===1?'첫 퇴근':'시럽 마켓')+'</h2>'+bothTabs+'</div><div class="shopArea05">'+main+'</div><div id="find09">'+gardenButton09()+'</div><div id="petSpot05">'+petArt05(s.petted)+'</div></article>'+
  '<div class="close05"><span role="status">'+(end?'':notice||'저녁 지출 '+won(s.spent))+'</span>'+(end?btn('새 게임','confirmReset()',false,'primary'):btn('다음 날로 →','nextDay()',false,'primary'))+'</div></div></div>'
 }
 
 
-function buy(k){if(!['settle','market'].includes(s.state)||s.day>=12||!(k>0&&k<syr.length)||s.day<unlockDays[k]||s.cash<cost(k))return;s.stock[k]++;s.cash-=cost(k);s.spent+=cost(k);notice=syr[k]+' 시럽을 샀어요. 남은 돈 '+won(s.cash);beep(530);render()}
+function buy(k){if(!['settle','market'].includes(s.state)||s.day>=12||!(k>0&&k<syr.length)||k>s.pin11.flavor||s.cash<cost(k))return;s.stock[k]++;s.cash-=cost(k);s.spent+=cost(k);notice=syr[k]+' 시럽을 샀어요. 남은 돈 '+won(s.cash);beep(530);render()}
 
 function nextDay(){
-if(!['settle','farm','market'].includes(s.state)||s.day>=12||s.cash<0)return
-s.day++;s.hard09=false;aim09=null
-advanceFarm07()
-if(!s.corn[s.seed])s.seed=s.corn[2]?2:s.corn[1]?1:0
-s.slots=s.slots.map(k=>s.stock[k]?k:Math.max(0,s.stock.findIndex(q=>q>0)))
-s.booking=s.tomorrow;s.tomorrow=null;syncPins08()
-gotoScreen('dawn')
+ if(!['settle','farm','market'].includes(s.state)||s.day>=12||s.cash<0)return
+ s.day++;s.hard09=false;aim09=null
+ s.left11=s.rounds11=demand11()
+ s.proc11=s.oilSpent11=s.savedOil11=s.loan11=0
+ advanceFarm07()
+ pickAvailable11()
+ s.booking=s.tomorrow;s.tomorrow=null;syncPins08()
+ gotoScreen('dawn')
 }
+
 function dawnHTML(){
  const skyline=(n,base,level)=>Array.from({length:n},(_,i)=>{
   const w=820/n,h=30+((i*53+19*level)%73),x=Math.round(i*w-5),y=base-h
@@ -2283,8 +2792,8 @@ function launch(dump,burst=false){
  const r=run,side=roll06()<.5?-1:1
  let x=480+(dump?rand(56):side*(76+rand(26))),y=dump?177:97
  const vx=dump?rand(115):side*(burst?145+rand(170):77+rand(144))
- const raw=roll06()<rawChance()
- r.balls.push({x,y,vx,vy:dump?92+rand(35):-(burst?220:138)+rand(58),age:0,f:0,raw,shape:raw?5:0,size:(raw ? .73 : 1)*(1+rand(.123)),hit:0,hitHi:0,bodyHit:0,bodyHitHi:0,dust:0,rows:0,angle:0,spin:rand(6),copy:false})
+ const result=r.outcomes11[r.num-r.left],raw=!result.mult
+ r.balls.push({x,y,vx,vy:dump?92+rand(35):-(burst?220:138)+rand(58),age:0,f:result.f||0,glazes11:result.f?[result.f]:[],mult11:result.mult||1,raw,shape:raw?5:0,size:(raw ? .73 : 1)*(1+rand(.123)),hit:0,hitHi:0,bodyHit:0,bodyHitHi:0,dust:0,rows:0,angle:0,spin:rand(6),copy:false})
  if(!dump)sparkle(x,y,cream)
  r.left--;r.held=r.left
 }
@@ -2314,18 +2823,169 @@ function kettleStep(r,dt){
 function sparkle(x,y,k){run.fx.push({x,y,t:.30,k})}
 // b.dust contains one bit per powder flavour. Contact can add bits but never
 // a stack for a flavour already present. Only moving pieces seed a transfer.
-function dustContact07(r,a,b,x,y){
- if(a.raw||b.raw||a.dust===b.dust)return
- const combined=a.dust|b.dust
- const changed=a.dust^b.dust
- if(!changed)return
- r.powderTransfers=(r.powderTransfers||0)+(a.dust!==combined)+(b.dust!==combined)
- a.dust=b.dust=combined
- if(r.time>=(r.lastDustFx||0)){
-   r.lastDustFx=r.time+.043
-   sparkle(x,y,powderColors[32-Math.clz32(changed)])
- }
+// Ingredients acquired by one kernel belong to it, even after duplication.
+// hitPin's contact mask handles repeat collisions with the same physical pin.
+function glaze11(b,k){
+ if(b.raw||!k||!mult[k])return false
+ const coats=b.glazes11?.length?b.glazes11:(b.f?[b.f]:[])
+ if(coats.length>=clamp(s.pin11?.layers||1,1,3))return false
+ b.glazes11=[...coats,k]
+ b.f=b.glazes11[0]
+ return true
 }
+function worth11(b){
+ if(b.raw)return 0
+ const coats=b.glazes11?.length?b.glazes11:(b.f?[b.f]:[])
+ let rate=1
+ const strength=.08*(s.pin11?.strength||0)
+ for(let i=0;i<coats.length;i++){
+   rate+=((mult[coats[i]]||1)-1)*(i?.55:1)+strength
+ }
+ return rate*(b.mult11||1)
+}
+function dustContact07(r,a,b,x,y){
+ if(a.raw||b.raw||a.dead||b.dead||a.spilled||b.spilled||
+    a.arrival!=null||b.arrival!=null||a.rest!=null||b.rest!=null||
+    !!a.dust===!!b.dust)return false
+ const receiver=a.dust?b:a,source=a.dust?a:b
+ receiver.dust=source.dust&-source.dust
+ r.powderTransfers=(r.powderTransfers||0)+1
+ if(r.time>=(r.lastDustFx||0)){
+   r.lastDustFx=r.time+.052
+   sparkle(x,y,powderColors[32-Math.clz32(receiver.dust)])
+ }
+ return true
+}
+function applyPin11(r,b,p){
+ if(b.raw)return false
+ switch(p.type){
+   case 3:
+     b.shape=p.animal
+     b.size=Math.min(3,b.size*(1.1+.05*(s.pin11?.growth||0)))
+     b.spin=(Math.sign(b.spin)||1)*.5
+     break
+   case 4:
+     if(!p.k||b.dust)return false
+     b.dust=1<<(p.k-1)
+     break
+   case 7:b.round11=true;break
+   case 8:{
+     const side=Math.sign(b.spin)||Math.sign(b.vx)||1
+     b.spin11=true
+     b.spin=side*Math.min(48,27+1.7*Math.abs(b.spin||0))
+     b.vx=clamp((b.vx||0)+side*73,-490,490)
+     break
+   }
+   case 9:b.honey11=true;break
+   default:return false
+ }
+ return true
+}
+// All drawing helpers receive an isolated transform and leave kernel data intact.
+function drawSpecial11(type,t=0,age){
+ const outer=type===7?'#73e0f4':type===8?'#cea8ff':'#ffb029'
+ const pulse=.5+.5*Math.sin(.005*t+type*.9)
+ c.save()
+ if(age<.29){
+   c.save();c.globalAlpha=1-age/.29
+   circle(0,0,12+106*age,null,3.3,outer)
+   for(let i=0;i<5;i++){
+      const a=i*Math.PI*.4+.25,rr=18+89*age
+      circle(rr*Math.cos(a),rr*Math.sin(a),3,cream)
+   }
+   c.restore()
+ }
+ circle(0,0,13.6+pulse*2.8,outer+'42')
+ circle(0,1.9,10.7,ink,1.6)
+ if(type===9){
+   c.beginPath()
+   for(let i=0;i<6;i++)c.lineTo(11.4*Math.sin(i*Math.PI/3),11.4*Math.cos(i*Math.PI/3))
+   c.closePath();paint(outer,2)
+   path([0,-6,4,0,4,3,2,5,-2,5,-4,3,-4,0],ink)
+   circle(-1.6,1,1.25,'#fffcd0')
+ }else if(type===8){
+   circle(0,0,10.4,outer,2)
+   c.rotate(t*.005)
+   c.beginPath()
+   for(let j=0;j<37;j++){
+     const a=j*.23,r=7-j*.164
+     c.lineTo(r*Math.cos(a),r*Math.sin(a))
+   }
+   paint(null,2.1,ink)
+   path([3,-2,9,-1,6,3],ink)
+ }else{
+   circle(0,0,10.4,outer,2);circle(0,0,6,'#2f7895',1.9)
+   circle(-2,-2.3,2.45,cream)
+   circle(6.3,-7.6,3.2,cream,1.3,ink)
+ }
+ c.restore()
+}
+function paintPop11(b,x,y,a,base){
+ if(b.raw){drawPieceCore07(b,x,y,a,base);return}
+ const coats=b.glazes11||[],z=b.size*base,animal=!!b.shape
+ const round=!!b.round11&&!animal
+ const theta=animal?.18*Math.sin(a):a
+ const multiply=b.mult11===3||b.mult11===2
+ if(!round&&!b.spin11&&!b.honey11&&!multiply&&coats.length<2){
+   drawPieceCore07(b,x,y,a,base)
+   return
+ }
+ c.save();c.translate(x,y);c.scale(z,z)
+ if(b.spin11){
+   for(let i=0;i<2;i++){
+     const start=a+Math.PI*i
+     c.beginPath();c.arc(0,0,14.2,start,start+2.23);paint(null,2.5,'#e9bcff')
+     circle(14.2*Math.cos(start),14.2*Math.sin(start),1.8,'#fffbdc')
+   }
+ }
+ if(b.honey11){
+   circle(0,0,13.8,'#e6802470',1.85,'#ffca47')
+   circle(6.6,10.4,3.6,'#ffa723',1.2,'#934816')
+   circle(7.2,10.5,1.2,'#fff7b7')
+ }
+ if(round){
+   circle(0,0,10.5,colors[b.f||0],2.4)
+ }else drawPieceCore07(b,0,0,a,1/b.size)
+ c.save();c.rotate(theta)
+ if(coats.length>1){
+   c.save();c.beginPath()
+   if(animal||round)c.arc(0,animal?1:0,animal?8.72:9.7,0,Math.PI*2)
+   else if(s.menu){c.moveTo(-10,6.35);c.lineTo(0,-10);c.lineTo(10,6.35)}
+   else for(const [cx,cy] of [[-5,2],[0,-4],[5,3]]){
+     c.moveTo(cx+6.1,cy);c.arc(cx,cy,6.1,0,Math.PI*2)
+   }
+   c.clip()
+   function stripe(offset,f){
+     c.beginPath();c.moveTo(offset,-13)
+     c.bezierCurveTo(offset+4,-6,offset-3,4,offset,13)
+     c.lineTo(14,13);c.lineTo(14,-13);c.closePath()
+     paint(colors[f]||cream,1.25,'#642939aa')
+     c.beginPath();c.moveTo(offset+1.5,-12);c.bezierCurveTo(offset+5.5,-6,offset-1.5,4,offset+1.5,11)
+     paint(null,1.05,'#fff9dd8f')
+   }
+   stripe(coats.length>2?-3.3:0,coats[1])
+   if(coats.length>2)stripe(3.8,coats[2])
+   if(animal){
+     for(const side of [-1,1])circle(side*4,0,1.4,ink,.55,cream)
+     circle(0,4,3.7,cream);circle(0,3,1.6,ink);path([-2,5,0,5.8,2,5],null,1.2)
+   }
+   c.restore()
+ }
+ if(round||coats.length>1&&!animal){
+   circle(-3.4,-4.9,2.04,'#fffbe3e0');circle(-5.5,-1.9,.97,'#fffbe3ce')
+ }
+ c.restore()
+ if(multiply){
+   c.save()
+   const scale=clamp(1/Math.max(z,.1),.68,1.25)
+   c.translate(9,-8);c.scale(scale,scale)
+   box(-8,-6,16,12,4,b.mult11===3?'#75fee1':'#ffe259',1.6)
+   label('×'+b.mult11,0,-.2,9.8,ink)
+   c.restore()
+ }
+ c.restore()
+}
+
 function strike07(r,a,b){
  const dx=b.x-a.x,dy=b.y-a.y
  const ra=10.6*a.size,rb=10.6*b.size,D=ra+rb
@@ -2342,7 +3002,7 @@ function strike07(r,a,b){
  b.x+=fb*penetration*nx;b.y+=fb*penetration*ny
  const ux=b.vx-a.vx,uy=b.vy-a.vy,normal=ux*nx+uy*ny
  if(normal>0)return
- dustContact07(r,a,b,a.x+nx*ra,a.y+ny*ra)
+ dustContact07(r,a,b,a.x+nx*ra,a.y+ny*ra);if(a.honey11||b.honey11)honeyBond11(r,a,b)
  // Restitution fades at low speeds. Apply Coulomb friction at the rotating
  // contact point with disk inertia m*r²/2; this also updates angular velocity.
  const impulse=-normal*(1+Math.min(.46,-normal*.003))
@@ -2369,7 +3029,7 @@ function pinImpact07(b,dx,dy,d2,range,side){
 }
 const pegRadius08=6.7,finishRx08=106,finishRy08=33
 function markRow08(r,b,p){
- const row=clamp(Math.round((p.y-240)/72),0,4)
+ const row=clamp(Math.round((p.y-213)/65),0,4)
  b.rows|=1<<row
  if(b.raw||b.triple)return
  // Removing the lowest set bit twice leaves a bit iff three rows were hit.
@@ -2383,7 +3043,7 @@ function markRow08(r,b,p){
    beep(815,.06)
  }
 }
-function hitPin(r,b,p,i){
+function hitPin(r,b,p,i){if(p.in11)return
  const dx=b.x-p.x,dy=b.y-p.y,d2=dx*dx+dy*dy
  const radius=10.6*b.size
  const core=(p.type===5?pegRadius08:pinRadius)+radius
@@ -2410,7 +3070,7 @@ function hitPin(r,b,p,i){
  r.flash[i]=r.time
  if(revive){
    r.revived=(r.revived||0)+1
-   b.raw=false;b.shape=0;b.size/=.73;b.vy=-124;b.spin=side*7
+   b.raw=false;b.shape=0;b.size/=.73;b.mult11=1;b.vy=-124;b.spin=side*7
    b.vx=b.vx*.6+side*52
    sparkle(b.x,b.y,gold);beep(925,.09)
    // Keep one moving counter when consecutive kernels hit the finisher.
@@ -2420,27 +3080,23 @@ function hitPin(r,b,p,i){
  }
  markRow08(r,b,p)
  hitBounce09(r,b,p,i)
- if(p.type>=5||b.raw&&p.type!==0||p.type===1&&!p.k||p.type===4&&!p.k)return
+ if(p.type===5||p.type===6||b.raw&&p.type!==0||p.type===1&&!p.k||p.type===4&&!p.k)return
  if(p.type===0){
    b.vy=-Math.sqrt(2*r.gravity*Math.min(122,b.y-82))
    b.vx=side*(138+Math.min(106,Math.abs(b.vx)*.48));b.spin=side*8;beep(440,.06)
- }else if(p.type===1)b.f=p.k
+ }else if(p.type===1)glaze11(b,p.k)
  else if(p.type===2){
    if(b.copy||(r.cooled[i]||0)>r.time)return
    r.cooled[i]=r.time+.64
    r.balls.push({...b,x:p.x-side*(core+1),y:p.y-13,vx:-side*148,vy:-119,spin:-b.spin,copy:true})
    b.vx=side*155;b.vy=-85;r.copy++
- }else if(p.type===4){
-   b.dust|=1<<(p.k-1)
- }else if(p.type===3){
-   b.shape=p.animal;b.size*=1.1;b.spin*=.25
- }
- sparkle(b.x,b.y,p.type===1?colors[p.k]:p.type===4?powderColors[p.k]:pinColors[p.type])
+ }else applyPin11(r,b,p)
+ sparkle(b.x,b.y,p.type===1?colors[p.k]:p.type===4?powderColors[p.k]:pinColors[p.type]||['#73e0f4','#cea8ff','#ffb029'][p.type-7])
 }
 // All distances use the same plane as the rendered cup. A packed kernel rests on
 // the floor or a tangent to an already settled neighbour. Only its height can
 // trip the optical line. No number or weight target is used to switch cups.
-const cupX=730, floorY=759, fillLine=703, rimY=684
+const cupX=480, floorY=759, fillLine=703, rimY=684
 function cupWidth(){return [112,134,157][s.cup]}
 function crossesLine(pile){return pile.some(b=>b.cy-b.rad<=fillLine)}
 function restingPoint(pile,b){
@@ -2477,10 +3133,7 @@ function pack(r){
  if(!r.packing.length||r.time-r.packing[0].arrival<.12||r.slide>.11)return
  const b=r.packing.shift()
  Object.assign(b,restingPoint(r.fill,b),{rest:r.time})
- for(const p of r.fill){
-   if((b.cx-p.cx)**2+(b.cy-p.cy)**2<=(b.rad+p.rad+.04)**2)
-     dustContact07(r,b,p,cupX+(b.cx+p.cx)/2,(b.cy+p.cy)/2)
- }
+
  r.fill.push(b)
  if(crossesLine(r.fill)){
    r.finishing=true
@@ -2500,7 +3153,7 @@ function step(dt){
  r.fx=r.fx.filter(p=>(p.t-=dt)>0)
  tickSales07(r,dt)
  if(run!==r||s.state==='sell')return
- if(r.phase==='spin'||r.phase==='retry'){spinStep07(r,dt);return}
+ if(r.phase==='spin'||r.phase==='review11')return
  kettleStep(r,dt)
  // Fixed simulation ticks are further split at high relative speeds, keeping
  // the maximum relative travel below the diameter of the smallest grain.
@@ -2511,73 +3164,436 @@ function step(dt){
   if(r.time-r.fill.at(-1).rest>.145)switchCup(r)
  }else pack(r)
  if(!r.left&&!r.balls.length&&!r.packing.length&&!r.finishing&&!r.slide){
-  s.state='sell';r.timer=.48;update()
+  s.state='sell';document.body.dataset.mode='sell';r.timer=.48;update()
+ }
+}
+// Pinball insert. The rail ends, tapered bats and outlet share a single geometry
+// for contact resolution and rendering. Positive local X always points inwards.
+const paddle11={x:318,y:573,length:132,root:22,tip:12,rest:.39,raised:-.565,railX:24,railY:507,gateY:648}
+const gap11=2*(480-paddle11.x-paddle11.length*Math.cos(paddle11.rest)-paddle11.tip)
+const flipKeys11=new Map()
+let hoverPin11=-1,hoverSide11=-1
+function playable11(r){
+ return !!(r&&s.state==='cook'&&!d.open&&(['drizzle','tip','drain','heat'].includes(r.phase)||r.balls.length))
+}
+function arms11(r){
+ return r.arms11??=[0,1].map(()=>({p:0,angle:paddle11.rest,omega:0,down:false,edge:false,light:0}))
+}
+function flipControl11(side,down){
+ const r=run
+ if(!r||side<0||side>1||down&&!playable11(r))return false
+ const a=arms11(r)[side]
+ if(down&&!a.down){
+   a.edge=true;a.light=1;r.flips11=(r.flips11||0)+1
+   beep(side?282:229,.044)
+ }
+ a.down=!!down
+ return true
+}
+function togglePin11(i){
+ const r=run
+ if(!playable11(r)||!r.board[i])return false
+ const p=r.board[i]
+ p.in11=!p.in11
+ p.recoil11=r.time+.27
+ if(p.in11&&r.life09?.pending?.[i]!=null){
+   delete r.life09.pending[i];r.life09.pressure[i]=2
+ }
+ r.toggles11=(r.toggles11||0)+1
+ sparkle(p.x,p.y,p.in11?'#ac9ebb':'#ffe982')
+ beep(p.in11?254:514,.062)
+ return true
+}
+function bindFlippers11(){
+ if(g.style)g.style.touchAction='none'
+ function target(e){
+   const rect=g.getBoundingClientRect()
+   const x=(e.clientX-rect.left)*960/rect.width,y=(e.clientY-rect.top)*790/rect.height
+   let idx=-1,dist=23*23
+   if(y>=176&&y<=518&&run)for(let i=0;i<run.board.length;i++){
+     const p=run.board[i],dd=(x-p.x)**2+(y-p.y)**2
+     if(dd<dist){dist=dd;idx=i}
+   }
+   const side=y>=498&&y<=761?(x<480?0:1):-1
+   return {x,y,idx,side}
+ }
+ function release(key){
+   const old=flipKeys11.get(key)
+   if(!old)return
+   flipKeys11.delete(key)
+   if(old.r===run&&![...flipKeys11.values()].some(v=>v.r===run&&v.side===old.side))
+      flipControl11(old.side,false)
+ }
+ function clearInputs(){
+   flipKeys11.clear()
+   for(const a of run?.arms11||[]){a.edge=false;a.down=false}
+   hoverPin11=hoverSide11=-1
+ }
+ // A reloaded snapshot can contain a depressed bat, but its original key
+ // or pointer is no longer held by the new page.
+ clearInputs()
+ window.addEventListener('keydown',e=>{
+   if(!playable11(run)||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+   const k=e.code||'Key'+String(e.key).toUpperCase()
+   if(k!=='KeyA'&&k!=='KeyD')return
+   e.preventDefault()
+   const side=k==='KeyA'?0:1
+   if(flipControl11(side,true))flipKeys11.set(k,{r:run,side})
+ })
+ window.addEventListener('keyup',e=>release(e.code||'Key'+String(e.key).toUpperCase()))
+ window.addEventListener('blur',clearInputs)
+ document.addEventListener('visibilitychange',clearInputs)
+ g.addEventListener('pointerdown',e=>{
+   if(!playable11(run)||e.button>0)return
+   const {x,y,idx,side}=target(e)
+   if(idx>=0)togglePin11(idx)
+   else if(side>=0){
+     if(flipControl11(side,true)){
+       flipKeys11.set(e.pointerId,{r:run,side})
+       g.setPointerCapture?.(e.pointerId)
+     }
+   }else if(y>=176&&y<498&&x>42&&x<918&&typeof useWave09==='function')useWave09(x,y)
+   else return
+   e.preventDefault()
+ })
+ g.addEventListener('pointermove',e=>{
+   if(!playable11(run)&&s.state!=='sell')return
+   const hit=target(e);hoverPin11=hit.idx;hoverSide11=hit.side
+   if(hit.idx>=0||hit.side>=0)aim09=null
+   if(g.style)g.style.cursor=s.state==='sell'?(hit.idx>=0?'help':'default'):hit.idx>=0||hit.side>=0?'pointer':'crosshair'
+ })
+ g.addEventListener('pointerleave',()=>{hoverPin11=hoverSide11=-1})
+ for(const name of ['pointercancel','pointerup','lostpointercapture'])g.addEventListener(name,e=>release(e.pointerId))
+ window.addEventListener('pointerup',e=>release(e.pointerId))
+}
+bindFlippers11()
+function moveBat11(a,dt){
+ const P=paddle11
+ // Completing the upstroke even on a short tap makes keyboard, touch, and
+ // 120 Hz integration agree when down and up arrive in a single frame.
+ const last=a.angle
+ a.p=clamp(a.p+dt*((a.down||a.edge)?8.6:-6.25),0,1)
+ if(a.p>=1)a.edge=false
+ a.angle=P.rest+(P.raised-P.rest)*a.p*a.p*(3-2*a.p)
+ a.omega=(a.angle-last)/dt
+ a.light=Math.max(0,a.light-3.2*dt)
+ a.cs=Math.cos(a.angle);a.sn=Math.sin(a.angle)
+}
+// Honey creates reciprocal, non-cyclic links. Saved games can resume mid-bond.
+function honeyBond11(r,a,b){
+ if(!a.honey11&&!b.honey11||a.bond11||b.bond11||a.dead||b.dead||a.spilled||b.spilled||
+    a.out11||b.out11||Math.max(a.y,b.y)>586||a===b)return
+ r.id11??=0
+ a.uid11??=++r.id11;b.uid11??=++r.id11
+ a.bond11=b.uid11;b.bond11=a.uid11
+ r.bonds11=(r.bonds11||0)+1
+ sparkle((a.x+b.x)*.5,(a.y+b.y)*.5,'#ffd858')
+}
+function stick11(a,b,dt){
+ if(!b||b.bond11!==a.uid11||a.out11||b.out11||Math.max(a.y,b.y)>586||a.spilled||b.spilled){
+   if(b?.bond11===a.uid11)b.bond11=0
+   a.bond11=0;return
+ }
+ if(a.uid11>b.uid11)return
+ const dx=b.x-a.x,dy=b.y-a.y,distance=Math.sqrt(dx*dx+dy*dy)||1,rest=10.6*(a.size+b.size)
+ const fx=dx/distance,fy=dy/distance,ma=a.size*a.size*(a.raw?1.52:1),mb=b.size*b.size*(b.raw?1.52:1)
+ const ra=mb/(ma+mb),rb=1-ra,stretch=Math.max(0,distance-rest)
+ const relativeSpeed=(b.vx-a.vx)*fx+(b.vy-a.vy)*fy
+ const impulse=Math.max(0,relativeSpeed*.91+stretch*.085/dt)
+ a.vx+=fx*impulse*ra;a.vy+=fy*impulse*ra;b.vx-=fx*impulse*rb;b.vy-=fy*impulse*rb
+ a.x+=fx*stretch*.88*ra;a.y+=fy*stretch*.88*ra;b.x-=fx*stretch*.88*rb;b.y-=fy*stretch*.88*rb
+}
+function drawTogglePin11(p,i,r,t){
+ if(!p.in11)drawPinDot(p,i,r,t)
+}
+function drawPinCaps11(r,t){
+ if(!r)return
+ c.save()
+ for(let i=0;i<r.board.length;i++){
+   const p=r.board[i],{x,y}=p
+   if(p.in11){
+     circle(x,y,14,'#452b42',1.7,'#825872')
+     circle(x,y,9,'#322639',1.7,'#ad8196')
+     circle(x,y+1,6.4,'#675166')
+     path([x-3.7,y-1.1,x,y+2.2,x+3.7,y-1.1],null,1.7,'#bd9aaa')
+   }
+   if(p.recoil11>r.time){
+     const u=(p.recoil11-r.time)/.27
+     c.globalAlpha=u*.87;circle(x,y,9+21*(p.in11?u:1-u),null,2.2,cream);c.globalAlpha=1
+   }
+   if(i===hoverPin11&&!d.open){
+     circle(x,y,17+Math.sin(t*.02),null,2.4,p.in11?'#80f6dc':cream)
+   }
+ }
+ if(r.bonds11)for(const a of r.balls){
+   if(!a.bond11||a.bond11<a.uid11)continue
+   const b=r.balls.find(b=>b.uid11===a.bond11)
+   if(!b||a.spilled||b.spilled)continue
+   path([a.x,a.y,b.x,b.y],null,12,'#c77a18')
+   path([a.x,a.y,b.x,b.y],null,7,'#ffcb38')
+   circle((a.x+b.x)/2,(a.y+b.y)/2,2.6,cream)
+ }
+ c.restore()
+}
+
+
+// Physical contact against a flipper moving about its fulcrum. Position and
+// normal impulses are solved in a mirror-symmetric coordinate frame.
+function batHit11(r,b,side,dt){
+ const P=paddle11,a=r.arms11[side],sign=side?-1:1
+ let x=(b.x-480)*sign+480,y=b.y,radius=10.6*b.size
+ if(x<P.x-radius-P.root||x>P.x+P.length+P.tip+radius)return
+ const u=x-P.x,v=y-P.y
+ const along=u*a.cs+v*a.sn,off=v*a.cs-u*a.sn
+ const k=(P.root-P.tip)/P.length
+ const projected=clamp(along-Math.abs(off)*k/Math.sqrt(1-k*k),0,P.length)
+ const dx=u-projected*a.cs,dy=v-projected*a.sn
+ const R=P.root-projected*k,range=radius+R
+ const d2=dx*dx+dy*dy
+ if(d2>=range*range)return
+ const dist=Math.sqrt(d2)||.0001,nx=dx/dist,ny=dy/dist
+ const penetration=range-dist+.02
+ x+=nx*penetration;y+=ny*penetration
+ b.x=480+sign*(x-480);b.y=y
+ const surfaceX=-a.omega*(projected*a.sn+ny*R),surfaceY=a.omega*(projected*a.cs+nx*R)
+ let vx=b.vx*sign,vy=b.vy
+ const contact=nx*(vx-surfaceX)+ny*(vy-surfaceY)
+ if(contact>=0)return
+ const strike=a.omega<-1.3&&ny<-.25&&projected>9
+ const impulse=-contact*(strike?1.37:1.087)
+ const shear=-ny*(vx-surfaceX)+nx*(vy-surfaceY)-b.spin*sign*radius
+ const friction=clamp(-shear*.18,-impulse*.18,impulse*.18)
+ vx+=nx*impulse-ny*friction;vy+=ny*impulse+nx*friction
+ if(strike){
+   const force=clamp(projected/P.length,.14,1)
+   vx=clamp(vx,-410,444)
+   vy=clamp(vy,-Math.sqrt(r.gravity*2*(210+force*245)),-135-force*95)
+   if(!(b.nextHit11>r.time)){
+     r.hits11=(r.hits11||0)+1
+     b.nextHit11=r.time+.14
+     a.light=1
+     if(!(r.batFx11>r.time)){
+        r.batFx11=r.time+.061
+        sparkle(b.x,b.y,'#fff696')
+        beep(347+Math.round(275*force),.046)
+     }
+   }
+ }else if(ny<-.31&&a.p===0){
+   // Gravity rolls resting grains inwards instead of leaving them at the bearing.
+   const speed=vx*a.cs+vy*a.sn
+   const extra=Math.max(0,100-speed)*Math.min(1,20*dt)
+   vx+=extra*a.cs;vy+=extra*a.sn
+ }
+ b.vx=clamp(vx,-590,590)*sign;b.vy=clamp(vy,-985,965)
+ b.spin=clamp(b.spin-friction*sign*2/radius,-26,26)
+}
+function rollDownChute(b,dt,r=run){
+ const P=paddle11,sign=b.x<480?1:-1
+ let x=480-Math.abs(b.x-480),rad=10.6*b.size
+ // Gold guideways end level with the top of each bat bearing.
+ if(x<=P.x){
+   const m=(P.y-P.root-P.railY)/(P.x-P.railX),h=Math.sqrt(1+m*m)
+   const ground=P.railY+(x-P.railX)*m-rad*h
+   if(b.y>=ground){
+     b.y=ground
+     const vx=b.vx*sign,vy=b.vy,along=clamp((vx+vy*m)/h,126,490)
+     const into=(vy-vx*m)/h,rebound=into>88?-.17*into:Math.min(0,into)
+     b.vx=sign*(along-m*rebound)/h;b.vy=(along*m+rebound)/h
+     b.spin+=(sign*along/rad-b.spin)*Math.min(1,dt*15)
+   }
+ }
+ if(b.y>P.y-160&&b.y<P.gateY+rad){
+   batHit11(r,b,0,dt);batHit11(r,b,1,dt)
+ }
+ // The short fixed skirt under the moving bats catches grains that went
+ // behind a raised bat or were pushed sideways by the crowd.
+ x=480-Math.abs(b.x-480)
+ if(b.y>526&&x>P.x&&b.y<P.gateY+rad){
+   const slope=.55,h=Math.sqrt(1+slope*slope)
+   const ground=P.gateY-(480-gap11/2-x)*slope
+   if(x<480-gap11/2&&b.y>=ground-rad*h){
+     const inward=b.x<480?1:-1
+     b.y=ground-rad*h
+     b.vx=inward*clamp(Math.abs(b.vx)+dt*230,100,285)
+     b.vy=b.vx*inward*slope
+   }
+ }
+ if(rad*2>gap11&&b.y>P.gateY-rad){
+   b.y=P.gateY-rad;b.vy=-Math.abs(b.vy)*.12
+   b.vx+=clamp(480-b.x,-15,15)*dt*17
+   return
+ }
+ if(b.y>=P.gateY){
+   b.out11=true
+   b.x=clamp(b.x,480-gap11/2+rad,480+gap11/2-rad)
+   b.vx=clamp(b.vx,-128,128);b.vy=Math.max(112,b.vy)
  }
 }
 function flight07(r,dt){
  const batch=r.balls,n=batch.length
+ for(const a of arms11(r))moveBat11(a,dt)
+ const linked=new Map()
  for(let i=0;i<n;i++){
    const b=batch[i]
+   if(b.uid11){
+     if(linked.has(b.uid11)){b.bond11=0;b.uid11=++r.id11}
+     linked.set(b.uid11,b)
+   }
    b.age+=dt;b.vy+=r.gravity*dt
-   b.vx*=1-.042*dt;b.spin*=1-.15*dt;b.angle+=b.spin*dt
+   b.vx*=1-.042*dt;b.spin*=1-.15*dt;if(b.spin11)b.spin=(Math.sign(b.spin)||1)*Math.max(24,Math.abs(b.spin));b.angle+=b.spin*dt
    b.x+=b.vx*dt;b.y+=b.vy*dt
    if(b.spilled){if(b.y>812)b.dead=true;continue}
-   const wall=27+10.6*b.size
+   if(b.out11)continue
+   const wall=29+10.6*b.size
    if(b.x<wall||b.x>960-wall){
      b.x=clamp(b.x,wall,960-wall)
      b.vx=(b.x<480?1:-1)*Math.abs(b.vx)*.64;b.spin*=.65
    }
-   if(b.y<43){b.y=43;b.vy=Math.abs(b.vy)*.65}
-   if(b.y>155&&b.y<610){
-     // pins() is a complete row-major lattice. The heater is the widest
-     // contact region (106px), smaller than one and a half column pitches.
-     const col=Math.round((b.x-75)/81),row=Math.round((b.y-240)/72)
+   if(b.y<51){b.y=51;b.vy=Math.abs(b.vy)*.65}
+   if(b.y>125&&b.y<575){
+     const col=Math.round((b.x-75)/81),row=Math.round((b.y-213)/65)
      const first=Math.max(0,col-1),last=Math.min(10,col+1)
      const start=Math.max(0,row-1)*11,stop=Math.min(4,row+1)*11
      for(let k=start;k<=stop;k+=11)for(let j=k+first;j<=k+last;j++){
        const pin=r.board[j]
-       if(pin&&Math.abs(b.x-pin.x)<110&&Math.abs(b.y-pin.y)<82)hitPin(r,b,pin,j)
+       if(!pin||pin.in11)continue
+       const dx=b.x-pin.x,dy=b.y-pin.y
+       if(Math.abs(dx)>=112||Math.abs(dy)>=93)continue
+       // Re-entering a peg after a clean separation can bounce again; the
+       // pin's one-off scoring flags remain intact.
+       if(dx*dx+dy*dy>(10.6*b.size+18)**2){
+          if(j<32)b.bodyHit&=~(1<<j)
+          else b.bodyHitHi&=~(1<<(j-32))
+       }
+       hitPin(r,b,pin,j)
      }
    }
  }
  for(let i=0;i<n;i++){
    const a=batch[i]
-   if(a.spilled)continue
-   for(let j=i+1;j<n;j++)if(!batch[j].spilled)strike07(r,a,batch[j])
+   if(a.spilled||a.out11)continue
+   for(let j=i+1;j<n;j++){
+     const b=batch[j]
+     if(!b.spilled&&!b.out11)strike07(r,a,b)
+   }
  }
+ for(const a of linked.values())if(a.bond11)stick11(a,linked.get(a.bond11),dt)
  for(let i=0;i<n;i++){
    const b=batch[i]
    if(b.spilled)continue
-   rollDownChute(b,dt)
+   if(!b.out11)rollDownChute(b,dt,r)
    if(b.y>=rimY)landKernel(r,b)
-   else if(b.age>8.5){r.lost++;b.dead=true}
  }
  r.balls=batch.filter(b=>!b.dead)
+ // A completed shot has no blanket age limit: a skilled player can keep
+ // returning a kernel. Only an exhausted, blocked playfield is cleared.
+ if(!r.left&&r.balls.length){
+   let eligible=false,still=true,waiting=false
+   for(const b of r.balls){
+     if(b.spilled||b.out11){waiting=true;continue}
+     if(b.size*21.2<=gap11)eligible=true
+     if(b.sleepX11==null||(b.x-b.sleepX11)**2+(b.y-b.sleepY11)**2>13**2){
+       b.sleepX11=b.x;b.sleepY11=b.y;still=false
+     }
+   }
+   r.idle11=!waiting&&still?(r.idle11||0)+dt/(s.speed||1):0
+   if(!waiting&&(!eligible||r.idle11>=5)){
+     r.blocked11=eligible?'잠시 멈춘 알':'입구보다 큰 알'
+     r.blockCount11=r.balls.length
+     r.fx.push({x:480,y:574,t:.85,text:r.blocked11+' '+r.blockCount11+'알'})
+     r.lost+=r.blockCount11;r.balls=[]
+   }
+ }else r.idle11=0
 }
 
-function rollDownChute(b,dt){
-  const left=b.x<655,right=b.x>805
-  if(!left&&!right){
-    if(b.y>607)b.vx*=Math.exp(-4.2*dt)
-    return
-  }
-  const slope=left?132/635:-132/135,ground=548+(b.x-(left?20:940))*slope
-  const normal=Math.sqrt(1+slope*slope),radius=kernelRadius*b.size
-  if(b.y<ground-radius*normal||b.y>=rimY+5)return
-  b.y=ground-radius*normal
-  const vx=b.vx,vy=b.vy
-  // Decompose velocity into rolling and bouncing components at the glass.
-  const along=(vx+slope*vy)/normal,into=(vy-slope*vx)/normal
-  const rebound=into>72?-.20*into:Math.min(0,into)
-  const roll=left?clamp(along,120,485):clamp(along,-408,-130)
-  b.vx=(roll-slope*rebound)/normal;b.vy=(slope*roll+rebound)/normal
-  b.spin+=(clamp(roll/radius,-14,14)-b.spin)*Math.min(1,dt*19)
+
+function drawFlippers11(r){
+ const P=paddle11
+ const arms=r?arms11(r):[0,1].map(()=>({angle:P.rest,p:0,light:0}))
+ c.save()
+ box(0,669,960,120,0,'#41243a')
+ box(0,671,960,7,0,'#281b2d')
+ box(0,764,960,26,0,'#342033',3)
+ box(0,766,960,5,0,'#887184')
+ box(0,786,960,4,0,red)
+ // Fixed glass below both flippers. The central opening has the same width
+ // as the clearance check in rollDownChute.
+ for(let side=0;side<2;side++){
+   const a=arms[side],gate=480-gap11/2,accent=side?'#f7613f':'#1baca1'
+   const over=hoverSide11===side&&playable11(r)
+   c.save()
+   if(side){c.translate(960,0);c.scale(-1,1)}
+   const x=P.x,y=P.y,u=P.railX,v=P.railY
+   path([u,v,x,y-P.root,x,y+1,gate,P.gateY,gate,673,u,673],'#6b2538',3)
+   path([u+8,v+17,x-14,y-7,x-14,y+15,gate-6,P.gateY+4,gate-6,664,u+8,664],'#91283e',2,'#bd3a45')
+   path([u+19,v+33,x-32,y+5,x-32,y+24,gate-50,651,u+19,651],'#741f39',2,'#561d37')
+   path([u,v,x,y-P.root,x,y-P.root+14,u,v+16],gold,3.5)
+   path([u+8,v+5,x-6,y-P.root+4],null,3.5,cream)
+   path([x,y,gate,P.gateY,gate,677],null,5,'#311b36')
+   path([x,y,gate,P.gateY,gate,677],null,2.4,'#df8242')
+   box(gate-8,P.gateY-4,12,28,5,gold,2.4)
+   path([gate-3,P.gateY,gate-3,666],null,2.6,cream)
+   for(const [sx,sy] of [[u+1,v+7],[u+10,655]]){
+     circle(sx,sy,8,'#cf7038',2.7)
+     circle(sx,sy-1,4.8,gold)
+     path([sx-2.1,sy-3.1,sx+2.1,sy+1.2],null,1.8,'#8a4140')
+   }
+   const pressed=a.down||a.edge
+   // An illuminated arrow bank also acts as a large hit target on touchscreens.
+   box(83,577,166,52,24,'#441f35',3)
+   box(88,581,156,44,22,pressed||over?accent:'#5f2c43',1.8,over?cream:'#a34b54')
+   for(let i=0;i<4;i++){
+     const q=111+i*35,shine=.5+.5*Math.sin((r?.time||0)*6-i*1.65)
+     path([q-6,593,q+5,603,q-6,613],null,8,'#352039')
+     path([q-6,592,q+5,602,q-6,612],null,5,a.light>.14?cream:shine>.63?gold:'#d88449')
+   }
+   // A short afterimage follows the exact sweep of the padded tip.
+   if(a.light>.01&&a.p>.04){
+      c.save()
+      c.globalAlpha=.44*a.light
+      c.beginPath();c.arc(x,y,P.length,a.angle,P.rest);paint(null,23,side?'#ffa975':'#81fff2')
+      c.beginPath();c.arc(x,y,P.length+4,a.angle,P.rest);paint(null,3,cream)
+      c.restore()
+   }
+   c.save();c.translate(x,y);c.rotate(a.angle)
+   function shell(r1,r2,dy,fill,border=0){
+     const angle=Math.acos((r1-r2)/P.length)
+     c.beginPath()
+     c.arc(0,dy,r1,angle,Math.PI*2-angle)
+     c.arc(P.length,dy,r2,-angle,angle)
+     c.closePath();paint(fill,border)
+   }
+   shell(P.root+1,P.tip+1,5,'#38182d9c')
+   shell(P.root,P.tip,0,accent,3.8)
+   shell(P.root-4,P.tip-4,-1,pressed||a.light>.3?'#fff6b1':'#ffbe45',1.8)
+   path([18,-11,P.length-1,-6],null,3.6,'#fff7d9')
+   path([24,8,P.length-2,4],null,3,'#e28232')
+   for(let k=0;k<3;k++){
+      const px=44+k*25
+      path([px,-5,px+6,0,px,5],null,3.5,'#ba5434')
+   }
+   circle(P.length,-.4,3.1,cream)
+   c.restore()
+   circle(x,y,26,'#d56836',3)
+   circle(x,y-1,22,accent,2.5)
+   circle(x,y-1,17.7,pressed||over?gold:cream,1.8)
+   if(side){c.translate(960,0);c.scale(-1,1)}
+   label(side?'D':'A',side?960-x:x,y-1,22,ink)
+   c.restore()
+ }
+ if(r?.idle11>.72){
+   const seconds=Math.ceil(5-r.idle11)
+   label('막힌 알 정리까지 '+seconds+'초',480,315,22,cream,5)
+ }
+ c.restore()
+ drawChute(r)
 }
 
 function drawPinDot(p,i,r,t){
   const {type,x,y,k}=p,f=type===1?(k?colors[k]:'#d0bfab'):type===4?powderColors[k]:pinColors[type]
   c.save();c.translate(x,y)
   const age=r?r.time-r.flash[i]:1
+  if(type>=7){drawSpecial11(type,t,age);c.restore();return}
   if(type===5){
     const lit=age<.15
     circle(0,1.4,pegRadius08+.3,'#452743')
@@ -2635,134 +3651,9 @@ function drawPinDot(p,i,r,t){
   c.restore()
 }
 
-
-
 // The painted wheel and the actual verdict share one angle. Zero is straight up.
-const dial07=[
-  {name:'일반',bonus:1,tint:'#f3ecde',face:'#9f7893',tone:340},
-  {name:'성공',bonus:1.10,tint:'#9af7ce',face:'#22b786',tone:570},
-  {name:'대박',bonus:1.15,tint:'#ffe378',face:'#ffb823',tone:830}
-]
-function spinAngle07(r){
-  // Set the starting orientation from the daily finishing angle. An upgrade
-  // widens the manual timing window without changing the unattended payout.
-  const drift=(s.day-1)*137.507764
-  const end=r?.retried08?259-drift:324+drift
-  const rate=[1.6,1.24,.95][s.lv[11]]??1.6
-  const angle=end+((r?.spinElapsed||0)-3.5)*rate*360
-  return ((angle%360+360)%360)*Math.PI/180
-}
-function spinSector07(r){
-  return Math.floor(spinAngle07(r)*3/Math.PI+.5+1e-10)%6
-}
-function spinStep07(r,dt){
-  if(r.phase!=='spin')return
-  const before=spinSector07(r)
-  // Simulation dt includes the speed-up multiplier. Timing inputs always get 3.5 s.
-  r.spinElapsed=Math.min(3.5,(r.spinElapsed||0)+dt/(s.speed||1))
-  if(r.spinElapsed>3.5-1e-8){r.spinElapsed=3.5;stopSpin07(r)}
-  else if(before!==spinSector07(r))beep(265,.028)
-}
-function stopSpin07(r){
-  if(!r||r.phase!=='spin')return
-  r.wedge=[2,1,0,0,0,1][spinSector07(r)]
-  const verdict=dial07[r.wedge]
-  r.grade=verdict.name;r.bonus=verdict.bonus
-  if(r.retryToken&&!r.retried08&&r.wedge!==2)r.phase='retry'
-  else{r.phase='heat';r.heatStart=r.time}
-  beep(verdict.tone,.16)
-  update()
-}
-function retrySpin08(r){
-  if(!r||r.phase!=='retry'||!r.retryToken||r.retried08)return
-  r.retryToken=false;s.retryToken=false;r.retried08=true
-  r.phase='spin';r.spinElapsed=0;r.wedge=null;r.grade='';r.bonus=1
-  beep(410,.09)
-  update()
-}
-function keepSpin08(r){
-  if(!r||r.phase!=='retry')return
-  r.phase='heat';r.heatStart=r.time
-  beep(355,.09)
-  update()
-}
-function wheelStar07(x,y,r,fill){
-  let points=[]
-  for(let i=0;i<10;i++){
-    const a=i*Math.PI/5,rad=i%2?r*.51:r
-    points.push(x+Math.sin(a)*rad,y-Math.cos(a)*rad)
-  }
-  path(points,fill,1.6)
-}
-function kettleWheel07(r,x,y,scale,t){
-  c.save();c.translate(x,y);c.scale(scale,scale)
-  // Brass rim with rivets and a knurled band, bolted to the kettle.
-  circle(0,3,55,'#863035',4)
-  circle(0,0,54,'#ffab38',3)
-  circle(0,-1,51,cream,1.6)
-  circle(0,0,48,ink)
-  c.save();c.rotate(spinAngle07(r))
-  for(let i=0;i<6;i++){
-    const rank=i===0?2:i===1||i===5?1:0
-    const wedge=dial07[rank]
-    c.beginPath();c.moveTo(0,0);c.arc(0,0,47,-Math.PI*2/3,-Math.PI/3);c.closePath();paint(wedge.face,2)
-    c.beginPath();c.arc(0,0,43,-Math.PI*2/3+.043,-Math.PI/3-.043);paint(null,3,wedge.tint)
-    if(rank===2)wheelStar07(0,-29,11,'#fffbe0')
-    else if(rank===1)path([-7,-28,-2,-23,8,-34],null,4.2,'#fffee8')
-    else circle(0,-29,4,'#ffebdb',1.6)
-    for(let j=0;j<3;j++){
-      let a=(j-1)*Math.PI/9
-      circle(51*Math.sin(a),-51*Math.cos(a),1.25,'#ae4d31')
-    }
-    c.rotate(Math.PI/3)
-  }
-  c.restore()
-  circle(0,0,16,'#febf32',3);circle(0,0,11,'#c33731',2)
-  circle(-3,-4,3.5,'#fff4cf')
-  // Pointer stays fixed while the six sectors below it turn.
-  path([-13,-60,13,-60,0,-35],'#fffadd',3)
-  path([-7,-57,7,-57,0,-43],red)
-  if(r?.phase==='heat'||r?.phase==='retry'){
-    const color=dial07[r.wedge??0].tint
-    for(let i=0;i<8;i++){
-      let a=(i+.5)*Math.PI/4,u=Math.sin(a),v=Math.cos(a),len=67+Math.sin(t*.012)*5
-      path([u*60,v*60,u*len,v*len],null,3,color)
-    }
-  }
-  c.restore()
-}
-function kettleButton08(r,t){
-  const spinning=r?.phase==='spin'
-  const locked=r&&!spinning
-  const pulse=.5+.5*Math.sin(t*(locked ? .012 : .005))
-  const face=locked?dial07[r.wedge??0].face:spinning?'#ff6650':'#44cf9b'
-  const tint=locked?dial07[r.wedge??0].tint:spinning?'#ffe0a3':'#bdffe2'
-  c.save();c.translate(49,spinning?0:5)
-  // The enamel switch is part of the pot. Its icons work without a caption.
-  box(-44,-23,88,49,20,ink,3)
-  const dy=locked?2:spinning?-1:-2-pulse*2
-  box(-41,-21+dy,82,41,17,face,2)
-  box(-34,-17+dy,68,5,2.5,tint)
-  if(!r){
-    path([-7,-11+dy,12,dy,-7,11+dy],cream,3)
-    for(const side of [-1,1]){
-      const x=side*(28+3*pulse)
-      path([x,dy-5,x-side*5,dy,x,dy+5],null,3,cream)
-    }
-  }else if(spinning){
-    box(-10,-10+dy,20,20,4,cream,3)
-    const left=Math.max(0,1-(r.spinElapsed||0)/3.5)
-    box(-35,25,70,8,4,ink,2)
-    if(left>.018)box(-34,26,68*left,6,3,left<.25?'#ff804c':gold)
-  }else{
-    for(let i=-1;i<=1;i++){
-      circle(i*21,dy+2,7.5,ink)
-      circle(i*21,dy+2,4.5+pulse,tint)
-      if(pulse>.5)circle(i*21-1,dy,2,cream)
-    }
-  }
-  c.restore()
-}
+function kettleButton08(r,t){c.save();c.translate(0,2);box(-89,-21,178,42,20,'#512039',3);label('POP!',0,0,29,gold,2);c.restore()}
+
 function drawKettle(r,t=0){
   c.save();c.translate(80,0)
   for(let x of [296,488])box(x,58,16,86,5,'#ccc4bf',4)
@@ -2794,7 +3685,7 @@ function drawKettle(r,t=0){
     box(-124,-44,248,18,8,cream,4);box(-106,-40,212,4,2,'#fff')
     if(!r||r.phase==='spin'||r.phase==='heat'||r.phase==='retry'){
       kettleButton08(r,t)
-      kettleWheel07(r,-60,1,1.05,t)
+
     }else{
       box(-83,-16,166,47,20,ink)
       const active=r.phase==='drizzle',shift=active?Math.sin(t*.012)*4:0
@@ -2813,9 +3704,9 @@ function draw(t=0){
   let r=run
   c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,960,790);c.drawImage(bg,0,0,960,790);c.lineCap=c.lineJoin='round'
   drawKettle(r,t)
-  const pegs09=r?.board||pins();for(let [i,p] of pegs09.entries())drawPinDot(p,i,r,t)
-  drawBounce09(r,pegs09,t);drawFestival09(r,t)
-  drawChute(r)
+  const pegs09=r?.board||pins();for(let [i,p] of pegs09.entries())drawTogglePin11(p,i,r,t)
+  drawBounce09(r,pegs09,t);drawPinCaps11(r,t);drawFestival09(r,t)
+  drawFlippers11(r)
   if(!r)return
   drawBang(r)
   for(let b of r.balls)drawPiece(b,b.x,b.y,(b.angle??b.spin*b.age),Math.min(1.12,.35+b.age*11))
@@ -3100,11 +3991,11 @@ function worldHTML(site=0,mode='prep'){
 const festivalNames09=['별빛 시사회','가을 음악회','불꽃놀이의 밤']
 const jobTargets09={
  air:['공중 콤보','팝 웨이브로 띄운 팝콘이 새 핀을 맞히면 그 알의 값이 15% 올라요. 냄비가 기울 때를 노려 보세요.',r=>r.combo09,'알'],
- star:['별 핀','반짝이는 별에 잘 익은 팝콘을 맞혀요. 민트색 회전 핀으로 꺼진 별을 다시 켤 수 있어요.',r=>r.stars09,'회'],
+ star:['별 핀','반짝이는 별에 잘 익은 팝콘을 맞혀요. 민트색 회전 핀으로 꺼진 별을 다시 켤 수 있어요.',r=>r.stars09+(r.earlier11?.stars09||0),'회'],
  chain:['세 줄 통과','한 알이 서로 다른 세 줄 이상의 핀에 닿으면 성공이에요. 팝 웨이브로 한 번 더 띄워 보세요.',r=>r.triples,'알'],
  cup:['컵 판매','빨간 선을 넘은 컵을 골라 주문서에 팔아요. 판매한 컵만 인정해요.',r=>r.cups,'컵'],
  order:['주문 일치','맛이나 모양 등 주문 조건을 모두 맞춘 컵을 팔아요. 단체 주문은 컵마다 인정해요.',r=>r.matched,'컵'],
- fizz:['탄산 폭발','거품 핀과 그 이웃 핀을 맞혀 탄산을 터뜨려요. 팝콘이 위로 튕겨 올라요.',r=>r.fizz09,'회']
+ fizz:['탄산 폭발','거품 핀과 그 이웃 핀을 맞혀 탄산을 터뜨려요. 팝콘이 위로 튕겨 올라요.',r=>r.fizz09+(r.earlier11?.fizz09||0),'회']
 }
 const programs09=[
  [['star',1],['chain',10]],
@@ -3129,7 +4020,7 @@ function task09(hard=!!s.hard09){
   const count=run&&read(run)||0
   targets.push({label,hint,unit,goal,count,ok:count>=goal})
  }
- const amt=festival?[4100,6800,10200][boss]:day<5?1100:day<9?2100:3400
+ const amt=day<3?0:festival?[4100,6800,10200][boss]:day<5?1100:day<9?2100:3400
  return {hard,festival,name:festival?festivalNames09[boss]:hard?'도전 의뢰':'동네 의뢰',reward:hard?amt*2:Math.round(amt*1.35/100)*100,targets,ok:targets.every(t=>t.ok)}
 }
 function taskText09(t,live=false){
@@ -3142,7 +4033,7 @@ function chooseTask09(which){
  if(!prep()||![0,1].includes(which))return
  s.hard09=!!which;beep(580,.11);d.close();render()
 }
-function tasksPanel09(){
+function tasksPanel09(){if(s.day<3){help();return}
  const t=task09(),pick=prep()
  const card=h=>{
   const q=task09(h),on=q.hard===t.hard
@@ -3162,7 +4053,7 @@ function launchers09(){
 let aim09=null
 function status09(){
  const t=task09(),el=$('venue08'),info='<span><small>'+t.name+(t.festival&&t.hard?' · 도전':'')+(t.ok?' 달성 ✓':'')+'　+'+won(t.reward)+'</small><b>'+taskText09(t,true)+'</b></span>'
- if(el._job!==info){
+ if(s.day>=3&&el._job!==info){
   el._job=info;el.innerHTML=pennant09(t.festival||t.hard)+info
   el.classList.toggle('won09',t.ok)
   el.classList.toggle('double09',t.festival)
@@ -3178,7 +4069,7 @@ function status09(){
  w.disabled=!active||left<=0
  g.classList.toggle('wind09',!!active&&left>0)
  const words=left?'팝 웨이브　'+left+'회':'웨이브 사용 완료'
- const subline=left?'핀 사이를 클릭하거나 W 키':run?.combo09?'공중 콤보 '+run.combo09+'알 · 각 +15%':'다음 날 다시 쓸 수 있어요'
+ const subline=left?'핀 사이를 클릭하거나 W 키':run?.combo09?'공중 콤보 '+run.combo09+'알 · 각 +15%':'다음 판에 다시 쓸 수 있어요'
  if(w._words!==words+subline){
   w._words=words+subline
   w.innerHTML='<b><svg viewBox="0 0 58 44" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M8 14h26a6 6 0 1 0-6-6M3 22h42a7 7 0 1 0-6-7M12 30h19a6 6 0 1 1-6 6"/></svg>'+words+'</b><small>'+subline+'</small>'
@@ -3193,9 +4084,9 @@ function pegPoint09(e){
  const rect=g.getBoundingClientRect(),x=(e.clientX-rect.left)*960/rect.width,y=(e.clientY-rect.top)*790/rect.height
  return x>42&&x<918&&y>=176&&y<=567?{x,y}:null
 }
-g.addEventListener('pointermove',e=>{aim09=pegPoint09(e)})
+g.addEventListener('pointermove',e=>{aim09=hoverPin11>=0||hoverSide11>=0?null:pegPoint09(e)})
 g.addEventListener('pointerleave',()=>aim09=null)
-g.addEventListener('click',e=>{const p=pegPoint09(e);if(p)useWave09(p.x,p.y)})
+
 function bonus09(){
  if(!run)return s.state==='ready'||prep()?gardenIncome09():0
  const t=task09()
@@ -3206,7 +4097,7 @@ const placeFee09=(i=s.site)=>Math.round(spots[i][1]*(charm09('ticket')?.85:1))
 const recoverMax09=()=>charm09('fire')?6:3
 const addTip09=(cup,o)=>charm09('chef')&&matches(cup,o)?800:0
 const payout09=o=>charm09('reserve')?Math.round(o.reward*1.30):o.reward
-function gardenButton09(){
+function gardenButton09(){if(s.day<3)return '';
  const a=gardenStatus09(),ended=s.day>=12||s.cash<0
  return '<button id="dig09" onclick="garden09()">'+icon('dog')+'<span>'+(ended?'두부의 보물함':'두부의 보물밭')+'<small>'+(ended?'기념품 '+a.found+'개':a.found===9?'모두 찾았어요':a.left>0?'발굴 '+a.left+'회 남음':s.petted?'오늘 발굴 완료':'두부 쓰다듬기 +1회')+'</small></span></button>'
 }
@@ -3224,7 +4115,7 @@ function hasTier09(){
  if(s.unlocked09)return true
  try{return localStorage.getItem(key+'-festival')==='1'}catch{return false}
 }
-function statement09(h){
+function statement09(h){if(h.day<3)return '<div class="bonus09 passed09"><b>'+h.rounds11.length+'판 마감</b> '+(h.day===1?'내일은 로비에서 재료를 발주해요.':'내일은 매표소에 들러 보세요.')+'</div>'
  return '<div class="bonus09 '+(h.succeeded?'passed09':'')+'">'+pennant09(h.big09)+'<span>'+h.job+(h.succeeded?' 달성':' 미달')+'<small>'+taskSummary09(h)+'</small></span><strong>+'+won(h.prize+h.display)+'</strong></div>'
 }
 function taskSummary09(h){
@@ -3290,7 +4181,7 @@ function initBounce09(r){
 function puff09(r,p,kind,duration){
  r.life09.puffs.push({x:p.x,y:p.y,kind,duration,at:r.time})
 }
-function pressurize09(r,i,n){
+function pressurize09(r,i,n){if(r.board[i]?.in11)return
  const h=r.life09
  if((h.pressure[i]||0)>=3)return
  h.pressure[i]=Math.min(3,(h.pressure[i]||0)+n)
@@ -3697,9 +4588,9 @@ function garden09(selected=-1,message='',cleared=[],newItem=false){
 }
 
 // Each player gets four picks during a run. Drafting never advances the cooking RNG.
-const charmDays09 = [1, 4, 7, 10]
+const charmDays09 = [2, 4, 7, 10]
 const charmList09 = {
-  wind:    ['바람개비',    '하루 팝 웨이브',    '1회 → 2회',      '#8ddbc9'],
+  wind:    ['바람개비',    '한 판의 팝 웨이브',    '1회 → 2회',      '#8ddbc9'],
   star:    ['별 브로치',   '별 핀에 닿은 알의 값', '+25% → +55%', '#c3b0eb'],
   fire:    ['불꽃 방울',   '마무리 핀으로 다시 튀길 알', '3알 → 6알', '#ffa783'],
   reserve: ['금빛 집게',   '예약을 맞춘 컵의 수당', '+30%',        '#9ecde6'],
@@ -3715,7 +4606,7 @@ function charmReady09(){
 }
 function charmOffers09(){
   if(!charmReady09())return []
-  const pool=Object.keys(charmList09).filter(k=>!charm09(k) && (k!=='farm'||s.lv[3]) && (k!=='reserve'||s.day>=2))
+  const pool=Object.keys(charmList09).filter(k=>!charm09(k) && (k!=='farm'||s.lv[3]) && (k!=='reserve'||s.day>=3))
   // Keep the three options even if seeds are unlocked after looking at the cart.
   if(Array.isArray(s.offer09) && s.offer09.length===3 && new Set(s.offer09).size===3 && s.offer09.every(k=>pool.includes(k)))return s.offer09.slice()
   let n=(s.seed09 ^ Math.imul((s.charms09?.length || 0)+1,0x9e3779b9))>>>0
@@ -3841,13 +4732,688 @@ function charmsPanel09(){
 
 let pending06=0,last=0
 function frame(t){
-let dt=Math.min(.06,(t-last)/1000)*s.speed;last=t
-if(live()&&!d.open&&!document.hidden){
-if(run){pending06+=dt;while(run&&pending06>=1/120){step(1/120);pending06-=1/120}}
-if(live()){if(run&&s.state==='cook'&&t-(run.hud09||0)>105){run.hud09=t;status09()}draw(t)}
+ const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t
+ if(live()&&!d.open&&!document.hidden){
+   if(wheelScreen11()){
+     if(s.state==='cook')tickWheel11(run,dt)
+     if(wheelScreen11())drawWheel11(t)
+   }else{
+     if(run){pending06+=dt*s.speed;while(run&&pending06>=1/120){step(1/120);pending06-=1/120}}
+     if(run&&s.state==='cook'&&t-(run.hud09||0)>105){run.hud09=t;status09();fieldGuide11(false,run.full.length)}
+     draw(t)
+   }
+ }
+ if(hoverPin11>=0||lastTip11)pinHover11(run)
+ requestAnimationFrame(frame)
 }
-requestAnimationFrame(frame)}
-render();requestAnimationFrame(frame)
 
+
+// The lobby is rendered on the game's 1920 x 1080 stage. Portrait SVGs have
+// no document IDs, so a second copy is safe inside a dialogue or tooltip.
+function staffArt11(id=0){
+ const ticket=Number(id)===1
+ const ink='#422437',skin='#ffdfb5',rose='#ffa689',cream='#fff4d5',sun='#ffcf5d'
+ const hair=ticket?'#87cabc':'#bc654b',shade=ticket?'#4c888d':'#844147',shine=ticket?'#cdf6dc':'#f7ab6a'
+ const cap=ticket?'#275779':'#e74839',dark=ticket?'#303958':'#972639',edge=ticket?'#5f9ac0':'#ff8260'
+ const draw=(d,f='none',w=4,s=ink)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const e=(x,y,r,ry,f,w=0,s=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const pair=a=>a+'<g transform="translate(400 0) scale(-1 1)">'+a+'</g>'
+ const group=(a,m='')=>'<g '+m+'>'+a+'</g>'
+ const eye=ticket?
+    e(147,215,16,15,ink)+e(142,209,5,4,cream)+draw('M121 196Q144 192 169 202L170 211 121 204Z',skin,0)+draw('M121 204L166 210M120 187Q139 181 159 186', 'none',5):
+    e(146,211,14,21,ink)+e(141,202,5,6,'#fff')+e(151,222,4,4,'#d88750')+draw('M127 180Q143 171 159 181','none',5)
+ const back=draw('M87 139C52 122 36 165 56 181C17 182 17 224 44 234C7 259 43 306 73 290C61 327 99 341 121 318Q203 352 274 317C302 341 338 324 331 292C372 301 387 259 357 234C391 215 368 177 346 181C377 143 330 117 309 141Z',shade,6)+
+   pair(draw('M88 137Q60 129 58 154C56 178 83 183 91 165M59 193Q31 198 49 220M57 262Q42 275 71 280',hair,6,hair))
+ const body=draw('M135 285Q101 301 84 346L74 440Q197 461 325 440L316 345Q291 300 264 285Z',cream,6)+
+   pair(draw('M101 314Q92 302 77 328L71 386 114 387 124 329Z',cap,5)+draw('M104 313L129 294 193 345V446H106Z',cap,5))+
+   draw('M186 357H214V448H186Z',dark,3)+pair(draw('M129 296L179 291 199 322 153 348Z','#fffbee',4))+
+   pair(draw('M201 324C165 286 151 302 161 344Q166 361 201 336Z',ticket?sun:'#35a995',4))+e(200,329,12,13,ticket?'#fa9840':'#6ee0bb',4)+
+   pair(e(200,369,6,6,sun,3))+e(200,405,6,6,sun,3)+
+   draw('M236 354H291Q295 354 295 360V373Q295 379 289 379H236Q232 379 232 373V360Q232 354 236 354Z',sun,3)+draw('M243 366H269 M279 366H283','none',4)
+ const face=pair(e(89,229,25,27,skin,5)+draw('M74 231Q74 214 90 222','none',3.8,'#cb775e'))+
+   draw('M82 202Q76 104 198 104Q322 105 317 206C328 274 292 307 201 305C114 306 68 270 82 202Z',skin,5)+
+   draw('M88 240Q114 307 221 292Q293 288 309 251Q295 307 192 301Q99 298 88 240', '#f8b28b',0)+
+   pair(e(123,245,22,11,rose)+draw('M116 242L112 248M125 242L121 248','none',3.2,'#ff795e'))+
+   group(pair(eye),'class="lcBlink11"')+
+   e(200,233,6,3,'#d77a61')+
+   (ticket?draw('M184 255Q201 249 216 255','none',4.5):draw('M178 246Q200 259 222 246C222 285 179 286 178 246',ink,4)+draw('M186 263Q199 251 214 263Q199 283 186 263','#ff8275',0))+
+   (ticket?'':pair(e(146,215,45,41,'none',4.8)+draw('M100 209L81 203M113 204Q116 191 129 186','none',4.5,'#6e4248'))+draw('M192 212Q201 205 208 212','none',4))
+ const curls=draw('M74 159Q61 113 95 91Q212 10 302 85Q333 97 326 166C356 185 332 223 306 203Q290 196 297 174C275 183 255 169 258 150Q229 172 207 150Q184 184 156 160C141 180 113 179 107 164C112 201 68 202 72 172Z',hair,5.5)+
+   draw('M86 157Q94 143 104 148M120 148Q134 139 144 145M174 142Q184 137 193 139M290 146Q305 143 314 154','none',6,shine)+
+   pair(draw('M63 209C44 213 39 246 67 254C43 263 64 296 87 278C111 270 93 247 81 250C109 231 83 205 63 209Z',hair,4.6)+draw('M72 236Q55 236 58 222M69 266Q70 259 80 261','none',4,shine))
+ // Furry ears emerge from the uniform cap.
+ const ear=ticket?draw('M79 107Q54 48 76 17Q109 14 142 61Z',cap,5)+draw('M83 72Q75 52 82 34Q106 45 111 65Z','#fdac8d',3):
+    e(94,78,40,41,dark,5.5)+e(94,78,26,26,'#ffc05c',4)+e(88,69,10,6,cream)
+ const mark=draw('M200 54L207 70 225 72 212 84 216 102 200 94 184 102 188 84 175 72 193 70Z',sun,4)+draw('M197 72L200 66','none',4,'#fff4c3')
+ const hat=pair(ear)+e(200,29,19,13,sun,5)+
+   draw('M64 124C58 80 109 31 200 31C286 31 341 77 336 124Q200 177 64 124Z',cap,6)+
+   draw('M83 101Q103 56 166 46M246 50Q276 56 295 75','none',8,edge)+
+   pair(draw('M136 110Q138 67 183 37','none',4,dark))+
+   draw('M73 106Q200 72 325 106L327 140Q208 154 70 139Z',dark,4)+
+   draw('M80 117Q201 88 320 117','none',5,sun)+
+   draw('M62 130C111 126 147 109 198 111C274 110 294 130 343 129C331 157 258 143 206 140C134 138 77 168 62 130Z',cap,5)+
+   draw('M85 132Q173 111 231 120','none',5,edge)+e(200,83,34,34,sun,4)+e(200,83,27,27,dark,3)+mark
+ const hands=ticket?
+   draw('M35 384Q23 360 53 357L123 363Q151 339 167 368Q184 345 205 369L207 385Z',skin,5)+
+   draw('M343 388Q361 347 319 347L246 361L180 358Q160 350 147 362L141 382Z',cream,5)+
+   draw('M227 357C202 335 180 336 183 352Q136 331 138 380L237 381Z',skin,5)+draw('M152 367V376M167 363V376','none',3.5):
+   draw('M309 348Q330 331 349 304L370 318Q355 388 311 374Z',cream,5)+
+   draw('M327 329L340 308 377 317 367 344Z',cap,5)+
+   draw('M344 311C324 296 312 282 321 275Q328 271 340 282Q329 252 338 250Q346 244 352 270L352 242Q369 231 367 265Q371 244 382 251L379 276C391 259 399 271 390 289L371 319Z',skin,4.6)+
+   draw('M34 381C29 358 40 347 58 348C68 332 93 346 98 365Q110 385 83 385Z',skin,5)+draw('M51 361L49 376M68 360L69 375','none',3.4)
+ return '<svg class="lcStaff11" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 454" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+back+body+face+curls+hat+hands+'</svg>'
+}
+
+// Four original paper-cut posters, with a second programme each week.
+function lobbyPoster11(f){
+ const palettes=[
+   ['#212552','#345a91','#50b6c8','#82e1dc','#ffe5a1'],
+   ['#382336','#d05a42','#ec9f44','#ffe79b','#fff4d8'],
+   ['#292056','#555fb8','#8b78d0','#ffc9ab','#ffe8aa'],
+   ['#20414c','#247483','#59afa6','#c6e89c','#ffdd70']
+ ]
+ const [sky,far,near,light,sun]=palettes[f.art],gold='#ffda7c'
+ const dots=Array.from({length:55},(_,i)=>{
+   const x=14+i*149%265,y=21+i*61%194
+   return i%9?'<circle cx="'+x+'" cy="'+y+'" r="'+(i%3*.48+.65)+'" fill="'+light+'"/>':'<path d="M'+x+' '+y+'l2 7 6 2 -6 2 -2 7 -2 -7 -6 -2 6 -2Z" fill="'+sun+'"/>'
+ }).join('')
+ const glen=Array.from({length:20},(_,i)=>'<path d="M'+(i*16-6)+' 318v-'+(i%4*8+31)+'l-14 20h10l-13 20h35l-14 -20h10Z" fill="'+sky+'"/>').join('')
+ let scene=''
+ if(f.art===0){
+   // A moonlit humpback breaching on the open sea.
+   scene='<circle cx="193" cy="150" r="69" fill="'+sun+'"/><circle cx="216" cy="132" r="61" fill="'+sky+'"/>'+
+   '<g transform="rotate(-13 145 213)"><path fill="'+near+'" d="M30 214Q19 158 92 154C143 152 200 238 226 199C211 192 209 166 215 154Q234 163 237 180Q242 166 269 169Q264 191 247 198C232 270 113 287 52 250Z"/><path d="M26 214Q77 244 149 222Q123 237 88 241Q196 248 234 217C160 297 29 260 26 214Z" fill="'+light+'"/><circle cx="63" cy="194" r="5" fill="'+sky+'"/><path fill="'+far+'" d="M129 210L184 260Q156 267 117 233Z"/></g>'+
+   '<path d="M8 298Q24 272 51 294Q79 267 108 292Q138 269 171 299Q202 271 226 296Q250 259 286 287V341H8Z" fill="'+far+'"/><path d="M8 301Q30 277 61 301M108 305Q139 284 178 308M227 306Q254 275 285 306" fill="none" stroke="'+light+'" stroke-width="5"/>'
+ }else if(f.art===1){
+   scene='<circle cx="155" cy="175" r="91" fill="'+near+'"/><circle cx="155" cy="175" r="73" fill="'+light+'"/><path d="M9 250L71 176 134 260 202 209 290 251V334H9Z" fill="'+far+'"/><path d="M10 301L51 258 89 282 143 257 189 281 242 244 287 281V340H9Z" fill="'+sky+'"/>'+
+   '<g transform="translate(54 87) rotate(7 101 93)"><path d="M23 127C7 52 67 22 78 59L90 74 111 71Q145 3 171 84L157 134Q80 175 23 127Z" fill="#8a3b3e" stroke="'+sky+'" stroke-width="6"/><ellipse cx="94" cy="123" rx="65" ry="59" fill="'+sun+'" stroke="'+sky+'" stroke-width="6"/><g fill="'+sky+'"><circle cx="70" cy="119" r="6"/><circle cx="119" cy="119" r="6"/><ellipse cx="94" cy="130" rx="9" ry="7"/></g><path d="M78 144Q89 151 94 141Q102 150 111 143" fill="none" stroke="'+sky+'" stroke-width="4"/><path d="M41 158L-19 186 24 184 6 205 66 169" fill="#e2473b" stroke="'+sky+'" stroke-width="6"/></g>'
+ }else if(f.art===2){
+   scene='<ellipse cx="205" cy="174" rx="54" ry="55" fill="'+near+'"/><ellipse cx="205" cy="174" rx="85" ry="16" transform="rotate(-23 205 174)" fill="none" stroke="'+light+'" stroke-width="7"/>'+
+   '<g transform="rotate(28 93 223)"><path d="M79 277L93 364 110 277" fill="'+sun+'"/><path d="M61 196Q23 229 30 278L77 251 113 254 157 274Q158 214 119 190" fill="#f96358"/><path d="M92 101Q33 148 65 267H120Q154 151 92 101Z" fill="#fff3ce"/><path d="M92 101Q75 111 65 145Q92 137 120 145Q112 117 92 101ZM63 254H123L117 277H69Z" fill="#f05a54"/><circle cx="92" cy="184" r="21" fill="'+sky+'" stroke="'+near+'" stroke-width="7"/><path d="M80 181L90 172" stroke="'+sun+'" stroke-width="6"/></g>'
+ }else{
+   scene='<circle cx="135" cy="174" r="75" fill="'+sun+'"/><path d="M8 223L80 152 146 219 220 112 282 189V326H8" fill="'+near+'"/><path d="M8 254L118 208 170 241 228 175 285 212V327H8" fill="'+far+'"/>'+
+    '<path d="M48 273H240M65 279V316M214 279V316" stroke="'+sky+'" stroke-width="8"/><path d="M105 275V188L196 205V273ZM140 185V153H155V185" fill="#ffe4ac" stroke="'+sky+'" stroke-width="6"/><path d="M83 222L138 167 218 223" stroke="#b8482b" stroke-width="17" fill="none"/><path d="M121 261V233H142V260ZM158 274V234H179V274" fill="'+sky+'"/>'+glen
+ }
+ return '<svg class="lcPosterArt11" viewBox="0 0 294 368" aria-hidden="true"><rect width="294" height="368" fill="'+sky+'"/>'+dots+scene+'<path d="M8 8H286V360H8Z" fill="none" stroke="'+gold+'" stroke-width="3"/><path fill="'+sky+'" d="M11 304H283V357H11Z"/><g fill="'+sun+'" text-anchor="middle"><text x="147" y="46" font-size="15" font-weight="900" letter-spacing="4">은하 극장</text><text x="147" y="81" font-size="29" font-weight="900" letter-spacing="-1.2">'+f.name+'</text><text x="147" y="341" font-size="21" letter-spacing="2">'+f.genre+'</text></g></svg>'
+}
+
+function lobbySet11(){
+ const lamps=(x,y,n,dx,dy,r)=>'<g>'+Array.from({length:n},(_,i)=>'<g transform="translate('+(x+i*dx)+' '+(y+i*dy)+')"><circle r="'+(r+3)+'" fill="#8e4435"/><circle r="'+r+'" fill="#fff0a6"/><circle r="'+(r*.55)+'" fill="#fffcd4"/><circle r="'+(r*3.4)+'" fill="url(#glowLC11)" opacity=".4"/></g>').join('')+'</g>'
+ const mirror=str=>str+'<g transform="translate(1920 0) scale(-1 1)">'+str+'</g>'
+ const halfCurtain='<path d="M0 0H880Q681 231 380 149Q275 234 163 217Q173 417 48 551Q120 605 162 781H0Z" fill="#89203a" stroke="#441b36" stroke-width="11"/>'+
+ '<path d="M0 0H824Q583 165 389 83Q287 161 92 141Q68 466 0 501Z" fill="#b8333d"/>'+
+ '<path d="M0 42Q197 112 409 19Q255 138 0 106ZM67 207Q56 365 0 411V196ZM0 597L88 771H0Z" fill="#d84b42"/>'+
+ '<path d="M36 555Q132 395 117 175Q271 176 385 114Q651 181 840 17" stroke="#fbaf44" stroke-width="9" fill="none"/>'+
+ '<rect x="-51" y="509" width="122" height="43" rx="16" fill="#ffc155" stroke="#54213a" stroke-width="7" transform="rotate(18 10 544)"/>'+
+ '<rect x="431" y="133" width="38" height="624" fill="#5d3142" stroke="#492037" stroke-width="5"/>'+
+ '<path d="M439 139V744M461 139V744" stroke="#cc7953" stroke-width="4"/>'+lamps(450,212,11,0,48,8)+
+ '<path d="M5 698H192V735H5Z" fill="#bc6053"/>'+
+ '<g transform="translate(798 228)"><path d="M0 -105H44V425H0Z" fill="#61263f"/><path d="M9 -94V425M35 -94V425" fill="none" stroke="#c47657" stroke-width="3"/><path d="M22 40L37 78 22 107 8 78Z" fill="#f4a84b"/></g>'
+ const top='<path d="M0 0H1920V122H0Z" fill="#3b213b"/><path d="M0 28H1920M0 118H1920" stroke="#c88258" stroke-width="8"/>'+lamps(22,77,40,48,0,9)
+ const sign='<g transform="translate(960 93)" stroke-linejoin="round"><path d="M-304 -65H-189L-134 -91H134L189 -65H303L321 -16 303 80H-303L-321 -16Z" fill="#9b3037" stroke="#3b1630" stroke-width="9"/><path d="M-274 -38H-166L-118 -62H118L166 -38H274V54H-274Z" fill="#ffce60" stroke="#492338" stroke-width="7"/><path d="M-267 -31H-160L-111 -55H111L160 -31H267V42H-267Z" fill="#ffe7a3"/>'+lamps(-285,67,20,30,0,6)+lamps(-296,-37,4,0,27,6)+lamps(296,-37,4,0,27,6)+lamps(-282,-51,4,29,0,6)+lamps(195,-51,4,29,0,6)+lamps(-104,-77,9,26,0,6)+
+ '<path d="M-218 -19L-211 1 -191 4 -208 16 -205 35 -219 23 -235 34 -232 16 -246 3 -225 1Z M218 -19L211 1 191 4 208 16 205 35 219 23 235 34 232 16 246 3 225 1Z" fill="#c45737"/><text x="0" y="27" font-size="58" font-weight="900" fill="#672331" letter-spacing="10" text-anchor="middle">은하 극장</text></g>'
+ const cinema='<path d="M813 754V387C813 192 1107 192 1107 387V754Z" fill="#562338" stroke="#a85b4e" stroke-width="8"/><path d="M838 770V387C838 223 1082 223 1082 387V770Z" fill="url(#doorLC11)" stroke="#e79a53" stroke-width="6"/>'+
+ '<path d="M855 737V387C855 240 1065 240 1065 387V737" stroke="#91484a" stroke-width="8" fill="none"/>'+
+ '<path d="M865 406H1055V737H865Z" fill="#75344a"/><path d="M900 737V457H1020V737" stroke="#bc6657" stroke-width="4" fill="none"/>'+
+ '<path d="M960 408V737" stroke="#361932" stroke-width="7"/><path d="M943 615V656M977 615V656" stroke="#efa055" stroke-linecap="round" stroke-width="9"/>'+
+ '<text x="960" y="378" text-anchor="middle" font-size="30" fill="#ffe294" font-weight="900">상영관</text>'+
+ '<path d="M960 294L971 310 992 312 975 323 980 342 960 332 941 342 946 323 928 312 948 310Z" fill="#eaaa56"/>'
+ return '<svg class="lcSet11" aria-hidden="true" viewBox="0 0 1920 1080"><defs>'+
+ '<linearGradient id="wallLC11" x2="0" y2="1"><stop stop-color="#5e263c"/><stop offset=".38" stop-color="#b34941"/><stop offset=".8" stop-color="#3f263f"/></linearGradient>'+
+ '<linearGradient id="doorLC11" x2="0" y2="1"><stop stop-color="#8c3545"/><stop offset="1" stop-color="#411b3c"/></linearGradient>'+
+ '<radialGradient id="glowLC11"><stop stop-color="#ffe596"/><stop offset="1" stop-color="#ffcf4f" stop-opacity="0"/></radialGradient>'+
+ '<pattern id="decorLC11" width="96" height="128" patternUnits="userSpaceOnUse"><path d="M0 64L48 0 96 64 48 128ZM0 0L96 128M96 0L0 128" stroke="#dc9861" fill="none" stroke-width="2"/><path d="M48 51L56 64 48 77 40 64Z" fill="#ffde86"/></pattern>'+
+ '</defs><rect width="1920" height="1080" fill="url(#wallLC11)"/><rect width="1920" height="760" fill="url(#decorLC11)" opacity=".24"/><rect y="529" width="1920" height="225" fill="#62233f"/><path d="M0 541H1920" stroke="#cb7957" stroke-width="18"/>'+top+mirror(halfCurtain)+cinema+sign+'</svg>'
+}
+
+
+// name, genre, poster, flavour, animal, extra pay. A film stays the same
+// for the whole day, even if the player visits the node shop repeatedly.
+function film11(day=s.day){
+ const menu=[
+  ['달빛 고래','바다 모험',0,null,null,0],
+  ['우주 특급','우주 모험',2,null,null,0],
+  ['달빛 고래','바다 모험',0,1,null,800],
+  ['날아라 꼬리','동물 모험',1,null,1,1000],
+  ['구름 위 오두막','가족 영화',3,0,null,1000],
+  ['별사탕 궤도','우주 모험',2,1,null,1100],
+  ['파도의 노래','바다 모험',0,0,null,1300],
+  ['발바닥 탐정','동물 추리',1,null,1,1500],
+  ['첫눈의 숲','가족 영화',3,1,null,1500],
+  ['달까지 한 걸음','우주 모험',2,0,null,1600],
+  ['고래의 약속','바다 모험',0,1,null,1800],
+  ['꼬리의 귀환','동물 모험',1,null,1,2000]
+ ]
+ const [name,genre,art,f,a,bonus]=menu[day-1]||menu[0]
+ const desc=a!=null?animals[a]+' 모양':f!=null?syr[f]+'맛':''
+ const audience=[32,66,76,91,119,78,104,114,136,112,144,158][day-1]||32
+ return {name,genre,desc,f,a,bonus,art,audience}
+}
+function surveyPanel11(){
+ if(s.state!=='prep'||s.day<3)return
+ const m=film11()
+ s.survey11=s.day;save()
+ const taste=m.a!=null?'동물 핀에 닿으면 팝콘 모양이 바뀌어요. 컵에 강아지 모양이 가장 많이 남도록 노려 봐요.':
+   m.f===0?'시럽이 안 묻은 팝콘이 많아야 소금맛이 돼요. 시럽 핀을 눌러 길을 잠깐 비워 봐요.':
+   '캐러멜을 두른 알이 컵에서 가장 넓은 부분을 차지하도록 시럽 핀을 노려 봐요.'
+ panel('오늘의 관객 수요 조사','<div class="lcSurvey11">'+lobbyPoster11(m)+'<div><div class="lcSurveyName11">'+m.name+'</div>'+
+ '<p>관객 '+m.audience+'명 · 룰렛 <b>'+demand11(s.day)+'회</b></p><div class="lcChoice11">'+cornArt05(m.a||0,m.f||0)+'<b>'+m.desc+'</b></div>'+
+ '<p>이 조건에 맞는 컵을 팔 때마다</p><b class="lcPrice11">한 컵에 +'+won(m.bonus)+'</b></div></div>'+
+ '<div class="lcComment11">'+staffArt11(1)+'<div><b>매표소 시루</b><p>'+taste+'</p></div></div>')
+ // A local update keeps the modal open and avoids replaying the lobby entrance.
+ const b=$('lcQuestion11'),n=$('lcSurveyBadge11')
+ if(b)b.innerHTML=lobbyAnswer11(m)
+ if(n)n.textContent='조사 결과'
+}
+function lobbyAnswer11(m){
+ return '오늘은 <b>'+m.desc+'</b>이 인기야!<br>한 컵에 <b>+'+won(m.bonus)+'</b> 더 받아.'
+}
+function lobbyCounter11(){
+ return '<div class="lcDesk11" aria-hidden="true"><div></div></div>'
+}
+function introHTML11(){
+ return '<div class="lobby11 lcIntro11">'+lobbySet11()+
+ '<div class="lcHelloArt11">'+staffArt11(0)+'</div>'+lobbyCounter11()+
+ '<div class="lcHello11"><b class="lcWho11">매점 선배 송이</b><h2>첫 출근 축하해!</h2>'+
+ '<p>난 오늘 같이 일할 송이야.<br>두부 병원비랑 월세를 모아야 한다고 들었어.</p>'+
+ '<p>첫날은 내가 준비한 옥수수랑 오일로<br>룰렛을 돌려서 <strong>한 판</strong>만 만들어 보자!</p>'+
+ '<button class="primary" onclick="firstShift11()">첫 출근 시작 <span>→</span></button></div></div>'
+}
+function lobbyHTML11(){
+ const day=s.day,m=film11(),cinema=day>=3,did=s.survey11===day
+ const stock=a=>(a||[]).reduce((n,k)=>n+(Number(k)||0),0)
+ const corn=stock(s.corn),oil=stock(s.oils11),short=Math.min(corn,oil)<1
+ const n=s.left11??demand11(day)
+ const lead=short&&day===2?'오늘도 <b>한 판</b>만 만들자!<br>발주하고 노드도 확인해 봐.':short?'재료가 다 떨어졌어.<br>먼저 <b>옥수수와 오일 발주</b>를 눌러 줘.':
+   day===2?'오늘은 <b>한 판</b>만 발주해 봐.<br>남는 돈으로 <b>노드</b>도 열 수 있어!':
+   day===3?'매표소 <b>시루</b>가 돌아왔어!<br>왼쪽에서 관객 취향을 물어봐.':
+   '오늘은 <b>최대 '+n+'번</b> 만들 수 있어!<br>발주한 재료부터 확인하자.'
+ const answer=did?lobbyAnswer11(m):day===3?'휴가 끝! 난 매표소 시루야.<br>오늘 <b>관객 수요</b>를 알아볼까?':'어떤 팝콘이 잘 팔릴까?<br>포스터를 눌러 <b>수요 조사</b>를 봐.'
+ const poster=lobbyPoster11(m)
+ const left=cinema?
+    '<button class="lcPoster11" onclick="surveyPanel11()" aria-label="영화 '+m.name+' 관객 수요 조사">'+poster+'<span id="lcSurveyBadge11">'+(did?'조사 결과':'수요 조사')+'</span></button>'+
+    '<button class="lcBubble11 lcLeft11" id="lcQuestion11" onclick="surveyPanel11()" aria-label="매표소 시루와 대화하고 관객 취향 확인">'+answer+'</button>'+
+    '<button class="lcTicket11" onclick="surveyPanel11()" aria-label="시루에게 오늘 상영작 물어보기">'+staffArt11(1)+'</button>':
+    '<div class="lcPoster11">'+poster+'<span>오늘 상영작</span></div>'+
+    '<div class="lcStorage11" aria-hidden="true"><div>'+icon(3,1)+icon(2,1)+icon(3,1)+'</div><i></i><i></i><i></i><div>'+icon(2,1)+icon(3,1)+icon(2,1)+'</div></div>'
+ return '<div class="lobby11">'+lobbySet11()+
+   '<div class="lcWhen11"><span>'+icon('sun')+(s.tier09?'야간 ':'')+day+'일차 '+week[(day-1)%7]+'요일</span><b>'+icon('coin')+won(s.cash)+'</b></div>'+
+   '<div class="lcLimit11">'+icon(11,1)+'오늘 룰렛 <b>'+n+'회</b></div>'+
+   left+'<div class="lcBubble11 lcRight11">'+lead+'</div><div class="lcHost11">'+staffArt11(0)+'</div>'+
+   '<button class="lcMachine11" onclick="nodes()" aria-label="업그레이드 노드"><span class="lcVents11"></span><span class="lcNodeIcon11">'+icon('tree')+'</span><b>업그레이드<br>노드</b><span class="lcSlot11"></span></button>'+
+   lobbyCounter11()+'<div class="lcGauge11">'+gauge05()+'</div>'+
+   '<button class="lcOptions11" onclick="choices11()">'+icon('cart')+'영업 준비</button>'+
+   '<button class="lcStart11 primary" onclick="ready()">매점 열기 <span>→</span></button>'+
+   '<button class="lcSupply11 '+((day===2||short)?'lcAttention11':'')+'" onclick="supply11()">'+
+     '<span>'+icon(3,1)+'옥수수 <b>'+corn+'</b>'+icon(2,1)+'오일 <b>'+oil+'</b></span>'+
+     '<b>옥수수와 오일 발주 <i>›</i></b></button></div>'
+}
+
+// The face is shared by the little selector, the moving pot, and its hit test.
+// Fractions of a full turn increase clockwise starting at twelve o'clock.
+const wheelModels11=[
+ {name:'기본 냄비',note:'한 배와 두 배를 골고루 노려요.',blank:.35,triple:.12,double:.23,coat:.125,flavor:2},
+ {name:'달콤 코팅',note:'시럽 칸이 넓어서 맛을 입히기 쉬워요.',blank:.30,triple:.08,double:.12,coat:.36,flavor:1},
+ {name:'세 배 도전',note:'세 배 칸도, 꽝 칸도 넓어요.',blank:.41,triple:.285,double:.10,coat:.08,flavor:3},
+ {name:'시럽 파티',note:'절반 가까이 시럽을 두른 냄비예요.',blank:.235,triple:.095,double:.12,coat:.445,flavor:4},
+ {name:'황금 피날레',note:'금빛 세 배 칸과 시럽을 함께 노려요.',blank:.255,triple:.24,double:.195,coat:.16,flavor:4}
+]
+const circle11=Math.PI*2,turn11=v=>v-Math.floor(v)
+function faces11(k=s.wheel11||0){
+ const w=wheelModels11[k]||wheelModels11[0],flavor=Math.max(1,Math.min(s.pin11?.flavor||1,w.flavor))
+ // Better heat control trims both burned sectors. Oil also feeds their margin to the high sectors.
+ const oil=[0,.028,.05,.075][s.oil]||0
+ const trimmed=Math.min(w.blank-.08,([0,.095,.171,.225][s.lv[10]]||0)+oil)
+ const miss=(w.blank-trimmed)/2
+ const triple=w.triple+trimmed*.23+oil*.22
+ const twin=w.double+trimmed*.38+oil*.2
+ const syrup=w.coat+trimmed*.095
+ let start=0
+ return [
+  [twin,2,0,'#76dfbf','#195746'],
+  [miss,0,0,'#695175','#fff0d1'],
+  [syrup,1,flavor,colors[flavor],flavor===4?'#fff0bd':'#66262d'],
+  [1-twin-triple-miss*2-syrup,1,0,'#fff0ca','#6e3642'],
+  [miss,0,0,'#695175','#fff0d1'],
+  [triple,3,0,'#ffcb43','#752839']
+ ].map(([wide,mult,f,fill,ink],i)=>{
+    const a=start;start+=wide
+    return {a,b:i===5?1:start,mult,f,fill,ink,label:f?syr[f]:(mult?'×'+mult:'꽝')}
+ })
+}
+function wheelOf11(q,i){
+ const grain=q.grains[i],t=q.elapsed
+ // The oil changes the coasting velocity relative to the wheel. Equal drag on
+ // each lane keeps kernels apart while their radial motion remains visible.
+ const a=grain.a+t*grain.coast+Math.sin(t*2.9+grain.lane)*.035
+ const d=grain.d+3.6*Math.sin(t*4+grain.a*circle11)
+ const theta=a*circle11
+ return {x:Math.sin(theta)*d,y:-Math.cos(theta)*d,a,d}
+}
+function faceAt11(q,point){
+ const a=turn11(Math.atan2(point.x,-point.y)/circle11-q.angle)
+ return q.pie.find(v=>a<v.b)||q.pie.at(-1)
+}
+function initWheel11(r){
+ const n=r.num,lanes=Math.max(2,Math.min(5,Math.ceil(n/14)))
+ const grains=[],omega=[1.32,1.02,.78][s.lv[11]]||1.32
+ const q=r.wheelData11={pie:faces11(),angle:0,elapsed:0,review:0,omega,grains,snapshot:0}
+ // Distribute kernels on concentric lanes. Jitter is generated just once so
+ // saving and reloading doesn't reroll any kernel centres.
+ let left=n
+ for(let j=0;j<lanes;j++){
+   const radius=lanes===2?102+j*64:70+j*115/(lanes-1)
+   const count=j===lanes-1?left:Math.max(1,Math.round(left*(j+2)/((lanes-j)*(j+2+lanes+1)/2)))
+   const off=roll06(),drift=(.11+.028*(lanes-j)+roll06()*.072)*(1-.08*s.oil)
+   const coast=omega*drift
+   for(let m=0;m<count;m++){
+     const a=off+(m+.19*(roll06()-.5))/count
+     grains.push({a,d:radius+5*(roll06()-.5),coast,lane:j})
+   }
+   left-=count
+ }
+ // Shuffle the order of entry only, not the result. It is still completely
+ // determined by the current wheel angle and the centre of each grain.
+ for(let i=n-1;i>0;i--){
+    const j=Math.floor(roll06()*(i+1));[grains[i],grains[j]]=[grains[j],grains[i]]
+ }
+ r.phase='spin'
+}
+function wheelScreen11(){
+ return s.state==='ready'||s.state==='cook'&&run&&['spin','review11'].includes(run.phase)
+}
+function stopWheel11(r){
+ if(!r||r.phase!=='spin'||!r.wheelData11)return
+ const q=r.wheelData11
+ r.phase='review11'
+ // If stopped during the pour, the remaining kernels coast to their landing
+ // marks on the stationary plate before starting the visible five-second count.
+ q.results=q.grains.map((_,i)=>{
+   const {mult,f}=faceAt11(q,wheelOf11(q,i));return {mult,f}
+ })
+ beep(586,.14)
+ if($('wheel11')?.dataset?.phase==='spin')screenEl.innerHTML=rouletteHTML11()
+ drawWheel11(performance.now())
+ save()
+}
+function tickWheel11(r,dt){
+ if(!r||!r.wheelData11||d.open||!(dt>0))return
+ const q=r.wheelData11
+ if(r.phase==='spin'){
+   const old=q.elapsed
+   q.elapsed=Math.min(10,old+dt)
+   const t=q.elapsed
+   // An accelerating axle, with no dependence on the faster pinball options.
+   q.angle=q.omega*(t-.125*(1-Math.exp(-8*t)))
+   if(Math.floor(t*5)!==Math.floor(old*5))beep(245+(Math.floor(t*5)%3)*33,.025)
+   if(t>=10-1e-8){stopWheel11(r);return}
+ }else if(r.phase==='review11'){
+   const old=q.review
+   q.review=Math.min(5,old+dt)
+   if(q.review>=5-1e-8){skipWheel11(r);return}
+   if(Math.floor(q.review)!==Math.floor(old))beep(450+q.review*60,.06)
+ }else return
+ const elapsed=Math.floor(q.elapsed+q.review)
+ if(elapsed>q.snapshot){q.snapshot=elapsed;save()}
+}
+function skipWheel11(r){
+ if(!r||r.phase!=='review11'||!r.wheelData11?.results||d.open)return
+ const a=r.wheelData11.results
+ r.wheelData11=null
+ popWheel11(r,a)
+ popOverlay11()
+}
+function popOverlay11(){
+ if(typeof stageEl?.appendChild!=='function')return
+ const flash=document.createElement('div')
+ flash.className='rwBurst11';flash.setAttribute('aria-hidden','true')
+ const jag=Array.from({length:36},(_,i)=>{
+    const angle=i*circle11/36,dist=i%2?.66:1
+    return (290+Math.sin(angle)*dist*278).toFixed(1)+','+(192-Math.cos(angle)*dist*180).toFixed(1)
+ }).join(' ')
+ flash.innerHTML='<svg viewBox="0 0 580 384"><polygon points="'+jag+'" fill="#ffd347" stroke="#422437" stroke-width="9" stroke-linejoin="round"/><polygon points="'+jag+'" transform="translate(58 38.4) scale(.8)" fill="#fff6c5"/><text x="290" y="236" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="1000" font-size="132" letter-spacing="-10" stroke-width="15" stroke-linejoin="round" stroke="#422437" fill="#e63731" paint-order="stroke">POP!</text></svg>'+
+  Array.from({length:26},(_,i)=>'<i style="--rwA:'+(i*360/26)+'deg;--rwD:'+(345+i%5*53)+'px;--rwC:'+['#ffd13a','#fff3c8','#ef5945','#7deaca'][i%4]+'"></i>').join('')
+ stageEl.appendChild(flash)
+ setTimeout(()=>flash.remove(),1000)
+}
+
+
+function wheelIcon11(i){
+ const at=v=>(50+44*Math.sin(v*circle11)).toFixed(2)+' '+(50-44*Math.cos(v*circle11)).toFixed(2)
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fc6a49" stroke="#422437" stroke-width="5"/>'+
+   faces11(i).map(p=>'<path d="M50 50 L'+at(p.a)+' A44 44 0 0 1 '+at(p.b)+' Z" fill="'+p.fill+'" stroke-width="3" stroke="#422437"/>').join('')+
+   '<circle cx="50" cy="50" r="10" fill="#fff5c2" stroke="#422437" stroke-width="4"/></svg>'
+}
+function lockWheel11(){
+ return '<svg viewBox="0 0 70 70" aria-hidden="true" stroke-linejoin="round"><path d="M22 31V23a13 13 0 0 1 26 0v8" stroke="#e4bfa1" fill="none" stroke-width="6"/><rect x="14" y="27" width="42" height="33" rx="9" fill="#e4bfa1"/><circle cx="35" cy="41" r="5" fill="#62425c"/><path d="M35 44V49" stroke="#62425c" stroke-width="5" stroke-linecap="round"/></svg>'
+}
+function itemWheel11(k,i){
+ const seed=k==='seed',w=k==='wheel11',model=wheelModels11[i],qty=w?1:(seed?s.corn[i]:s.oils11[i])||0
+ const name=w?model.name:seed?(i===0?'기본 옥수수':seeds[i]):oils[i]
+ const note=w?model.note:seed?['기본 팝콘용 옥수수예요.','한 판에 2알 더 넣고 단가가 6% 올라요.','한 판에 4알 더 넣고 단가가 12% 올라요.'][i]:
+   ['표준 회전으로 가볍게 튀겨요.','꽝 칸이 조금 줄고 고소한 향이 나요.','부드럽게 돌며 배율 칸이 더 넓어져요.','마찰이 가장 작고 꽝 칸도 가장 작아요.'][i]
+ const art=w?wheelIcon11(i):seed?'<span class="rwSeedIcon11 seed'+i+'">'+shopTreeIcon(3,1)+'</span>':shopTreeIcon(2,i)
+ return {qty,name,note,art}
+}
+function wheelSlot11(k,i,limit){
+ if(i>=limit)return '<span class="rwLock11" aria-label="잠김">'+lockWheel11()+'</span>'
+ const {name,note,qty,art}=itemWheel11(k,i),w=k==='wheel11',selected=(s[k]||0)===i
+ return '<button type="button" aria-pressed="'+selected+'" aria-disabled="'+!qty+'" class="rwSlot11" aria-label="'+name+(w?' 룰렛':' 재고 '+qty+'판')+'" onclick="'+(qty?'pickWheel11(\''+k+'\','+i+')':'')+'">'+art+
+  (w?'':'<b>'+qty+'</b>')+'<span class="rwTip11" role="tooltip"><strong>'+name+'</strong>'+note+(w?'':'<small>남은 재료 '+qty+'판</small>')+'</span></button>'
+}
+function galleryWheel11(k,n,max){
+ return '<div class="rwSlots11">'+Array.from({length:n},(_,i)=>wheelSlot11(k,i,max)).join('')+'</div>'
+}
+function rwToggle11(k){
+ if(s.state!=='ready'||!$('wheel11'))return
+ const next=$('wheel11').dataset.open===k?'':k
+ $('wheel11').dataset.open=next
+ for(const key of ['seed','oil']){
+   $('rwGallery11'+key).hidden=key!==next
+   $('rwChange11'+key).setAttribute('aria-expanded',String(key===next))
+ }
+}
+function rwHover11(event,leave=false){
+ const tip=$('rwHover11')
+ if(!tip)return
+ if(leave){tip.hidden=true;return}
+ const bounds=$('wheel11').getBoundingClientRect()
+ const x=(event.clientX-bounds.left)*1920/bounds.width,y=(event.clientY-bounds.top)*1080/bounds.height
+ const k=event.currentTarget.dataset.key,a=itemWheel11(k,s[k])
+ tip.style.left=Math.max(190,Math.min(1730,x))+'px';tip.style.top=Math.max(170,y-23)+'px'
+ if(tip.dataset.key!==k){
+   tip.innerHTML='<b>'+a.name+'</b>'+a.note+'<small>남은 재료 '+a.qty+'판</small>';tip.dataset.key=k
+ }
+ tip.hidden=false
+}
+function rwSide11(k,phase,r){
+ const seed=k==='seed',val=s[k],m=itemWheel11(k,val),ready=phase==='ready',n=seed?3:4,remaining=ready?m.qty:null
+ let details=seed?((ready?amount():r.num)+'알'):m.name
+ const group=seed?'옥수수':'오일'
+ return '<div class="rwSide11 rw'+k+'11">'+
+   '<div class="rwTag11">'+(seed?shopTreeIcon(3,1):shopTreeIcon(2,val))+group+'</div>'+
+   (ready?'<button type="button" data-key="'+k+'" class="rwBowlHit11" aria-label="'+group+' 변경, '+m.name+'" onclick="rwToggle11(\''+k+'\')" onpointermove="rwHover11(event)" onpointerleave="rwHover11(event,true)" onpointerdown="rwHover11(event,true)"></button>':'')+
+   '<div class="rwCaption11">'+(seed?'<strong>'+m.name+'</strong><span>'+details+'</span>':'<strong>'+details+'</strong>')+'</div>'+
+   (ready?'<div class="rwRemain11">재고 <b>'+remaining+'판</b></div>'+
+     '<button id="rwChange11'+k+'" class="rwChange11" aria-label="'+group+' 변경하기" aria-controls="rwGallery11'+k+'" aria-expanded="false" onclick="rwToggle11(\''+k+'\')">변경하기 <span>▾</span></button>'+
+     '<div class="rwGallery11" id="rwGallery11'+k+'" hidden>'+galleryWheel11(k,n,s.lv[seed?3:2]+1)+'</div>':'')+'</div>'
+}
+function rouletteHTML11(){
+ const ready=s.state==='ready',r=ready?null:run,phase=ready?'ready':r.phase,review=phase==='review11',q=r?.wheelData11
+ const valid=s.corn[s.seed]>0&&s.oils11[s.oil]>0
+ const canBack=ready&&s.day>=2&&s.left11===s.rounds11
+ const x=s.wheel11||0
+ const top=ready?galleryWheel11('wheel11',5,s.wheels11||2)+'<strong id="rwModel11">'+wheelModels11[x].name+'</strong>':
+  '<div class="rwCount11"><b id="rwSeconds11">'+(review?5:10)+'</b><span>'+(review?'초 뒤 팝!':'초 뒤 자동 정지')+'</span><div><i id="rwGauge11"></i></div></div>'
+ let hint=!valid?'옥수수와 오일의 남은 재고를 확인해 주세요.':s.day===1?'첫날은 한 판만 만들어요. 위에서 룰렛을 고른 뒤 팝콘을 만들어 보세요.':s.day===2?'둘째 날도 한 판만 만들어요. 오늘 발주한 옥수수와 오일을 골라 보세요.':'알의 중심이 멈춘 칸에서 배율과 맛이 정해져요.'
+ if(!ready)hint=review?'각 알에 칸의 배율이나 맛이 적용돼요. 꽝은 덜 익은 옥수수가 돼요.':'두 배와 세 배 칸에 알이 모일 때 멈춰 보세요!'
+ const cta=ready?'팝콘 만들기':review?'바로 터뜨리기':'멈추기'
+ return '<div id="wheel11" data-phase="'+phase+'">'+
+   '<div class="rwInfo11"><span>'+icon('sun')+s.day+'일차</span><b>남은 룰렛 '+s.left11+' / '+s.rounds11+'</b></div>'+
+   '<div class="rwTop11">'+top+'</div>'+
+   '<canvas aria-label="옥수수 알마다 배율과 맛을 정하는 냄비 룰렛" id="rwArt11" width="1920" height="704"></canvas>'+
+   rwSide11('seed',phase,r)+rwSide11('oil',phase,r)+
+   '<div id="rwHover11" role="tooltip" hidden></div>'+
+   (review?'<div class="rwStats11" aria-live="polite">'+[...new Set(q.results.map(v=>v.f?-v.f:v.mult))].sort((a,b)=>(a===0?6:a<0?4:a)-(b===0?6:b<0?4:b)).map(a=>'<span>'+(a<0?syr[-a]:a?'×'+a:'꽝')+' <b>'+q.results.filter(v=>(v.f?-v.f:v.mult)===a).length+'알</b></span>').join('')+'</div>':'')+
+   '<div class="rwAction11"><button id="rwGo11" class="'+(review?'mint':'primary')+'" onclick="'+(review?'skipWheel11(run)':'usePot()')+'" '+(ready&&!valid?'disabled':'')+'>'+cta+(review?' ›':'')+'</button>'+
+   '<p>'+hint+'</p></div>'+
+   (canBack?'<button class="rwExit11" onclick="wheelBack11()">‹ 영화관 로비</button>':'')+
+   (ready&&s.left11<s.rounds11?'<button class="rwExit11" onclick="confirmShift11()">장사 종료</button>':'')+
+   '</div>'
+}
+
+
+function drawWheel11(t=0){
+ if(!wheelScreen11())return
+ const surface=$('rwArt11')
+ if(!surface||surface.width!==1920||typeof surface.getContext!=='function')return
+ const ready=s.state==='ready',q=ready?null:run.wheelData11
+ if(!ready&&!q)return
+ const review=run?.phase==='review11'&&!ready
+ if(!ready){
+    const gauge=$('rwGauge11'),sec=$('rwSeconds11'),remaining=review?5-q.review:10-q.elapsed
+    const shown=String(Math.max(1,Math.ceil(remaining-1e-8)))
+    if(sec&&sec.textContent!==shown)sec.textContent=shown
+    if(gauge)gauge.style.transform='scaleX('+Math.max(0,remaining/(review?5:10))+')'
+ }
+ // Retain a complete ready drawing. There is no need to repaint the same
+ // illustration at idle on devices with a slow software canvas.
+ const fresh=(ready?'r'+[s.seed,s.oil,s.wheel11,s.lv[10],s.corn[s.seed],s.oils11[s.oil],amount()].join(':'):null)
+ if(fresh&&surface.w11frame===fresh)return
+ surface.w11frame=fresh
+ const p=surface.getContext('2d'),TAU=circle11,ink='#442538',sil='#302235'
+ const angle=(q?.angle||0)*TAU,pie=q?.pie||faces11(),full=ready?amount():run.num
+ const clock=q?q.elapsed+q.review:0
+ const rub=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),smooth=v=>1-Math.pow(1-rub(v),3)
+ const polar=(a,r)=>[Math.sin(a)*r,-Math.cos(a)*r]
+ const gradient=(x1,y1,x2,y2,...colors)=>{
+   const g=p.createLinearGradient(x1,y1,x2,y2)
+   colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col))
+   return g
+ }
+ const end=(fill,stroke,w)=>{
+   if(fill){p.fillStyle=fill;p.fill()}
+   if(stroke&&w){p.strokeStyle=stroke;p.lineWidth=w;p.stroke()}
+ }
+ const disk=(x,y,r,fill,stroke=null,w=0)=>{p.beginPath();p.arc(x,y,r,0,TAU);end(fill,stroke,w)}
+ const arc=(x,y,r,a,b,stroke,w)=>{
+   p.beginPath();p.arc(x,y,r,a,b);end(null,stroke,w)
+ }
+ const rect=(x,y,w,h,rad,fill,stroke=null,border=0)=>{
+   p.beginPath();p.roundRect(x,y,w,h,rad);end(fill,stroke,border)
+ }
+ const star=(x,y,r,fill='#fffdc5',stroke=null,w=0)=>{
+   p.beginPath()
+   for(let i=0;i<10;i++){
+     const [dx,dy]=polar(i*TAU/10,r*(i%2?.48:1))
+     p.lineTo(x+dx,y+dy)
+   }
+   p.closePath();end(fill,stroke,w)
+ }
+ const text=(s,x,y,sz,col=ink,edge='#fff2ce',sw=4)=>{
+   p.fillStyle=col;p.font='900 '+sz+'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';p.textAlign='center';p.textBaseline='middle'
+   if(sw){p.lineWidth=sw;p.strokeStyle=edge;p.strokeText(s,x,y)}
+   p.fillText(s,x,y)
+ }
+ const bright='#fffad5',darkGold='#b8632c'
+ const gold=gradient(0,-324,0,324,'#fff7a7','#ffc447','#ef9633','#fff7b2','#ffbc30')
+ const brass=gradient(0,-158,0,160,'#fff9d4','#fdbb41','#c97535','#ffe78c')
+ const enamel=gradient(0,-320,0,320,'#f86c45','#d33732','#9d2337','#d13735')
+ const steel=gradient(0,-44,0,44,'#fff8cc','#ffc550','#c97534','#ffdc80')
+ const rim=(r,bg,border,size)=>disk(0,0,r,bg,border,size)
+ const light=(x,y,r,fill)=>{
+   disk(x,y,r,fill,'#792d32',2.4)
+   disk(x-r*.21,y-r*.3,r*.4,'#fffdce')
+ }
+ function corn(x,y,a,scale=1,hit=null){
+    p.save();p.translate(x,y);p.rotate(a);p.scale(scale,scale)
+    p.beginPath();p.moveTo(-3,14);p.bezierCurveTo(-12,4,-16,-9,-8,-13)
+    p.bezierCurveTo(-2,-16,11,-15,13,-9);p.bezierCurveTo(16,-3,10,7,5,13);p.quadraticCurveTo(2,16,-3,14)
+    const hull=hit?hit.mult===0?'#d18b52':hit.f?hit.fill:hit.mult===3?'#fff696':hit.mult===2?'#c6ffe4':'#fff1b8':['#ffba2d','#ffde7e','#ffce27'][s.seed]||'#ffba2d'
+    end(hull,'#582d31',2.8)
+    p.beginPath();p.moveTo(-6,-9);p.quadraticCurveTo(-2,-12,5,-10);end(null,'#ffffc7',2.8)
+    p.beginPath();p.moveTo(-5,8);p.quadraticCurveTo(0,3,8,5);p.lineTo(4,12);p.lineTo(-2,12);end('#fdf2be',null,0)
+    p.beginPath();p.moveTo(9,-5);p.quadraticCurveTo(10,-1,6,5);end(null,'#97463575',2.5)
+    p.restore()
+ }
+ function dish(seed){
+    p.save();p.translate(seed?-586:586,0)
+    disk(0,8,161,sil,ink,6)
+    rim(160,brass,ink,6);rim(148,'#cc3e35','#8a332d',3)
+    rim(136,'#fff0be',ink,4);rim(127,gradient(0,-123,0,126,'#a44736','#e19251','#ffcd7c','#ffeead'),darkGold,3)
+    for(let j=0;j<8;j++){
+      const [x,y]=polar((j+.5)*Math.PI/4,143);light(x,y,4,bright)
+    }
+    p.save();p.beginPath();p.arc(0,0,126,0,TAU);p.clip()
+    if(seed){
+       if(!ready&&clock>.42)rim(121,'#91674930')
+    }else{
+       const oil=s.oil
+       const o=[[ '#ffdc57','#e08b18'],['#fff9ac','#e2a434'],['#d7ea62','#86a641'],['#c98247','#692f2d']][oil]||['#ffe395','#dc8a29']
+       const fraction=ready?1:1-smooth((clock-.08)/.8)
+       const y=-95+221*(1-fraction)
+       p.beginPath();p.moveTo(-135,y);p.bezierCurveTo(-56,y-28,22,y+21,135,y-5);p.lineTo(135,148);p.lineTo(-135,148);p.closePath()
+       end(gradient(0,y,0,143,o[0],o[1]),o[1],5)
+       if(fraction>.05){
+         p.save();p.clip()
+         for(let i=0;i<15;i++){
+           const [x0,y0]=polar(i*2.42,52+64*(i%3)/2)
+           disk(x0,y0,3+i%6,'#fffedf77',o[1],1)
+         }
+         arc(1,0,104,1.25,2.46,'#fffadea1',8)
+         if(oil===1){
+            p.save();p.rotate(-.18)
+            rect(-54,-37,108,86,11,'#fabe3a',ink,4)
+            rect(-54,-49,108,75,11,'#fff0a6',ink,4)
+            arc(-35,-26,9,-2.9,-1.32,'#fffbe0',5)
+            p.restore()
+         }else{
+            p.beginPath();p.moveTo(0,-65);p.bezierCurveTo(0,-55,-44,-9,-44,12)
+            p.bezierCurveTo(-44,70,44,70,44,12);p.bezierCurveTo(44,-9,0,-56,0,-65)
+            end(gradient(0,-58,0,57,'#fffab4',o[0],o[1]),'#733633',4)
+            arc(0,10,30,1.94,3.13,'#fffadf',7)
+            star(34,-45,13,bright,ink,2)
+         }
+         p.restore()
+       }
+    }
+    p.restore()
+    arc(0,0,118,3.7,4.47,'#fff6d5a1',8);arc(0,0,117,4.61,4.75,'#fff6d5a1',7)
+    p.restore()
+ }
+ p.save()
+ p.setTransform(1,0,0,1,0,0);p.clearRect(0,0,1920,704);p.translate(960,352)
+ p.lineCap=p.lineJoin='round'
+ // Twin glass feeds and two enameled ingredient bowls.
+ for(let side of [-1,1]){
+   p.save();p.scale(side,1)
+   rect(240,-38,223,76,30,'#9b443e',ink,5)
+   rect(263,-26,211,52,15,'#fff3bd',ink,4)
+   if(!ready&&side>0&&clock<.88){
+     rect(291,-19,158,39,18,['#ffc12b','#ffe98d','#abca51','#8c5031'][s.oil]||'#ffbe38')
+     for(let n=0;n<5;n++)disk(305+((1-clock)*370+n*30)%139,8*Math.sin(n),4,'#ffffc7b0')
+   }
+   rect(401,-46,38,92,12,steel,ink,5);rect(316,-46,36,92,11,steel,ink,5)
+   rect(352,-23,50,9,4,'#fffff2a0')
+   p.restore()
+ }
+ dish(true);dish(false)
+ // Copper kettle body, bright bulb chasing ring and glass inner lip.
+ disk(0,11,327,'#7e2733',ink,8);rim(326,enamel,ink,6)
+ rim(319,gold,'#feae58',3);rim(311,'#9d2731','#712634',4)
+ for(let j=0;j<40;j++){
+   const [x,y]=polar(j*TAU/40,296)
+   const on=(j+Math.floor(clock*(review?11:14)))%3
+   if(on)disk(x,y,12,'#ffbe344a')
+   light(x,y,8.5,on?'#ffef81':'#f79f41')
+ }
+ rim(281,gold,'#6b2630',3.5)
+ rim(270,'#e3973b',ink,5.3)
+ // Each painted sector is identical to the one used by faceAt11().
+ for(const f of pie){
+   const a=angle+f.a*TAU-Math.PI/2,b=angle+f.b*TAU-Math.PI/2
+   p.beginPath();p.moveTo(0,0);p.arc(0,0,266,a,b);p.closePath();end(f.fill,ink,4)
+   p.save();p.clip()
+   arc(0,0,253,a,b,'#fffbe143',17)
+   arc(0,0,201,a,b,'#4a203c20',3)
+   for(let j=0;j<2;j++){
+     const [x,y]=polar(angle+TAU*(f.a+(f.b-f.a)*(.16+j*.56)),119+(j*38))
+     star(x,y,11,'#fffceb44')
+   }
+   p.restore()
+   const m=angle+Math.PI*(f.a+f.b)
+   const [x,y]=polar(m,231),narrow=f.b-f.a<.082
+   const sz=f.f?(narrow?22:f.label.length>=3?24:29):f.mult===0?(narrow?24:29):41
+   text(f.label,x,y,sz,f.ink,f.mult===0?'#533d63':f.f===4?'#542333':bright,3.6)
+ }
+ rim(48,gold,ink,5);rim(37,enamel,'#ab492e',2)
+ p.save();p.rotate(angle);star(0,0,29,'#ffdc45','#823232',2.5);p.restore()
+ arc(0,0,267,3.4,4.77,'#fff9cc69',4)
+ const elapsed=ready?0:q.elapsed,drain=ready?0:q.review
+ // Radial lattice keeps even the largest portion distinguishable in the bowl.
+ const n=Math.max(full,1),scale=Math.min(1.47,5.7/Math.sqrt(n))
+ const count=ready&&s.corn[s.seed]<=0?0:full
+ for(let i=0;i<count;i++){
+   const a=2.4*i,d=106*Math.sqrt((i+.35)/n)
+   const bx=-586+Math.sin(a)*d,by=Math.cos(a)*d
+   const phase=ready?0:rub((elapsed+drain-.42*i/n)/.42)
+   if(!phase){corn(bx,by,i*3.36,scale);continue}
+   const b=wheelOf11(q,i),eff=phase*phase*(3-2*phase)
+   const first=smooth(phase*3.6)
+   const x=bx+(b.x-bx)*eff
+   const y=by*(1-first)+b.y*eff*eff+(1-eff)*Math.sin(i*14+clock*12)*8
+   const hit=review&&phase===1?faceAt11(q,b):null
+   let ring=0
+   if(hit){
+      const pulse=rub((drain-(i%5)*.07)/.72),heat=rub((drain-3.8)/1.2)
+      ring=Math.sin(pulse*Math.PI)
+      const shimmer=hit.mult>1?.5+.5*Math.sin(drain*4+i*2.4):0
+      const stroke=hit.mult===3?'#fff077':hit.mult===0?'#45273f':'#fffbe0'
+      disk(x,y,18.5+shimmer*2+ring*3,'#fffcdd8a',stroke,2)
+      if(ring>.02){
+         p.globalAlpha=1-pulse
+         disk(x,y,19+pulse*27,null,stroke,3.8)
+         p.globalAlpha=1
+      }
+      if(hit.mult===3||hit.f)star(x+12,y-14,3+shimmer*4+ring*7,'#ffffe4','#9a542f',1.8)
+      ring+=Math.sin(drain*24+i)*.38*heat
+   }
+   corn(x,y,i*3.36+(q.elapsed+phase)*7+ring*.26,scale+(Math.min(1.14,scale)-scale)*eff+ring*.23,hit)
+ }
+ p.restore()
+}
+
+// The same pin may have a second role on the active board. Read it live so
+// the bubble reflects spent stars, soda pressure and the current loadout.
+function pinDetails11(r,i){
+ const p=r.board[i],h=r.life09,k=p.k
+ if(h?.stars.includes(i)){
+   const pct=charm09('star')?55:25
+   return ['별 핀',h.spent[i]?'불 꺼짐':'+'+pct+'%',h.spent[i]?'민트색 회전 핀에 알을 맞히면 별이 다시 켜져요.':'처음 닿는 잘 익은 팝콘에 가치 보너스를 주고 꺼져요.','#ffc647']
+ }
+ if(i===h?.reset)return ['회전 핀','남은 '+(2-r.refresh09)+'회',r.refresh09<2?'꺼진 별 핀을 한꺼번에 다시 켜요. 별이 꺼져 있을 때만 횟수를 써요.':'이번 판에 쓸 수 있는 별 충전을 모두 썼어요.','#52d7be']
+ if(h?.fizz.includes(i)){
+   const n=h.pressure[i]||0
+   return ['탄산 핀',n===3&&!h.pending[i]?'소진':'충전 '+n+' / 3','직접 맞으면 2칸, 이웃 핀에 맞으면 1칸 차요. 가득 차면 주변 알을 띄워요.','#8aceff']
+ }
+ switch(p.type){
+   case 0:return ['점프 핀','위로 튕김','알이 닿은 쪽으로 높이 튕겨서 위쪽 핀을 한 번 더 노릴 수 있어요.','#72d7ff']
+   case 1:return [syr[k]+' 시럽 핀','첫 겹 ×'+(mult[k]+s.pin11.strength*.08).toFixed(2),'가까이 지나간 팝콘에 '+syr[k]+' 맛을 입혀요. '+(s.pin11.layers===1?'처음 묻은 시럽만 인정돼요.':'최대 '+s.pin11.layers+'겹까지 묻어요. 추가 겹은 맛 보너스의 55%를 더해요.'),colors[k]]
+   case 2:return ['복제 핀',r.cooled[i]>r.time?'충전 중':'+1알','잘 익은 알을 하나 더 만들어요. 복제된 알은 다시 복제되지 않아요.','#58dfb2']
+   case 3:return [animals[p.animal]+' 핀','크기 ×'+Number((1.1+.05*s.pin11.growth).toFixed(2)),'마지막에 닿은 동물 모양이 남아요. 다른 핀에서 모양을 바꾸면 최대 3배까지 커져요.','#ff9fbd']
+   case 4:return [powders[k]+' 파우더 핀','알당 +'+won(dustRate11()),'컵에 들어가기 전까지 부딪힌 팝콘에도 퍼져요. 이미 가루가 묻은 알은 그대로예요.',powderColors[k]]
+   case 6:return ['마무리 핀','남은 '+(recoverMax09()-r.revived)+'회','위쪽에서 서로 다른 두 줄 이상을 맞힌 덜 익은 옥수수를 다시 튀겨요.','#ff8354']
+   case 7:return ['코팅 핀','둥근 모양','울퉁불퉁한 팝콘을 동그랗게 감싸요. 먼저 입힌 맛은 유지돼요.','#73e0f4']
+   case 8:return ['팽이 핀','회전 가속','회전 속도를 높이고 회전하는 방향으로 팝콘을 밀어 줘요.','#cca1ff']
+   case 9:return ['꿀 핀','달라붙기','꿀이 묻은 알이 다른 알과 부딪히면 잠시 붙어서 함께 움직여요.','#ffb029']
+   default:return ['일반 핀','방향 전환','알이 부딪히면 방향이 바뀌어요. 핀을 넣으면 알이 그대로 통과해요.','#a9bfd6']
+ }
+}
+let lastTip11=''
+function pinHover11(r){
+ const el=$('pinTip11'),i=hoverPin11
+ if(!el)return
+ const edit=playable11(r)
+ if(!r?.board[i]||d.open||(!edit&&s.state!=='sell')||document.hidden){
+    if(!el.hidden)el.hidden=true
+    lastTip11=''
+    return
+ }
+ const p=r.board[i],[name,tag,desc,color]=pinDetails11(r,i)
+ const id=[i,name,tag,p.in11,edit].join('-')
+ if(id===lastTip11)return
+ lastTip11=id
+ const mid=clamp(p.x,207,753)
+ const board=g.getBoundingClientRect(),stage=stageEl.getBoundingClientRect(),unit=1920/stage.width
+ el.style.left=(board.left-stage.left+mid/960*board.width)*unit+'px'
+ el.style.bottom=(stage.bottom-board.top-(p.y-30)/790*board.height)*unit+'px'
+ el.style.setProperty('--tip-offset',(p.x-mid)/3.8+'%')
+ el.style.setProperty('--tip-accent',color)
+ el.innerHTML='<div><i></i><b>'+name+'</b><strong>'+tag+'</strong></div><p>'+desc+'</p><small>'+(p.in11?'비활성 · 알 통과':'활성')+(edit?'　클릭해서 '+(p.in11?'핀 꺼내기':'핀 넣기'):'　이번 판 종료')+'</small>'
+ el.hidden=false
+}
+
+
+render();requestAnimationFrame(frame)
 
 </script></body></html>
