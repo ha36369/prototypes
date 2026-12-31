@@ -23,10 +23,22 @@ const NS='http://www.w3.org/2000/svg',subCache=new Map();
 /* 경로 문자열 → 점 묶음 (한 붓씩) */
 function subs(d){if(subCache.has(d))return subCache.get(d);const out=d.match(/M[^M]*/g).map(q=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',q);const L=e.getTotalLength(),n=Math.max(6,Math.min(170,Math.ceil(L/1.6))),p=[];for(let i=0;i<=n;i++){const a=e.getPointAtLength(L*i/n);p.push([a.x,a.y])}return{p,L,z:/[zZ]\s*$/.test(q)}});subCache.set(d,out);return out}
 function mat(t){let m=new DOMMatrix();for(const [,k,a] of (t||'').matchAll(/(\w+)\(([^)]*)\)/g)){const v=a.split(/[ ,]+/).map(Number);if(k==='translate')m=m.translate(v[0],v[1]||0);if(k==='scale')m=m.scale(v[0],v[1]??v[0]);if(k==='rotate')m=v.length>1?m.translate(v[1],v[2]).rotate(v[0]).translate(-v[1],-v[2]):m.rotate(v[0])}return m}
+/* ---------- 미리 구워 둔 그림 ----------
+   붓으로 그리는 일은 한 장에 0.05초 안팎이 걸려, 쪽을 넘기는 순간에 하면 화면이 멈춘다.
+   그래서 그림체마다 모든 그림을 구워 art/ 에 두고 꺼내 쓴다(tools/bake.py). 묶음에 없는 그림은 예전처럼 그 자리에서 그린다. */
+const PACK={},packWait={},KEEP=[];
+window.artPack=(k,o)=>{PACK[k]=Object.assign(PACK[k]||{},o)};
+const hsh=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const getJS=u=>new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=()=>r();document.head.append(e);setTimeout(r,8000)});
+/* 먼저 쓰는 묶음(책, 카드, 첫 화면)을 받고, 손님과 결말은 뒤이어 받는다 */
+const loadPack=k=>k==='pixel'?Promise.resolve():packWait[k]=packWait[k]||getJS(`art/${k}.js`).then(()=>{if(k!=='thumb')getJS(`art/${k}-2.js`)});
+function baked(key){const h=hsh(key),b=PACK[STYLE]?.[h]||PACK.thumb?.[h];return b&&blobUrl(`data:image/${b[0]==='i'?'png':'webp'};base64,${b}`)}
+/* 한 번 쓴 그림은 놓지 않는다. 다시 붙일 때 빈칸으로 깜박이지 않게 */
+const hold=u=>{const i=new Image();i.src=u;KEEP.push(i);return u};
 const brushCache=new Map();
 /* sc: 없음 = 카드 그림, 1 = 큰 장면, 2 = 책 삽화, 3 = 밤 책상, 4 = 낮 가게 */
 function brushSvg(raw,vb='0 0 100 100',x='',sc){const v=vb.split(' ').map(Number),big=sc===1||sc>2,pad=big||sc===2?0:.3,k=big?1:Math.min(2.6,760/v[2]),key=STYLE+vb+sc+raw;let u=brushCache.get(key);const pw=v[2]*pad,ph=v[3]*pad;
- if(!u){u=brush(raw,v[0]-pw,v[1]-ph,v[2]+2*pw,v[3]+2*ph,k,sc);brushCache.set(key,u)}
+ if(!u){u=hold(baked(key)||brush(raw,v[0]-pw,v[1]-ph,v[2]+2*pw,v[3]+2*ph,k,sc));brushCache.set(key,u)}
  return `<svg data-a viewBox="${vb}" ${x}><image href="${u}" x="${v[0]-pw}" y="${v[1]-ph}" width="${v[2]+2*pw}" height="${v[3]+2*ph}" preserveAspectRatio="none"${BRUSH[STYLE].bit?' style="image-rendering:pixelated"':''}/></svg>`}
 function brush(raw,x0,y0,w,h,k,sc){const B=BRUSH[STYLE],cv=document.createElement('canvas'),W=cv.width=Math.round(w*k),H=cv.height=Math.round(h*k),g=cv.getContext('2d',{willReadFrequently:!!B.bit});let seed=7;for(let i=0;i<raw.length;i+=7)seed=(seed*31+raw.charCodeAt(i))%2147483646+1;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
  g.lineCap='round';g.lineJoin='round';const doc=new DOMParser().parseFromString(`<svg xmlns="${NS}">${raw}</svg>`,'image/svg+xml').documentElement;
@@ -69,4 +81,4 @@ function blobUrl(d){try{const [h,b]=d.split(','),s=atob(b),a=new Uint8Array(s.le
 /* 종이 낟알 무늬 */
 const texCache={};
 function paperTex(){if(!BRUSH[STYLE]||BRUSH[STYLE].bit||STYLE==='cute')return 'none';if(texCache[STYLE])return texCache[STYLE];const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d'),B=BRUSH[STYLE],r=rng(91);for(let i=0;i<34;i++){const x=r()*300,y=r()*300,q=20+r()*70,G=g.createRadialGradient(x,y,1,x,y,q);G.addColorStop(0,B.tint+'2c');G.addColorStop(1,B.tint+'00');for(const a of[-300,0,300])for(const b of[-300,0,300]){g.save();g.translate(a,b);g.fillStyle=G;g.fillRect(x-q,y-q,2*q,2*q);g.restore()}}
- for(let i=0;i<1500;i++){g.fillStyle=(r()<.7?B.ink:'#ffffff')+(r()<.5?'18':'0e');g.fillRect(r()*300,r()*300,1+r()*5,1)}for(let i=0;i<26;i++){g.fillStyle=B.ink+'30';g.beginPath();g.arc(r()*300,r()*300,.5+r()*1.3,0,7);g.fill()}return texCache[STYLE]=`url(${c.toDataURL()})`}
+ for(let i=0;i<1500;i++){g.fillStyle=(r()<.7?B.ink:'#ffffff')+(r()<.5?'18':'0e');g.fillRect(r()*300,r()*300,1+r()*5,1)}for(let i=0;i<26;i++){g.fillStyle=B.ink+'30';g.beginPath();g.arc(r()*300,r()*300,.5+r()*1.3,0,7);g.fill()}/* 긴 문자열이 아니라 짧은 주소로 넘긴다. 카드와 종이마다 이 값을 새로 읽기 때문에 길면 화면이 멈춘다 */return texCache[STYLE]=`url("${hold(blobUrl(c.toDataURL()))}")`}

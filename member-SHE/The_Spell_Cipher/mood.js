@@ -6,7 +6,8 @@ const MOODS=[{id:'none',n:'촛불 책상',d:'원래 밤'},
  {id:'moonlit',n:'달빛 식탁',d:'도트 나무판, 창으로 든 달빛',style:'pixel',card:'frame',view:'flat',ring:'#8fa6ae'},
  {id:'ember',n:'등잔 아래',d:'어둠, 주황 긁은 선, 초록 빛',style:'ember',card:'kraft',view:'slant',ring:'#e0561e'},
  {id:'canyon',n:'칠 벗겨진 탁자',d:'갈라진 청록 칠, 붉은 나무',style:'rust',card:'plain',view:'flat',ring:'#ead7ae'}];
-let MOOD='none',before=null;const moodNow=()=>S&&S.phase==='night'?MOOD:'none',moodOf=id=>MOODS.find(m=>m.id===id);
+/* MOOD 는 고른 것, MOODON 은 그림까지 다 불러와 화면에 깔린 것 */
+let MOOD='none',MOODON='none',before=null;const moodNow=()=>S&&S.phase==='night'?MOODON:'none',moodOf=id=>MOODS.find(m=>m.id===id);
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 /* 네 분위기 모두 탁자다. 가까이서는 널과 이음새, 못이 보이고, 멀어지면 테두리와 그 밖의 바닥이 보인다.
    그림 좌표 1600×900 이 화면 좌표의 2.4배로 깔리고, 카메라가 닿는 끝은 X0, Y0 이다 */
@@ -53,12 +54,14 @@ const PAINT={
   for(let y=0;y<360;y++)for(let x=0;x<640;x++){const i=y/ph|0,v=y%ph,S=seams[i],n=S.filter(q=>q<=x).length;let L=pane(x,y);if(L&&wire(x,y))L=0;/* 빛의 가장자리는 도트로 흩는다 */if(!L&&(x+y)%2===0&&(pane(x+2,y)||pane(x-2,y)))L=1;
    let q=T[L][(i*3+n*5)%4];if(v===0)q=hl[L];else if(v>=ph-1||S.includes(x))q=gp[L];else if(line[(y<<10)+x])q=gr[L];const d=S.find(k=>Math.abs(x-k)===3);if(d!=null&&(v===6||v===17))q=gp[L];g.fillStyle=q;g.fillRect(x,y,1,1)}
   const F='#07090c',B='#38424a',W=640-2*x0,H=360-2*y0;R(F,0,0,640,y0);R(F,0,360-y0,640,y0);R(F,0,0,x0,360);R(F,640-x0,0,x0,360);R('#0b0f13',x0,y0,W,8);R('#0b0f13',x0,y0+H-8,W,8);R('#0b0f13',x0,y0,8,H);R('#0b0f13',x0+W-8,y0,8,H);R(B,x0+1,y0+1,W-2,5);R(B,x0+1,y0+H-6,W-2,5);R(B,x0+1,y0+1,5,H-2);R(B,x0+W-6,y0+1,5,H-2);R('#5a6871',x0+1,y0+1,W-2,1);R('#5a6871',x0+1,y0+1,1,H-2);for(const [x,y] of [[x0+2,y0+2],[x0+W-5,y0+2],[x0+2,y0+H-5],[x0+W-5,y0+H-5]])R('#8a979c',x,y,3,3);return c}};
-const moodImg={};function moodURL(id){if(!moodImg[id]){const c=PAINT[id](),u=c.toDataURL(id==='moonlit'?'image/png':'image/jpeg',.88);moodImg[id]=u}return moodImg[id]}
+/* 구워 둔 배경 파일을 쓴다. 파일이 없을 때만 그 자리에서 그린다 */
+const moodImg={},moodFile=id=>`art/mood-${id}.webp`,loadMoodImg=id=>id==='none'||moodImg[id]?Promise.resolve():new Promise(r=>{const i=new Image();i.onload=()=>{moodImg[id]=i.src;KEEP.push(i);(i.decode?i.decode():Promise.resolve()).then(r,r)};i.onerror=r;i.src=moodFile(id);setTimeout(r,8000)});
+function moodURL(id){if(!moodImg[id]){const c=PAINT[id](),u=c.toDataURL(id==='moonlit'?'image/png':'image/jpeg',.88);moodImg[id]=u}return moodImg[id]}
 /* 밤 식탁 */
-function moodCloth(L){const m=moodOf(MOOD),base={neon:'#03050f',moonlit:'#07090c',ember:'#120804',canyon:'#120705'}[MOOD];const ring=L.cx<0?'':circle(m.ring,L.cx,L.cy,L.cr),q='position:absolute;left:-1120px;top:-630px;width:3840px;height:2160px';
+function moodCloth(L){const m=moodOf(MOODON),base={neon:'#03050f',moonlit:'#07090c',ember:'#120804',canyon:'#120705'}[MOODON];const ring=L.cx<0?'':circle(m.ring,L.cx,L.cy,L.cr),q='position:absolute;left:-1120px;top:-630px;width:3840px;height:2160px';
  /* 도트 그림체는 svg 를 화면 크기로 다시 찍으므로, 판 그림은 svg 밖에 둔다 */
- return `<div style="position:absolute;left:-1800px;top:-1100px;width:5200px;height:3100px;background:${base}"></div><img src="${moodURL(MOOD)}" alt="" style="${q};max-width:none${MOOD==='moonlit'?';image-rendering:pixelated':''}"><svg width="1600" height="900" viewBox="0 0 1600 900">${ring}</svg>`}
+ return `<div style="position:absolute;left:-1800px;top:-1100px;width:5200px;height:3100px;background:${base}"></div><img src="${moodURL(MOODON)}" alt="" style="${q};max-width:none${MOODON==='moonlit'?';image-rendering:pixelated':''}"><svg width="1600" height="900" viewBox="0 0 1600 900">${ring}</svg>`}
 function moodCSS(){const id=moodNow(),m=moodOf(id);if(stage.dataset.mood===id)return;stage.dataset.mood=id;$('#gloom').innerHTML=id==='none'?'':Array.from({length:14},(_,i)=>`<i style="left:${(i*97+40)%1500}px;top:${(i*211+90)%800}px;animation-delay:${-i*1.7}s;animation-duration:${7+i%5*2}s"></i>`).join('')}
 function setMood(id,quiet){const m=moodOf(id)||MOODS[0];if(m.id===MOOD&&!quiet)return;if(MOOD==='none'&&m.id!=='none')before={s:STYLE,c:CARDK,v:VIEW};MOOD=m.id;try{localStorage.setItem('upsidedown-mood',JSON.stringify({m:MOOD,b:before}))}catch(e){}if(quiet)return;
- const q=m.id==='none'?before||{s:'codex',c:'plain',v:'flat'}:{s:m.style,c:m.card,v:m.view};setCard(q.c);setView(q.v);setStyle(q.s)}
-function loadMood(d){let q;try{q=d||JSON.parse(localStorage.getItem('upsidedown-mood'))}catch(e){}if(q&&MOODS.some(m=>m.id===q.m)){MOOD=q.m;before=q.b||null}}
+ const q=m.id==='none'?before||{s:DEF.look,c:DEF.card,v:DEF.view}:{s:m.style,c:m.card,v:m.view};return Promise.all([loadPack(q.s),loadMoodImg(m.id)]).then(()=>{if(MOOD!==m.id)return;MOODON=m.id;setCard(q.c);setView(q.v);return setStyle(q.s)})}
+function loadMood(d){let q;try{q=d||JSON.parse(localStorage.getItem('upsidedown-mood'))}catch(e){}if(q&&MOODS.some(m=>m.id===q.m)){MOOD=MOODON=q.m;before=q.b||null}}
