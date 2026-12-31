@@ -68,7 +68,7 @@ const rows = games.map((g) => {
     ? `<img src="${url}${g.cover}${v}" alt="" loading="lazy">`
     : `<span class="made" style="--h:${hue(g.path)}">${[...g.title][0]}</span>`;
   const video = g.preview ? `<video src="${url}${g.preview}${v}" muted loop playsinline preload="none"></video>` : "";
-  return `<li data-member="${escape(g.member)}"><a href="${url}" data-updated="${g.updated}">
+  return `<li data-member="${escape(g.member)}"><a href="${url}${v}" data-updated="${g.updated}">
   <span class="cover">${cover}${video}<b hidden>업데이트</b></span>
   <span class="title">${g.title}</span>
   <span class="note">${g.note}</span>
