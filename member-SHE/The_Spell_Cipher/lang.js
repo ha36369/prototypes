@@ -28,11 +28,11 @@ const MEAN={
  SLEEP:'잠 자다 졸리 졸음 졸린 수면 잔다 자는 잠들','~SLEEP':'깨다 깸 깨어 깨움 깨우 각성 못자 안자 잠안 불면 깬 기상 못잠',
  SICK:'병 아프 아픔 아픈 독 다친 다치','~SICK':'낫다 낫 나음 건강 치료 회복 안아프 안아픔 멀쩡 고치 고침 치유',
  GO:'가다 이동 떠나 떠남 걷 걷다 출발 나가 간다 감 외출 걸어 가는','~GO':'돌아 오다 귀환 복귀 되돌 온다 귀가 오는',
- PERSON:'사람 인간 주민 남 나 너 손님 환자 몸',HOUSE:'집 건물 방 고향',
- DO:'마법 주문 시전 마술 연성 걸다',GIVE:'주다 줘 달라 준다 건네 주기 주라 주는',EAT:'먹다 먹 먹는 먹어 삼키 삼킨 식사 입',NO:'아니 안 금지 말다 하지마 없다 마라 말라 말것 절대 노 않 못'
+ PERSON:'사람 마법사 인간 주민 남 나 너 손님 환자 몸',HOUSE:'집 건물 방 고향',
+ DO:'마법 주문 시전 마술 연성 걸다 마력 요술 저주 부리 외우 외다',GIVE:'주다 나눠 나누 선물 줘 달라 준다 건네 주기 주라 주는',EAT:'먹다 먹 먹는 먹어 삼키 삼킨 식사 입',NO:'아니 안 부정 거부 거절 싫다 싫어 x X 금지 말다 하지마 없다 마라 말라 말것 절대 노 않 못'
 };
 const KEYS=Object.keys(MEAN);
-/* 마법진을 풀 때 고르는 낱말 조각 */
+/* 글자마다 대표 뜻 하나 */
 const CWORD={WATER:'물',PLANT:'풀',STONE:'돌',HEAT:'불','~HEAT':'얼음',LIGHT:'빛','~LIGHT':'어둠',SLEEP:'잠','~SLEEP':'깨움',SICK:'아픔','~SICK':'나음',GO:'간다','~GO':'돌아온다',PERSON:'사람',HOUSE:'집',DO:'마법',GIVE:'준다',EAT:'먹는다',NO:'안'};
 function meansOk(key,note){const t=(note||'').replace(/[\s?!.~]/g,'');if(!t||/[\/,|]/.test(t))return false;
  return MEAN[key].split(' ').some(m=>m.length<2?t===m:t.includes(m))}
@@ -56,38 +56,46 @@ const CIRC={
   rec:{'leaf+coal':['lamp','등불','LIGHT','빛을 준다'],'water+water':['ice','얼음','~HEAT','차가움을 준다'],'leaf+leaf':['pillow','풀베개','SLEEP','잠을 준다'],'coal+coal':['stove','화로','HEAT','뜨거움을 준다'],
    'water+stone':['knife','녹슨 칼','SICK','아픔을 준다'],'water+leaf':['band','붕대','~SICK','낫게 해 준다'],'stone+coal':['bell','종','~SLEEP','잠을 깨워 준다'],'stone+stone':['jar','밤 항아리','~LIGHT','어둠을 준다'],
    'water+coal':['boots','김 장화','GO','멀리 가게 해 준다'],'leaf+stone':['compass','길잡이','~GO','돌아오게 해 준다']}},
- beast:{n:'산 것',verb:'EAT',pay:8,cart:4,t:'STONE NO EAT . DO STONE EAT',d:'무언가를 먹는 산 것이 나온다',tiles:['WATER','EAT','PERSON','STONE','GIVE','NO','SLEEP','DO'],
+ beast:{n:'산 것',verb:'EAT',pay:8,cart:4,t:'STONE NO EAT . DO STONE EAT',d:'무언가를 먹는 산 것이 나온다',
   i:'M6 50Q50 4 94 50Q50 96 6 50ZM50 24L60 50L50 76L40 50Z',
-  rec:{'water+water':['tent','촉수','LIGHT','빛을 먹는다'],'water+coal':['steam','김귀신','HEAT','뜨거움을 먹는다'],'leaf+leaf':['mandra','풀사람','SICK','아픔을 먹는다'],'leaf+coal':['moth','불나방','~LIGHT','어둠을 먹는다'],
-   'water+leaf':['eyeplant','눈알풀','SLEEP','잠을 먹는다'],'stone+coal':['newt','불도롱뇽','~HEAT','차가움을 먹는다'],'water+stone':['clam','이빨조개','~GO','오는 것을 먹는다'],'leaf+stone':['turtle','이끼거북','GO','가는 것을 먹는다'],
+  rec:{'water+water':['tent','촉수','LIGHT','빛을 먹는다'],'water+coal':['steam','김귀신','HEAT','뜨거움을 먹는다'],'water+leaf':['mandra','풀사람','SICK','아픔을 먹는다'],'leaf+coal':['moth','불나방','~LIGHT','어둠을 먹는다'],
+   'leaf+leaf':['eyeplant','눈알풀','SLEEP','잠을 먹는다'],'stone+coal':['newt','불도롱뇽','~HEAT','차가움을 먹는다'],'water+stone':['clam','이빨조개','~GO','오는 것을 먹는다'],'leaf+stone':['turtle','이끼거북','GO','가는 것을 먹는다'],
    'stone+stone':['golem','돌사람','~SLEEP','깨어 있는 것을 먹는다'],'coal+coal':['flame','외눈불','~SICK','멀쩡한 것을 먹는다']}},
- body:{n:'몸',verb:'PERSON',pay:9,cart:4,t:'NO GIVE . NO EAT . DO PERSON ~SICK',d:'사람을 바꾸는 약이 나온다',tiles:['SICK','EAT','DO','HOUSE','PERSON','~SICK','GIVE','NO'],
+ body:{n:'몸',verb:'PERSON',pay:9,cart:4,t:'NO GIVE . NO EAT . DO PERSON ~SICK',d:'사람을 바꾸는 약이 나온다',
   i:'M50 8A14 14 0 1 0 50 36A14 14 0 1 0 50 8M50 36V64M20 46H80M50 64L28 94M50 64L72 94',
   rec:{'water+water':['psleep','푸른 약','SLEEP','사람이 잠든다'],'stone+coal':['pheat','붉은 약','HEAT','몸이 뜨거워진다'],'leaf+leaf':['pheal','분홍 약','~SICK','몸이 낫는다'],'water+stone':['pcold','하늘빛 약','~HEAT','몸이 식는다'],
-   'water+coal':['plight','노란 약','LIGHT','몸이 빛난다'],'leaf+stone':['pdark','검은 약','~LIGHT','몸이 어둠에 숨는다'],'water+leaf':['pgo','갈색 약','GO','발이 저절로 간다'],'coal+coal':['pwake','주황 약','~SLEEP','잠이 달아난다'],
-   'leaf+coal':['psick','초록 약','SICK','몸이 아프다'],'stone+stone':['pback','청록 약','~GO','사람이 돌아온다']}}
+   'water+coal':['plight','노란 약','LIGHT','몸이 빛난다'],'stone+stone':['pdark','검은 약','~LIGHT','몸이 어둠에 숨는다'],'water+leaf':['pgo','갈색 약','GO','발이 저절로 간다'],'coal+coal':['pwake','주황 약','~SLEEP','잠이 달아난다'],
+   'leaf+stone':['psick','초록 약','SICK','몸이 아프다'],'leaf+coal':['pback','청록 약','~GO','사람이 돌아온다']}}
 };
 const CIDS=Object.keys(CIRC),CUSTOM='thing';
 /* RECIPES: 책의 한 줄. ITEM: 만든 것 하나의 모든 것 */
-const RECIPES=[],ITEM={},NAME={water:'물',leaf:'풀',stone:'돌',coal:'불돌'};
+const RECIPES=[],ITEM={},NAME={water:'물',leaf:'풀',stone:'돌',coal:'불'};
 for(const c of CIDS)for(const [ab,[k,n,x,d]] of Object.entries(CIRC[c].rec)){const [a,b]=ab.split('+');ITEM[k]={c,x,d,key:CIRC[c].verb+':'+x,i:RECIPES.length};NAME[k]=n;RECIPES.push({c,a,b,k,x})}
 const GOODS=Object.keys(ITEM),recOf=(c,a,b)=>RECIPES.findIndex(r=>r.c===c&&((r.a===a&&r.b===b)||(r.a===b&&r.b===a)));
 const itemOf=key=>GOODS.find(k=>ITEM[k].key===key),recIds=c=>RECIPES.map((r,i)=>r.c===c?i:-1).filter(i=>i>=0);
 const recipeText=r=>`${WORD[r.a]} ${WORD[r.b]} . ${CIRC[r.c].verb} ${r.x}`;
 
-/* ---------- 책 아홉 쪽 ----------
-   그림 사전 둘, 마법진과 그 조합표 셋, 마지막 쪽. 저주의 주인이 바라는 셋은 마지막 쪽에만 적혀 있다 */
+/* ---------- 책 열여덟 쪽 ----------
+   그림 사전 둘, 마법진과 조합표 셋(한 쪽에 여덟 줄까지), 만드는 순서를 그림으로 그린 쪽 셋,
+   저주의 주인이 바라는 셋은 왼쪽에 그림자, 오른쪽에 재료 이름 대신 수수께끼. 그리고 마지막 쪽 */
 const FINAL=['GIVE:~LIGHT','EAT:SICK','PERSON:~GO'];
-const cp=c=>({circ:c,b:[{t:CIRC[c].t}]}),lp=c=>({list:c,b:recIds(c).map(r=>({r}))});
+const RID={jar:[['NO EAT','NO SLEEP','NO GO']],mandra:[['GO','NO ~GO','NO SLEEP'],['EAT WATER','NO GO']],pback:[['EAT LIGHT','EAT WATER'],['EAT PLANT','GIVE LIGHT']]};
+/* 순서 그림 쪽: 재료 하나는 그림자로, 하나(STEPG)는 글자로만 적혀 있다 */
+const STEP_=['compass','newt','pgo'],STEPG={compass:'b',newt:'a',pgo:'b'};
+const cp=c=>({circ:c,b:[{t:CIRC[c].t}]}),lp=c=>({list:c,b:recIds(c).filter(r=>!RID[RECIPES[r].k]&&!STEP_.includes(RECIPES[r].k)).map(r=>({r}))});
+/* 재료를 이름으로 부르지 않고 하는 일로 말한다. 재료 순서는 조합의 순서와 같고, 하나뿐이면 같은 재료 둘이다 */
+const eff_=k=>`${CIRC[ITEM[k].c].verb} ${ITEM[k].x}`,sp_=k=>({sil:k,b:[]}),rp_=k=>({rid:k,b:[{t:RID[k].flat().join(' . ')+' . '+eff_(k),r:ITEM[k].i}]}),
+ tp_=k=>({step:k,b:[{t:`${WORD[RECIPES[ITEM[k].i][STEPG[k]]]} . ${ITEM[k].x}`,r:ITEM[k].i}]});
 const BOOKS={curse:[
  {grid:[['pSun','HOUSE LIGHT'],['pMoon','HOUSE ~LIGHT'],['pSleep','PERSON SLEEP'],['pSick','PERSON SICK'],['pFire','PERSON HEAT'],['pGo','PERSON GO']]},
  {grid:[['pGive','PERSON GIVE WATER'],['pEat','PERSON EAT PLANT'],['pNoEat','PERSON NO EAT STONE'],['pDo','PERSON DO'],['pIce','HOUSE ~HEAT'],['pBack','PERSON ~GO']]},
- cp('thing'),lp('thing'),cp('beast'),lp('beast'),cp('body'),lp('body'),
- {b:[{p:'pLast'},...FINAL.map(f=>({t:f.replace(':',' ')})),{hr:1},{t:'PERSON SICK . DO ~GO'}]}]};
+ cp('thing'),lp('thing'),cp('beast'),lp('beast'),tp_('compass'),tp_('newt'),cp('body'),lp('body'),sp_('jar'),rp_('jar'),sp_('mandra'),rp_('mandra'),sp_('pback'),rp_('pback'),tp_('pgo'),
+ {b:[{p:'pLast'},...FINAL.map(f=>({t:f.replace(':',' ')})),{hr:1},{t:'PERSON SICK . DO ~GO'},{hat:1,t:'PERSON ~GO . PERSON GO'}]}]};
 /* lv 는 며칠째 밤인지(최대 4). 책장이 함께 늘어난다 */
-const OPEN={curse:[0,4,6,8,9]};
-const CANDLES={curse:d=>[8,6,6,7,7,7,8][d-1]||8};
-const PAY=120;
+const OPEN={curse:[0,4,8,12,18]};
+/* 재료는 하룻밤에 넷 다 두 개씩. 그래서 연성은 네 번이고 초도 네 칸이다. 초를 사면 둘 다 함께 는다 */
+const RAWN=2,CANDLES={curse:()=>RAW.length*RAWN/2};
+const PAY=90;
 
 /* ---------- 손님 ----------
    이름을 대지 않고 무엇이 필요한지만 말한다. 열쇠는 '하는 일:대상' 이다.
@@ -124,9 +132,16 @@ const ASK={
  'PERSON:SICK':{t:['꾀병이 필요해. 진짜처럼','내일 하루 앓아눕고 싶어']},
  'PERSON:~GO':{t:['떠난 남편이 돌아왔으면','집 나간 아이를 부르는 약'],also:['GIVE:~GO']}};
 /* 첫 이틀의 손님. 그 뒤로는 열린 마법진에서 고른다 */
-const PLAN2=[['GIVE:LIGHT'],['GIVE:~HEAT','GIVE:HEAT','EAT:HEAT']];
-const SAYBOSS=['','이레가 지났다. 셋을 내놓아라',''];
+const PLAN2=[['GIVE:LIGHT'],['GIVE:~HEAT','GIVE:SLEEP','EAT:~HEAT']];
+const SAYBOSS=['','때가 됐다. 셋을 내놓아라',''];
 
 /* ---------- 결말 셋 ---------- */
+/* 모자. 저주로 책에 갇힌 옛 독자다. 다음 사람이 대신 갇혀야 나갈 수 있어서, 도와주면서도 가끔 속내가 샌다.
+   남은 숫자가 7~6, 5~4, 3 이하일 때 하는 말. 마지막 쪽의 모자 그림 옆 글(사람이 오면 사람이 간다)을 읽으면 까닭을 알 수 있다 */
+const SLY=[['전에 온 사람들은 다들 금방 조용해졌어.','이 모자, 너한테도 잘 맞을 것 같은데.','잘 읽네. 너라면 되겠어.'],
+ ['이 책에는 늘 한 사람 자리가 있어.','숫자가 줄면 내 몸이 가벼워져. 신기하지?','서두르지 마. 난 오래 기다려 봤거든.','요즘 발끝이 간지러워. 모자인데.'],
+ ['밖은 지금 무슨 계절이야? 옷이 필요해서.','다 못 읽어도 괜찮아. 책 속도 살 만해.','네 가게는 내가 잘 봐 줄게. 만약에 말이야.','마지막 쪽은 굳이 안 읽어도 되는데.']];
+const SLYBACK=['아니야, 혼잣말.','응? 아무 말도 안 했어.','자, 다시 읽어 보자!'];
+const HATEND={free:['worry','…잘됐네. 난 다음 사람을 기다릴게.'],pay:['sly','일곱 밤 더? 좋아. 기다리는 건 잘해.'],dead:['happy','고마워. 이제 네가 모자야.']};
 const ENDS={curse:['free','pay','dead']};
-const ENDTEXT={free:'셋을 받은 저주가 제 집으로 돌아갔다',pay:'동전으로 이레를 더 샀다. 저주는 남았다',dead:'이레가 지났다'};
+const ENDTEXT={free:'저주가 제 집으로 돌아가고, 팔의 숫자가 사라졌다',pay:'동전을 주고 숫자를 7로 되돌렸다. 저주는 남았다',dead:'숫자가 0이 되었다'};

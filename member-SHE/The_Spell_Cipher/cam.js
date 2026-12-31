@@ -45,7 +45,7 @@ const nearHome=p=>p.x>-60&&p.x<1560&&p.y>120&&p.y<760;
 /* ---------- 넓어진 식탁과 거리의 그림. 처음 축소하거나 밀 때 한 번만 만든다 ----------
    같은 그림을 거울처럼 뒤집어 이어 붙인다. 낮에는 위아래 끝을 늘려 천막과 마루를 잇는다 */
 const extCache={};
-function extend(){const c=$('#cloth'),n=S.phase==='night',sig=STYLE+n;if(c.querySelector('.ext')||(n&&MOOD!=='none'))return;let im=extCache[sig];
+function extend(){const c=$('#cloth'),n=S.phase==='night',sig=STYLE+n;if(c.querySelector('.ext')||(n&&MOODON!=='none'))return;let im=extCache[sig];
  if(!im){im=cloth(n,{cx:-9999,cy:-9999,cr:1});if(!BRUSH[STYLE]&&STYLE!=='pixel'){const s=im.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ').replace('>','>'+['pen','cray'].map(i=>new XMLSerializer().serializeToString($('#'+i))).join(''));im=`<img width="1600" height="900" alt="" src="${URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}))}">`}extCache[sig]=im}
  const box=(x,y,h,t)=>`<div class="ext" style="left:${x}px;top:${y}px;height:${h}px"><div style="width:1600px;height:900px;transform-origin:0 0;transform:${t}">${im}</div></div>`,fx=i=>i?'translateX(1600px) scaleX(-1)':'';let h='';
  for(const i of [-1,0,1]){const x=i*1600;if(i)h+=box(x,0,900,fx(i));if(n)h+=box(x,-900,900,fx(i)+' translateY(900px) scaleY(-1)')+box(x,900,900,fx(i)+' translateY(900px) scaleY(-1)');else h+=box(x,-450,452,fx(i)+' scaleY(300)')+box(x,898,460,fx(i)+` translateY(${460-900*300}px) scaleY(300)`)}

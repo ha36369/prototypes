@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>The Spell Cipher</title>
-<meta name="claude:search" content="대대로 내려온 마법책을 펼쳤다가 저주에 걸린 마법사가 7일 안에 옛말로 쓰인 책을 해독해 저주를 푸는 카드 조합 게임 프로토타입. 어두운 컷씬으로 시작해 말하는 마법 모자가 하나씩 가르쳐 준다. 밤에는 카드를 겹쳐 물약을 만들고 낮에는 손님에게 판다. 결말 일곱, 그림체 아홉, 책 화면 배치 열 가지. Stacklands, Chants of Sennaar와 비슷한 언어 해독, 카드 쌓기 게임.">
+<meta name="claude:search" content="The Spell Cipher(거꾸로 마법책). 재료 네 가지를 마법진에 두 장씩 올려 연성하는 카드 조합 게임 프로토타입. 마법진 셋(물건, 산 것, 몸)마다 열 가지씩, 같은 재료가 다른 것이 된다. 책의 암호를 읽어 새 마법진을 켜고, 만든 것을 사람과 이상한 손님에게 판다. 뒷골목 연금술사가 팔에 새겨진 숫자 7이 0이 되기 전에 고대어를 해독해 저주를 푼다. Stacklands, Chants of Sennaar와 비슷한 카드 조합, 언어 해독 게임.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -23,7 +23,7 @@
 <pattern id="fS" width="15" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H15V10H0Z" fill="#4c7365"/><path d="M1 4q4 -3 8 0" stroke="#0b0d0c" stroke-width="1.6" fill="none"/></pattern>
 </defs></svg>
 <div id="stage">
-<div id="cloth"></div><div id="circ"></div><div id="line"></div><div id="fac"></div><div id="cards"></div><div id="gloom"></div><button id="shelf"></button><div id="htabs"></div>
+<div id="cloth"></div><div id="circ"></div><div id="line"></div><div id="fac"></div><div id="cards"></div><div id="gloom"></div><button id="shelf"></button><div id="bin" data-t="쓰레기통. 만든 것을 끌어다 버린다"></div><div id="htabs"></div>
 <div id="book"><div id="cover"></div><div id="bk"></div><div id="nav"></div></div><div id="notes"></div><div id="pinned" class="pp"></div>
 <button id="tab" aria-label="책 펴기 / 덮기" data-t="책 펴기 / 덮기 (B)"></button>
 <div id="side"><div id="coin"></div><div id="days"></div><div id="mid"></div><button id="flip"></button>
@@ -39,6 +39,6 @@
 <svg id="dim" width="1600" height="900" viewBox="0 0 1600 900"><mask id="holes"></mask><rect width="1600" height="900" mask="url(#holes)"/></svg><div id="point"></div>
 <div id="hat"><div id="hatpic"></div><div id="bubble"><p></p><i></i></div><button id="skip">건너뛰기</button></div>
 <div id="pop"></div><div id="panel"></div><div id="mark"></div><div id="scene"></div><div id="cut"></div><div id="tip"></div>
-</div>
+<div id="boot">The Spell Cipher<i></i></div></div>
 <script src="lang.js"></script><script src="brush.js"></script><script src="art.js"></script><script src="goods.js"></script><script src="book.js"></script><script src="game.js"></script><script src="cards.js"></script><script src="fac.js"></script><script src="circ.js"></script><script src="cam.js"></script><script src="mood.js"></script><script src="tutor.js"></script>
 </body></html>

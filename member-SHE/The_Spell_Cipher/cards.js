@@ -14,7 +14,7 @@ const CARDS=[
  {id:'signal',n:'빛나는 단색',d:'형광 한 색, 먹 그림'},
  {id:'kraft',n:'골판지',d:'거친 먹 테, 긁은 그림'}];
 let CARDK='plain';
-const TONE={water:'#2f7fc2',leaf:'#3f9a55',stone:'#7d8b93',coal:'#d9682a',
+const TONE={water:'#2f7fc2',leaf:'#3f9a55',stone:'#7d8b93',coal:'#d9432a',
  lamp:'#dda922',ice:'#6bb4d6',pillow:'#6a9a4c',stove:'#c25a3c',knife:'#7d8b93',band:'#d9717f',bell:'#d9a520',jar:'#3f62a8',boots:'#8f6242',compass:'#cfa648',
  tent:'#2f8a80',steam:'#6fa9cf',mandra:'#9a7a3f',moth:'#c9433a',eyeplant:'#3f8a62',newt:'#e0861f',clam:'#8a4a5a',turtle:'#5f9a4a',golem:'#6f7f88',flame:'#d0452e',
  psleep:'#2f63a5',pheat:'#cf3f30',pheal:'#d9717f',pcold:'#4f9fc4',plight:'#dda922',pdark:'#4a4a78',pgo:'#a0683c',pwake:'#df7a2b',psick:'#4c9a50',pback:'#2f7a74'};

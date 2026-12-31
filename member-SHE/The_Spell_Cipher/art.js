@@ -15,7 +15,8 @@ function paint(s,sceneArt){const edge=(w,c)=>{s=s.replace(/class="o"/g,`stroke="
  if(STYLE==='pixel'){edge(3.4,K);return s.replace(HEX,c=>PXMAP[c]||c)}
  return s}
 const FILT={ink:'filter="url(#pen)"',folk:'filter="url(#cray)"',pixel:''};
-const svg=(s,vb='0 0 100 100',x='',sc)=>BRUSH[STYLE]?brushSvg(s,vb,x,sc):`<svg data-a viewBox="${vb}" ${x}><g ${FILT[STYLE]}>${paint(s,sc)}</g></svg>`;
+const svg=(s,vb='0 0 100 100',x='',sc)=>BRUSH[STYLE]?brushSvg(s,vb,x,sc):flatSvg(s,vb,x,sc)||`<svg data-a viewBox="${vb}" ${x}><g ${FILT[STYLE]}>${paint(s,sc)}</g></svg>`;
+function flatSvg(s,vb,x,sc){if(STYLE==='pixel')return '';const key=STYLE+vb+sc+s;let u=brushCache.get(key);if(!u){u=baked(key);if(!u){window.onMiss?.(key,s,vb,sc);return ''}brushCache.set(key,hold(u))}const v=vb.split(' ').map(Number),p=sc===1?0:.3,w=v[2]*p,h=v[3]*p;return `<svg data-a viewBox="${vb}" ${x}><image href="${u}" x="${v[0]-w}" y="${v[1]-h}" width="${v[2]+2*w}" height="${v[3]+2*h}" preserveAspectRatio="none"/></svg>`}
 /* ---------- 그림 도구 ----------
    F 는 테두리가 있는 면(붓 그림체에서는 굵기가 변하는 선, 그늘, 번짐이 붙는다), f 는 먹 덩어리, l 은 선 */
 const SN='#e6b998',HT='#2f6a63',DK='#3a3436',HR='#5a3a2c';
@@ -40,7 +41,7 @@ const ART={
  mush:F(P,'M66 72C68 82 66 90 64 96C70 99 80 99 86 95C83 86 81 80 82 71Z')+F(O,'M56 74C58 62 68 57 76 58C88 59 95 66 94 75C84 79 66 79 56 74Z')+F(P,'M36 54C40 70 33 84 28 95C38 99 53 99 62 95C56 82 54 70 58 54Z')+l(K,1.8,'M41 66C41 74 39 82 37 89M49 66C49 72 50 80 51 86')+F(P,'M9 45C24 55 66 57 85 46C78 58 62 62 46 62C30 62 16 57 9 45Z')+l(K,1.4,'M22 52L28 60M34 54L38 61M47 55L48 62M60 54L57 61M72 51L66 59')+F(R,'M6 44C5 22 24 6 45 5C70 4 89 22 88 45C76 53 60 51 46 53C30 53 16 51 6 44Z')+f(P,'M26 24C31 18 40 21 38 28C35 34 24 33 26 24ZM54 15C60 12 67 16 64 21C60 25 53 21 54 15ZM64 34C70 29 79 32 77 39C73 44 63 42 64 34ZM42 39C47 35 53 38 51 43C47 47 41 44 42 39ZM14 38C17 35 21 37 20 41C18 44 13 42 14 38Z'),
  dand:l(K,3.6,'M48 40C52 58 42 76 50 98')+lf(48,92,-8,.86)+lf(48,90,196,.8)+Array.from({length:17},(_,i)=>{const a=i*.37+.1*Math.sin(i*9),q=25+6*Math.sin(i*4.1),x=48+Math.cos(a)*q,y=33+Math.sin(a)*q;return l(K,1.5,`M48 33L${x} ${y}`)+l(GR,1.5,`M${x} ${y}L${x+7*Math.cos(a-.6)} ${y+7*Math.sin(a-.6)}M${x} ${y}L${x+8*Math.cos(a)} ${y+8*Math.sin(a)}M${x} ${y}L${x+7*Math.cos(a+.6)} ${y+7*Math.sin(a+.6)}`)}).join('')+C(BR,48,33,5.5)+l(K,1.5,'M88 66L84 78M88 66L82 60M88 66L89 57M88 66L95 61M12 70L15 80M12 70L6 66M12 70L12 61M12 70L18 65'),
  stone:F(GR,'M8 84C5 66 18 52 27 38C36 25 54 19 67 26C81 33 93 54 94 73C94 85 86 92 70 92L26 94C15 94 10 91 8 84Z')+l(K,2.2,'M27 39C38 46 43 56 40 72C38 80 41 88 44 92M67 27C61 40 66 51 79 57M40 71C52 75 66 72 79 57C86 64 90 70 93 78')+l(K,1.4,'M52 34L56 30M50 40L58 33M20 70L24 62M18 78L26 66')+f(G,'M12 88C18 82 26 86 32 84C36 88 34 93 28 94L16 94C12 93 11 90 12 88Z'),
- coal:F(DK,'M6 82C4 64 16 52 22 40C32 24 52 18 68 25C84 31 95 52 95 74C94 88 82 93 66 92L24 93C12 92 7 89 6 82Z')+f(O,'M34 86C30 74 40 66 38 54C46 60 48 68 56 62C58 54 55 48 60 41C64 52 72 60 70 74C70 82 66 88 60 89Z')+f(Y,'M44 87C42 78 49 75 50 68C56 72 61 78 58 88Z')+l(GR,2,'M24 44C31 36 40 30 50 29M80 44C85 52 88 60 88 68'),
+ coal:F(R,'M50 97C24 97 10 80 13 60C15 46 25 40 27 25C36 31 41 39 41 48C49 37 53 20 45 3C64 10 75 27 72 45C77 42 80 37 81 30C91 43 93 60 87 74C81 89 68 97 50 97Z')+f(O,'M51 92C33 92 23 81 25 67C26 57 32 53 34 45C40 50 43 57 43 63C52 55 58 43 56 30C67 40 71 52 67 63C71 62 74 59 76 55C81 72 72 92 51 92Z')+f(Y,'M51 90C40 90 34 82 36 73C38 66 43 65 45 58C50 62 52 66 52 70C57 66 60 60 60 54C67 62 70 71 66 79C63 86 58 90 51 90Z')+f(P,'M51 88C45 87 43 82 45 78C47 74 50 74 51 69C56 73 60 78 57 83C56 86 54 88 51 88Z')+l(R,3,'M16 30C13 25 18 21 15 16M88 22C85 17 90 13 87 8'),
  me:null,coin:C(Y,50,50,43)+l(K,2.4,'M22 44C26 26 44 18 60 24M78 54C76 72 60 82 44 78')+F(BR,'M50 34C54 42 60 47 67 50C59 54 54 60 50 67C46 59 41 54 33 50C41 46 46 41 50 34Z')};
 for(const k in PC)ART[k]=vessel(VN[k],PC[k]);
 ART.me=F(Y,'M10 99C12 80 26 71 42 69L61 69C78 71 88 82 91 99Z')+l(K,2.2,'M26 99C27 92 28 88 31 84M76 99C76 93 75 88 72 84')+F(SN,'M27 45C23 43 21 50 25 54C27 57 30 56 31 54ZM73 45C78 42 80 49 76 53C74 56 71 56 70 54Z')+F(SN,'M30 40C28 57 36 70 50 71C65 70 73 57 71 41C71 28 62 21 50 21C38 21 30 28 30 40Z')
@@ -73,8 +74,8 @@ const EFF={pheat:SP.HEAT,pcold:SP['~HEAT'],plight:SP.LIGHT,psleep:F(B,'M56 5C30 
 function hatRaw(m){const c=m==='happy',w=m==='wow',o=m==='talk'||w;
  return F(HT,'M5 98C19 83 44 81 66 84C90 81 113 86 126 101C115 114 90 119 66 118C40 119 13 113 5 98Z')+F(HT,'M29 92C36 71 39 47 56 30C67 15 85 5 105 11C114 15 113 25 104 27C95 23 88 29 91 40C93 57 98 76 105 93C83 103 50 103 29 92Z')+l(K,2.2,'M58 34C64 38 70 38 76 34M88 30C84 27 80 26 75 27M41 66C46 70 47 74 45 78')
  +F(Y,'M69 34L84 31L87 45L72 48Z')+l(K,1.6,'M67 38L72 37M68 44L73 43M75 30L76 35M81 29L82 34M84 37L89 36M85 42L90 41M75 45L76 50M82 44L83 49')+F(R,'M31 84C52 95 84 95 102 84L105 94C84 105 50 105 28 94Z')+F(Y,'M58 87L75 87L76 103L57 103Z')+f(R,'M62 91L71 91L71 99L62 99Z')
- +(c?l(K,3.4,'M44 66C48 58 55 58 59 65M72 64C76 57 84 57 88 63'):C(P,52,63,w?10:8)+C(P,80,61,w?10:8)+ci(K,w?52:54,64,w?3:4)+ci(K,w?80:82,62,w?3:4))+(m==='worry'?l(K,2.6,'M42 52L58 55M74 54L90 49'):'')
- +(o?f(K,'M58 74C64 71 72 71 77 73C77 82 72 86 67 86C62 86 58 82 58 74Z')+f(R,'M62 81C66 78 71 78 74 80C72 85 64 86 62 81Z'):l(K,2.8,m==='worry'?'M58 80C64 75 71 75 77 79':'M56 75C63 82 73 82 80 73'))}
+ +(m==='sly'?f(P,'M43 62H61C61 72 44 73 43 62Z')+f(P,'M71 60H89C89 70 72 71 71 60Z')+ci(K,56,65.5,3.4)+ci(K,84,63.5,3.4)+l(K,3.4,'M41 62L62 61M70 60L91 58'):c?l(K,3.4,'M44 66C48 58 55 58 59 65M72 64C76 57 84 57 88 63'):C(P,52,63,w?10:8)+C(P,80,61,w?10:8)+ci(K,w?52:54,64,w?3:4)+ci(K,w?80:82,62,w?3:4))+(m==='worry'?l(K,2.6,'M42 52L58 55M74 54L90 49'):'')
+ +(o?f(K,'M58 74C64 71 72 71 77 73C77 82 72 86 67 86C62 86 58 82 58 74Z')+f(R,'M62 81C66 78 71 78 74 80C72 85 64 86 62 81Z'):l(K,2.8,m==='worry'?'M58 80C64 75 71 75 77 79':m==='sly'?'M50 76C60 85 78 85 87 70M85 67L90 71':'M56 75C63 82 73 82 80 73'))}
 /* 주민 여섯. 머리 모양, 옷, 몸짓이 모두 다르다. e 는 두 눈 자리 */
 const FOLK=[
  {n:'여우',fur:O,coat:B,e:[47,50,85,48],h:'M26 31C21 14 23 3 30 1C39 8 46 17 51 24C61 20 73 21 82 25C87 16 95 7 103 2C110 9 109 21 103 34C108 47 104 59 94 69C84 81 74 92 66 93C56 92 45 80 35 68C25 58 21 44 26 31Z',
@@ -160,7 +161,7 @@ const SCENE={
 /* ---------- 픽셀 그림체: 작은 캔버스에 찍고 정해진 색으로만 줄인다 (4x4 바둑판 섞기) ---------- */
 const PAL=['#10121e','#2a2438','#4a2c28','#7a4630','#b07040','#e0b040','#f4e8c0','#e8e8e0','#8a90a0','#4a5a78','#26305a','#3858a8','#78a8b8','#488850','#284830','#c8402c','#781c28','#d89888'].map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)));
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>v/16-.47),pxCache=new Map();
-function pixelate(el){if(el.dataset.px)return;const w0=el.clientWidth||+el.getAttribute('width'),h0=el.clientHeight||+el.getAttribute('height');if(!w0||!h0)return;el.dataset.px=1;
+function pixelate(el){if(el.dataset.px||el.closest('.tp'))return;const w0=el.clientWidth||+el.getAttribute('width'),h0=el.clientHeight||+el.getAttribute('height');if(!w0||!h0)return;el.dataset.px=1;
  const flat=!el.hasAttribute('data-a'),full=w0>700,pad=flat||full?0:.25,w=Math.round(w0/2*(1+2*pad)),h=Math.round(h0/2*(1+2*pad)),vb=el.getAttribute('viewBox').split(' ').map(Number),slice=(el.getAttribute('preserveAspectRatio')||'').includes('slice');
  let k=Math[slice?'max':'min'](w0/vb[2],h0/vb[3]);const vw=w0/k,vh=h0/k,vx=vb[0]+(vb[2]-vw)/2-vw*pad,vy=vb[1]+(vb[3]-vh)/2-vh*pad;
  const col=getComputedStyle(el).color,src=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vx} ${vy} ${vw*(1+2*pad)} ${vh*(1+2*pad)}" ${flat?`fill="none" stroke="${col}" stroke-width="13" color="${col}"`:''}>${el.innerHTML}</svg>`;
@@ -180,7 +181,7 @@ function shopRaw(){let s=f(SK,'M0 0H1600V640H0Z')+f('#8fbdd0','M0 380C300 330 70
  s+=F(R,'M-20 -20H1620V34C1580 62 1540 62 1500 36C1460 62 1420 62 1380 36C1340 62 1300 62 1260 36C1220 62 1180 62 1140 36C1100 62 1060 62 1020 36C980 62 940 62 900 36C860 62 820 62 780 36C740 62 700 62 660 36C620 62 580 62 540 36C500 62 460 62 420 36C380 62 340 62 300 36C260 62 220 62 180 36C140 62 100 62 60 36C30 56 0 56 -20 40Z');
  s+=F(BR,'M-20 602C400 598 1100 606 1620 600V920H-20Z')+F('#7a4d33','M-20 596C500 592 1000 600 1620 594V630C1000 634 500 628 -20 632Z');for(let i=0;i<9;i++)s+=l(HR,3,`M${i*190+40} 634C${i*190+44} 720 ${i*190+34} 820 ${i*190+42} 900`);return s}
 const clothCache={};
-function cloth(night,L){if(night&&MOOD!=='none')return moodCloth(L);const ck=[STYLE,night,L.cx,L.cy,L.cr].join();if(clothCache[ck])return clothCache[ck];const [cx,cy,cr]=[L.cx,L.cy,L.cr],wrap=(s,x='')=>`<svg width="1600" height="900" viewBox="0 0 1600 900" ${x}>${s}</svg>`;let out;
+function cloth(night,L){if(night&&MOODON!=='none')return moodCloth(L);const ck=[STYLE,night,L.cx,L.cy,L.cr].join();if(clothCache[ck])return clothCache[ck];const [cx,cy,cr]=[L.cx,L.cy,L.cr],wrap=(s,x='')=>`<svg width="1600" height="900" viewBox="0 0 1600 900" ${x}>${s}</svg>`;let out;
  if(BRUSH[STYLE]){const col=BRUSH[STYLE].chalk;out=night?wrap(brushSvg(deskRaw(),'0 0 1600 900','width="1600" height="900"',3)+circle(col,cx,cy,cr)):wrap(brushSvg(shopRaw(),'0 0 1600 900','width="1600" height="900"',4))}
  else if(STYLE==='ink'){let s='';const r=rng(night?77:31);if(night){s+='<path d="M0 0H1600V900H0Z" fill="#746a5e"/><path d="M0 0H1600V430Q1040 360 0 470Z" fill="#1a1612"/>';
    for(let i=0;i<14;i++){const x=i*118+r()*26,w=30+r()*44;s+=`<path d="M${x} -10L${x-4} 380Q${x-20} 430 ${x-46} 470L${x+w+40} 462Q${x+w+8} 420 ${x+w} -10Z" fill="#746a5e" stroke="#1a1612" stroke-width="3"/>`;for(let j=0;j<22;j++){const a=x+5+r()*(w-8),b=r()*360;s+=`<path d="M${a} ${b}q${r()*6-3} ${14+r()*20} ${r()*4-2} ${26+r()*40}" stroke="#1a1612" stroke-width="1.8" fill="none"/>`}}
@@ -191,6 +192,7 @@ function cloth(night,L){if(night&&MOOD!=='none')return moodCloth(L);const ck=[ST
   out=wrap(`<path d="M0 0H1600V900H0Z" fill="#10121e"/>${s}${night?circle('#78a8b8',cx,cy,cr):'<path d="M0 600h1600v24H0z" fill="#10121e"/>'}`,'data-a')}
  else{const mk=(n,c)=>Array.from({length:n},(_,i)=>{const x=(i*137)%1600,y=630+(i*71)%260;return `<path d="M${x} ${y}l${6+i%5} ${-8-i%4}" stroke="${c}" stroke-width="5"/>`}).join('');
   out=wrap(night?`<g filter="url(#cray)"><path d="M0 760Q800 560 1600 760V900H0Z" fill="#33534a"/>${mk(150,'#0b0d0c')}${circle('#8db3a0',cx,cy,cr)}</g>`:`<g filter="url(#cray)">${Array.from({length:18},(_,i)=>`<path d="M${i*92} 0h84v${50+(i%2)*26}h-28v-18h-28v18h-28z" fill="#33534a"/>`).join('')}<path d="M0 600h1600v300H0z" fill="#8db3a0"/>${mk(180,'#14302a')}</g>`)}
+ if(STYLE==='ink'||STYLE==='folk'){const u=baked(STYLE+'cloth'+night);if(u)out=`<svg width="1600" height="900" viewBox="0 0 1600 900"><image href="${hold(u)}" width="1600" height="900"/></svg>`;else window.onMiss?.(STYLE+'cloth'+night,out)}
  return clothCache[ck]=out}
 
 /* ---------- 솥에서 나온 것 ---------- */
