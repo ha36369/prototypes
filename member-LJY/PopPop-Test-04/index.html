@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#422437"><title>Get to Pop, Corns!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#422437"><meta name="build" content="12"><title>Get to Pop, Corns!</title>
 <style>
 :root{--ink:#422437;--paper:#fff8df;--red:#cf392e;--gold:#ffc653;--mint:#8de3c7;--sub:#855744;--fit:1}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -1270,7 +1270,7 @@ body:has(#wheel11) #mask{background:linear-gradient(180deg,#291632a8,#42193474 5
 .ppShortcuts11 .ppNew11 {background:#b1f0d7}
 @media(max-width:800px){.ppTwo11 {grid-template-columns:1fr}.ppSection11{padding:.55em}.pp11{font-size:16px}.ppShortcuts11 button{min-width:9em}}
 
-</style></head>
+#potWrap #pot{pointer-events:none}#game{cursor:pointer;touch-action:none;user-select:none}</style></head>
 <body>
 <div id="world" aria-hidden="true"></div>
 <div id="mask"></div>
@@ -1354,7 +1354,7 @@ function save(){
   localStorage.setItem(key,JSON.stringify(inShift?{...s,pending07:run,rolling08:rolling06}:s))
  }catch{saved=false}
 }
-function modal(h){d.innerHTML=h;if(!d.open)d.showModal()}
+function modal(h){clearInputs12();d.innerHTML=h;if(!d.open)d.showModal()}
 function panel(t,h){modal('<div class="row" id="closebar"><h2>'+t+'</h2>'+btn('닫기','d.close()')+'</div>'+h)}
 function pauseGame(){panel('잠시 멈춤','화면을 닫으면 이어집니다.'+btn('계속하기','d.close()',false,'primary'))}
 function settings(){panel('설정',btn(sound?'효과음 끄기':'효과음 켜기','s.sound=sound=!sound;save();settings()')+' '+btn('새 게임','confirmReset()')+'<p class="note">'+(saved?'매 단계에서 자동 저장합니다. 새로고침하면 마지막으로 저장된 조리 단계부터 이어집니다.':'현재 저장할 수 없습니다.')+'</p>')}
@@ -1444,7 +1444,7 @@ function ready(){
 function help(){
  const step=(n,t)=>'<h3>'+n+'</h3><p>'+t+'</p>'
  panel('매점 근무 수첩','<div class="manual11">'+step('첫 출근','옥수수와 오일 한 판분이 준비돼 있어요. 재료와 룰렛을 고른 다음 팝콘 만들기를 누르세요. Space로 돌리고 멈출 수도 있어요.')+
- step('룰렛과 핀볼','10초가 지나면 멈춰요. 알의 중심이 걸친 칸이 꽝, 배율 또는 맛을 정해요. 5초 뒤 팝콘이 터지면 A와 D로 아래 막대를 짧게 튕기세요. 핀에 마우스를 올리면 효과를 볼 수 있어요. 핀을 누르면 들어가고 다시 누르면 나와요. 핀 사이를 누르거나 W로 알을 띄워요.')+
+ step('룰렛과 핀볼','옥수수 알이 서로 부딪히며 굴러요. 직접 멈추거나 10초가 지나면 각 알의 중심이 있는 칸으로 판정해요. 5초 뒤 팝콘이 터지면 A와 D로 아래 막대를 짧게 튕기세요. 핀에 마우스를 올리면 효과를 볼 수 있어요. 기계 안에서 마우스 왼쪽 버튼을 누르는 동안 모든 핀이 들어가고, 놓으면 다시 나와요. W 키나 팝 웨이브 버튼으로 알을 띄워요.')+
  step('한 컵 판매하기','쌓인 알이 빨간 선에 닿으면 컵이 오른쪽으로 빠져요. 위의 주문서와 완성 컵을 누른 뒤 금액을 눌러 파세요. 1~4로 주문서를 고르거나 Enter 두 번으로 추천 컵을 팔 수 있어요. 정산은 버튼으로 직접 진행해요.')+
  (s.day>=2?step('아침 발주','둘째 날까지는 룰렛이 하루 1회예요. 옥수수 한 판과 오일 한 판이 있어야 한 번 돌려요. 발주에서 부족한 판 수만큼 구입하세요. 룰렛이나 재료가 먼저 소진되면 마감해요. 남은 재료는 다음 날로 넘어가요. 매장 대여료와 설비비는 하루 한 번만 내요.'):'')+
  (s.day>=3?step('상영작과 수요','셋째 날부터 영화 관객 40명당 한 판씩, 남는 인원도 한 판으로 계산해요. 포스터나 매표소에서 인기 맛과 모양을 확인하세요. 맞춘 컵마다 추가 수당이 붙어요. 추가 대여료는 수당과 팁을 제외한 매출에서 장소별 기준을 넘은 금액에만 붙어요. 초과분 중 처음 5만 원은 60%, 다음 10만 원은 80%, 나머지는 94%예요.'):'')+
@@ -2234,7 +2234,7 @@ function start(){
  if(!s.seed)s.corn[0]--;else useCorn07()
  s.oils11[s.oil]--;s.left11--
  for(const k of aromas())s.stock[k]--
- initBounce09(r);aim09=null
+ initBounce09(r)
  initWheel11(r);s.state='cook';pick=-1;beep(230,.15);render()
 }
 function popWheel11(r,results){
@@ -2253,8 +2253,8 @@ function fieldGuide11(selling,qty){
  }
  const elm=$('hint11')
  if(elm){
-  const msg=selling?(r.blocked11?r.blocked11+' 때문에 멈췄어요. ':'')+(qty?'추천 컵을 선택하고 판매액을 눌러요.':'오른쪽 아래에서 이번 판을 정산하세요.'):
-   (s.day===1?'핀에 마우스를 올려 효과를 보고, 눌러서 넣고 빼요.':s.day>=3?'오늘의 인기　'+film11().desc+'  +'+won(film11().bonus):'핀을 누르면 어두워져요. 다시 누르면 돌아와요.')
+  const msg=heldBoard12===r?'전체 핀 숨김 · 놓으면 복귀':selling?(r.blocked11?r.blocked11+' 때문에 멈췄어요. ':'')+(qty?'추천 컵을 선택하고 판매액을 눌러요.':'오른쪽 아래에서 이번 판을 정산하세요.'):
+   (s.day===1?'왼쪽 버튼을 누르면 모든 핀이 들어가고 놓으면 나와요.':s.day>=3?'오늘의 인기　'+film11().desc+'  +'+won(film11().bonus):'왼쪽 버튼을 누르면 전체 핀이 들어가고 놓으면 나와요.')
   if(elm.textContent!==msg)elm.textContent=msg
  }
 }
@@ -2456,7 +2456,7 @@ const set=(id,text)=>{let el=$(id);if(el._last!==text){el.innerHTML=text;el._las
  }
  const needs=o.vip&&qty&&!topIds.length
  let title=can?won(selected.reduce((v,x)=>v+quote(x,o),0))+' 판매':needs?'다른 주문서를 선택하세요':selling&&!qty?(r.cups?'모두 판매했어요':'완성된 컵이 없어요'):!qty?'완성된 컵 대기 중':auto?'자동 판매 중':o.count+'컵을 고르세요'
- let help=ready?'냄비를 눌러 시작하고 다시 눌러 멈춰요.':r.phase==='spin'?'금색 칸에서 냄비를 누르세요.':r.phase==='retry'?'냄비 아래의 버튼을 선택하세요.':!selling?'핀 사이를 눌러 팝콘을 띄워 보세요.':selling&&!qty?'이번 판 정산을 누르세요.':o.vip?'조건에 맞는 컵만 예약으로 팔 수 있어요.':'위 주문서를 고르고 팔 컵을 선택하세요.'
+ let help=ready?'냄비를 눌러 시작하고 다시 눌러 멈춰요.':r.phase==='spin'?'금색 칸에서 냄비를 누르세요.':r.phase==='retry'?'냄비 아래의 버튼을 선택하세요.':!selling?'핀에 마우스를 올려 효과를 살펴보세요.':selling&&!qty?'이번 판 정산을 누르세요.':o.vip?'조건에 맞는 컵만 예약으로 팔 수 있어요.':'위 주문서를 고르고 팔 컵을 선택하세요.'
  set('service07','<div class="selected07"><b>'+(o.vip?'예약 ':'주문 ')+String(o.id).padStart(2,'0')+'</b><span>'+condition07(o)+' · '+o.count+'컵</span></div><p>'+help+'</p>'+btn(title,'sell()',!can,'primary wide')+(s.lv[5]?btn(s.auto?'자동 판매 켜짐':'자동 판매 꺼짐','toggleSelling()',false,'small wide '+(auto?'mint':'')):''))
  $('finish07').disabled=!selling;$('finish07').textContent=selling?'이번 판 정산 →':'조리 중';fieldGuide11(selling,qty)
  if(selling||s.state==='cook')save()
@@ -2737,7 +2737,7 @@ function buy(k){if(!['settle','market'].includes(s.state)||s.day>=12||!(k>0&&k<s
 
 function nextDay(){
  if(!['settle','farm','market'].includes(s.state)||s.day>=12||s.cash<0)return
- s.day++;s.hard09=false;aim09=null
+ s.day++;s.hard09=false
  s.left11=s.rounds11=demand11()
  s.proc11=s.oilSpent11=s.savedOil11=s.loan11=0
  advanceFarm07()
@@ -3164,7 +3164,7 @@ function step(dt){
   if(r.time-r.fill.at(-1).rest>.145)switchCup(r)
  }else pack(r)
  if(!r.left&&!r.balls.length&&!r.packing.length&&!r.finishing&&!r.slide){
-  s.state='sell';document.body.dataset.mode='sell';r.timer=.48;update()
+  clearInputs12();s.state='sell';document.body.dataset.mode='sell';r.timer=.48;update()
  }
 }
 // Pinball insert. The rail ends, tapered bats and outlet share a single geometry
@@ -3190,19 +3190,39 @@ function flipControl11(side,down){
  a.down=!!down
  return true
 }
-function togglePin11(i){
- const r=run
- if(!playable11(r)||!r.board[i])return false
- const p=r.board[i]
- p.in11=!p.in11
- p.recoil11=r.time+.27
- if(p.in11&&r.life09?.pending?.[i]!=null){
-   delete r.life09.pending[i];r.life09.pressure[i]=2
+const pinTouches12=new Set()
+let heldBoard12=null
+function setPinBank12(r,down,quiet=false){
+ if(!r?.board?.length)return
+ heldBoard12=down?r:null
+ for(const p of r.board){
+   p.in11=down
+   p.recoil11=r.time+.18
  }
- r.toggles11=(r.toggles11||0)+1
- sparkle(p.x,p.y,p.in11?'#ac9ebb':'#ffe982')
- beep(p.in11?254:514,.062)
- return true
+ if(!down){
+   // A kernel passing through a socket when the pin rises can finish crossing.
+   // Keep it out of the collision solver until it first clears that solid core.
+   for(const b of r.balls){
+     if(b.spilled||b.out11)continue
+     b.pass12=null
+     for(let i=0;i<r.board.length;i++){
+       const p=r.board[i],reach=10.6*b.size+(p.type===5?pegRadius08:pinRadius)
+       if((b.x-p.x)**2+(b.y-p.y)**2<=reach*reach)(b.pass12??=[]).push(i)
+     }
+   }
+ }
+ if(!quiet)beep(down?236:512,.055)
+ if(r===run&&s.state==='cook'&&!quiet)fieldGuide11(false,r.full.length)
+}
+function releaseBoard12(quiet=false){
+ pinTouches12.clear()
+ if(heldBoard12)setPinBank12(heldBoard12,false,quiet)
+}
+function clearInputs12(){
+ flipKeys11.clear()
+ for(const a of run?.arms11||[]){a.edge=false;a.down=false}
+ hoverPin11=hoverSide11=-1
+ releaseBoard12()
 }
 function bindFlippers11(){
  if(g.style)g.style.touchAction='none'
@@ -3214,24 +3234,22 @@ function bindFlippers11(){
      const p=run.board[i],dd=(x-p.x)**2+(y-p.y)**2
      if(dd<dist){dist=dd;idx=i}
    }
-   const side=y>=498&&y<=761?(x<480?0:1):-1
-   return {x,y,idx,side}
+   // Only the two flipper pads and bats intercept a press. The rest of the
+   // glass, including the space between pegs, moves the whole pin bank.
+   const dx=x<480?x:960-x
+   const side=y>=510&&y<=633&&dx>=55&&dx<=451?(x<480?0:1):-1
+   return {idx,side}
  }
  function release(key){
+   if(pinTouches12.delete(key)&&!pinTouches12.size)releaseBoard12()
    const old=flipKeys11.get(key)
    if(!old)return
    flipKeys11.delete(key)
-   if(old.r===run&&![...flipKeys11.values()].some(v=>v.r===run&&v.side===old.side))
-      flipControl11(old.side,false)
+   if(old.r===run&&![...flipKeys11.values()].some(v=>v.r===run&&v.side===old.side))flipControl11(old.side,false)
  }
- function clearInputs(){
-   flipKeys11.clear()
-   for(const a of run?.arms11||[]){a.edge=false;a.down=false}
-   hoverPin11=hoverSide11=-1
- }
- // A reloaded snapshot can contain a depressed bat, but its original key
- // or pointer is no longer held by the new page.
- clearInputs()
+ // A page can be restored from an autosave taken during a hold.
+ if(run?.board?.some(p=>p.in11))setPinBank12(run,false,true)
+ clearInputs12()
  window.addEventListener('keydown',e=>{
    if(!playable11(run)||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
    const k=e.code||'Key'+String(e.key).toUpperCase()
@@ -3241,32 +3259,32 @@ function bindFlippers11(){
    if(flipControl11(side,true))flipKeys11.set(k,{r:run,side})
  })
  window.addEventListener('keyup',e=>release(e.code||'Key'+String(e.key).toUpperCase()))
- window.addEventListener('blur',clearInputs)
- document.addEventListener('visibilitychange',clearInputs)
+ for(const name of ['blur','pagehide'])window.addEventListener(name,clearInputs12)
+ document.addEventListener('visibilitychange',clearInputs12)
  g.addEventListener('pointerdown',e=>{
-   if(!playable11(run)||e.button>0)return
-   const {x,y,idx,side}=target(e)
-   if(idx>=0)togglePin11(idx)
-   else if(side>=0){
-     if(flipControl11(side,true)){
-       flipKeys11.set(e.pointerId,{r:run,side})
-       g.setPointerCapture?.(e.pointerId)
-     }
-   }else if(y>=176&&y<498&&x>42&&x<918&&typeof useWave09==='function')useWave09(x,y)
-   else return
+   if(!playable11(run)||e.button!==0)return
+   const {side}=target(e)
+   if(side>=0){
+     if(flipControl11(side,true))flipKeys11.set(e.pointerId,{r:run,side})
+   }else{
+     pinTouches12.add(e.pointerId)
+     if(!heldBoard12)setPinBank12(run,true)
+   }
+   try{g.setPointerCapture?.(e.pointerId)}catch{}
    e.preventDefault()
  })
  g.addEventListener('pointermove',e=>{
+   if(e.pointerType==='mouse'&&!(e.buttons&1))release(e.pointerId)
    if(!playable11(run)&&s.state!=='sell')return
    const hit=target(e);hoverPin11=hit.idx;hoverSide11=hit.side
-   if(hit.idx>=0||hit.side>=0)aim09=null
-   if(g.style)g.style.cursor=s.state==='sell'?(hit.idx>=0?'help':'default'):hit.idx>=0||hit.side>=0?'pointer':'crosshair'
+   if(g.style)g.style.cursor=s.state==='sell'?(hit.idx>=0?'help':'default'):'pointer'
  })
  g.addEventListener('pointerleave',()=>{hoverPin11=hoverSide11=-1})
- for(const name of ['pointercancel','pointerup','lostpointercapture'])g.addEventListener(name,e=>release(e.pointerId))
- window.addEventListener('pointerup',e=>release(e.pointerId))
+ g.addEventListener('lostpointercapture',e=>release(e.pointerId))
+ for(const name of ['pointerup','pointercancel'])window.addEventListener(name,e=>release(e.pointerId),true)
 }
 bindFlippers11()
+
 function moveBat11(a,dt){
  const P=paddle11
  // Completing the upstroke even on a short tap makes keyboard, touch, and
@@ -3311,17 +3329,19 @@ function drawPinCaps11(r,t){
  c.save()
  for(let i=0;i<r.board.length;i++){
    const p=r.board[i],{x,y}=p
+   const u=clamp((p.recoil11-r.time)/.18||0,0,1)
    if(p.in11){
-     circle(x,y,14,'#452b42',1.7,'#825872')
-     circle(x,y,9,'#322639',1.7,'#ad8196')
-     circle(x,y+1,6.4,'#675166')
-     path([x-3.7,y-1.1,x,y+2.2,x+3.7,y-1.1],null,1.7,'#bd9aaa')
+     const radius=8+u*u*4
+     circle(x,y,radius+1,'#482638',1.5,'#99586a')
+     circle(x,y,radius-.5,'#2c1d32',1.2,'#38192b')
+     circle(x,y+1.2,4.4+1.6*u,'#5a4053')
+     path([x-2.8,y-.4,x,y+1.9,x+2.8,y-.4],null,1.5,'#98788c')
    }
-   if(p.recoil11>r.time){
-     const u=(p.recoil11-r.time)/.27
-     c.globalAlpha=u*.87;circle(x,y,9+21*(p.in11?u:1-u),null,2.2,cream);c.globalAlpha=1
+   if(u>0){
+     c.globalAlpha=u*.64;circle(x,y,10+(p.in11?u:1-u)*7,null,1.45,p.in11?'#edc0a3':'#98fbe3');c.globalAlpha=1
    }
-   if(i===hoverPin11&&!d.open){
+
+   if(i===hoverPin11&&!p.in11&&!d.open){
      circle(x,y,17+Math.sin(t*.02),null,2.4,p.in11?'#80f6dc':cream)
    }
  }
@@ -3450,13 +3470,19 @@ function flight07(r,dt){
      b.vx=(b.x<480?1:-1)*Math.abs(b.vx)*.64;b.spin*=.65
    }
    if(b.y<51){b.y=51;b.vy=Math.abs(b.vy)*.65}
-   if(b.y>125&&b.y<575){
+   if(b.pass12?.length){
+     b.pass12=b.pass12.filter(i=>{
+       const p=r.board[i],reach=10.6*b.size+(p.type===5?pegRadius08:pinRadius)
+       return (b.x-p.x)**2+(b.y-p.y)**2<=reach*reach
+     })
+   }
+   if(b.y>125&&b.y<575&&heldBoard12!==r){
      const col=Math.round((b.x-75)/81),row=Math.round((b.y-213)/65)
      const first=Math.max(0,col-1),last=Math.min(10,col+1)
      const start=Math.max(0,row-1)*11,stop=Math.min(4,row+1)*11
      for(let k=start;k<=stop;k+=11)for(let j=k+first;j<=k+last;j++){
        const pin=r.board[j]
-       if(!pin||pin.in11)continue
+       if(!pin||pin.in11||b.pass12?.includes(j))continue
        const dx=b.x-pin.x,dy=b.y-pin.y
        if(Math.abs(dx)>=112||Math.abs(dy)>=93)continue
        // Re-entering a peg after a clean separation can bounce again; the
@@ -4050,7 +4076,7 @@ function launchers09(){
  (found?'<button class="album09" onclick="garden09()">'+icon('dog')+'보물함</button>':'')+
  '<button class="poster09" onclick="tasksPanel09()">'+pennant09(t.festival||t.hard)+'<span><small>'+t.name+(t.festival&&t.hard?' · 도전':'')+'</small><b>'+taskText09(t)+'</b></span><em>›</em></button></div>'
 }
-let aim09=null
+
 function status09(){
  const t=task09(),el=$('venue08'),info='<span><small>'+t.name+(t.festival&&t.hard?' · 도전':'')+(t.ok?' 달성 ✓':'')+'　+'+won(t.reward)+'</small><b>'+taskText09(t,true)+'</b></span>'
  if(s.day>=3&&el._job!==info){
@@ -4067,9 +4093,9 @@ function status09(){
  const w=$('wave09')
  w.hidden=s.state==='sell'
  w.disabled=!active||left<=0
- g.classList.toggle('wind09',!!active&&left>0)
+
  const words=left?'팝 웨이브　'+left+'회':'웨이브 사용 완료'
- const subline=left?'핀 사이를 클릭하거나 W 키':run?.combo09?'공중 콤보 '+run.combo09+'알 · 각 +15%':'다음 판에 다시 쓸 수 있어요'
+ const subline=left?'버튼을 누르거나 W 키':run?.combo09?'공중 콤보 '+run.combo09+'알 · 각 +15%':'다음 판에 다시 쓸 수 있어요'
  if(w._words!==words+subline){
   w._words=words+subline
   w.innerHTML='<b><svg viewBox="0 0 58 44" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M8 14h26a6 6 0 1 0-6-6M3 22h42a7 7 0 1 0-6-7M12 30h19a6 6 0 1 1-6 6"/></svg>'+words+'</b><small>'+subline+'</small>'
@@ -4078,14 +4104,8 @@ function status09(){
 function useWave09(x,y){
  if(d.open||!run||s.state!=='cook')return
  const count=wave09(run,x,y)
- if(count){aim09=null;status09();save()}
+ if(count){status09();save()}
 }
-function pegPoint09(e){
- const rect=g.getBoundingClientRect(),x=(e.clientX-rect.left)*960/rect.width,y=(e.clientY-rect.top)*790/rect.height
- return x>42&&x<918&&y>=176&&y<=567?{x,y}:null
-}
-g.addEventListener('pointermove',e=>{aim09=hoverPin11>=0||hoverSide11>=0?null:pegPoint09(e)})
-g.addEventListener('pointerleave',()=>aim09=null)
 
 function bonus09(){
  if(!run)return s.state==='ready'||prep()?gardenIncome09():0
@@ -4239,8 +4259,7 @@ function lift09(r,x,y,radius,height){
 function wave09(r,x,y){
  if(!r?.life09||d.open||s.state!=='cook'||!['drizzle','tip','drain'].includes(r.phase)||
     r.waves09>=waveLimit09())return 0
- // Button and keyboard target the densest cluster. A pointer is always
- // honoured exactly, with a miss costing nothing.
+ // Both the button and W target the densest cluster.
  if(x==null&&y==null){
    let best=-1
    const active=r.balls.filter(canLift09)
@@ -4269,6 +4288,7 @@ function stepBounce09(r,dt){
  if(!h)return
  if(h.puffs.length)h.puffs=h.puffs.filter(f=>r.time-f.at<f.duration)
  for(const n of h.fizz){
+   if(r.board[n].in11){if(h.pending[n]!=null)h.pending[n]+=dt;continue}
    if(!(h.pending[n]<=r.time))continue
    delete h.pending[n]
    const p=r.board[n]
@@ -4337,6 +4357,7 @@ function drawBounce09(r,board,t=0){
  const beat=(i=0)=>.5+.5*Math.sin(t*.005+i*1.14)
  c.save()
  for(const i of h.stars){
+   if(board[i].in11)continue
    const {x,y}=board[i],lit=!h.spent[i]
    if(lit){
      circle(x,y,14+4*beat(i),'#ffce3836')
@@ -4349,7 +4370,7 @@ function drawBounce09(r,board,t=0){
      circle(x-2.4,y-1.9,1.45,'#fff')
    }else littleStar09(x,y,6.2,'#5c4358')
  }
- if(h.reset!=null){
+ if(h.reset!=null&&!board[h.reset].in11){
    const {x,y}=board[h.reset],remaining=2-(r?.refresh09||0)
    const active=remaining&&h.stars.some(i=>h.spent[i])
    c.save();c.translate(x,y)
@@ -4365,6 +4386,7 @@ function drawBounce09(r,board,t=0){
    for(let n=0;n<2;n++)circle(x+(n-.5)*8,y+16.6,2.95,n<remaining?'#83fce0':'#766075',1.3)
  }
  for(const i of h.fizz){
+   if(board[i].in11)continue
    const {x,y}=board[i],level=h.pressure[i]||0,used=level===3&&h.pending[i]==null
    if(!used){
      circle(x,y,13+beat(i)*5,'#ee77ff33')
@@ -4395,21 +4417,7 @@ function drawBounce09(r,board,t=0){
      const x=b.x-10*b.size,y=b.y-10*b.size
      littleStar09(x,y,4+beat(b.x*.02)*1.6,gold,'#734126',1.05)
    }
-   if(aim09&&!d.open&&s.state==='cook'&&['drizzle','tip','drain'].includes(r.phase)&&r.waves09<waveLimit09()){
-     const {x,y}=aim09
-     if(x>=42&&x<=918&&y>=176&&y<=567){
-       let ready=false
-       for(const b of r.balls)if(canLift09(b)&&(b.x-x)**2+(b.y-y)**2<=waveRadius09**2){
-         ready=true
-         circle(b.x,b.y,b.size*13.3,null,1.55,'#b9ffffa6')
-       }
-       const m=ready?'#a9fbff':'#fff6ddb0'
-       c.setLineDash([8,8]);c.lineDashOffset=-t*.015
-       circle(x,y,waveRadius09,ready?'#65eeff18':'#fff5df08',2.25,m)
-       c.setLineDash([])
-       for(const dy of [1,9])path([x-8,y+dy,x,y+dy-8,x+8,y+dy],null,3.6,m)
-     }
-   }
+
    c.restore()
  }
  c.restore()
@@ -4894,7 +4902,7 @@ function surveyPanel11(){
  const m=film11()
  s.survey11=s.day;save()
  const taste=m.a!=null?'동물 핀에 닿으면 팝콘 모양이 바뀌어요. 컵에 강아지 모양이 가장 많이 남도록 노려 봐요.':
-   m.f===0?'시럽이 안 묻은 팝콘이 많아야 소금맛이 돼요. 시럽 핀을 눌러 길을 잠깐 비워 봐요.':
+   m.f===0?'시럽이 안 묻은 팝콘이 많아야 소금맛이 돼요. 시럽 구간에서 왼쪽 버튼을 꾹 눌러 모든 핀을 잠깐 숨겨 봐요.':
    '캐러멜을 두른 알이 컵에서 가장 넓은 부분을 차지하도록 시럽 핀을 노려 봐요.'
  panel('오늘의 관객 수요 조사','<div class="lcSurvey11">'+lobbyPoster11(m)+'<div><div class="lcSurveyName11">'+m.name+'</div>'+
  '<p>관객 '+m.audience+'명 · 룰렛 <b>'+demand11(s.day)+'회</b></p><div class="lcChoice11">'+cornArt05(m.a||0,m.f||0)+'<b>'+m.desc+'</b></div>'+
@@ -4981,44 +4989,153 @@ function faces11(k=s.wheel11||0){
     return {a,b:i===5?1:start,mult,f,fill,ink,label:f?syr[f]:(mult?'×'+mult:'꽝')}
  })
 }
-function wheelOf11(q,i){
- const grain=q.grains[i],t=q.elapsed
- // The oil changes the coasting velocity relative to the wheel. Equal drag on
- // each lane keeps kernels apart while their radial motion remains visible.
- const a=grain.a+t*grain.coast+Math.sin(t*2.9+grain.lane)*.035
- const d=grain.d+3.6*Math.sin(t*4+grain.a*circle11)
- const theta=a*circle11
- return {x:Math.sin(theta)*d,y:-Math.cos(theta)*d,a,d}
+// A shallow, rotating bowl viewed from above. All distances are in the
+// wheel canvas's own coordinates. Angular velocity is in radians / second.
+const bowl12={hz:120,wall:200,hub:49,stud:9,feedEnd:108,
+ stops:Array.from({length:8},(_,i)=>{const a=(i+.5)*Math.PI/4;return {x:198*Math.sin(a),y:-198*Math.cos(a)}})}
+function wheelOf11(q,i){return q.grains[i]}
+function initWheel11(r){
+ const n=r.num,omega=[1.32,1.02,.78][s.lv[11]]||1.32
+ const q=r.wheelData11={pie:faces11(),angle:0,elapsed:0,review:0,omega,snapshot:0,step12:0,oil12:s.oil,grains:[]}
+ // Kernels leave the chute on alternate sides of the feed. Subsequent
+ // motion consumes no random numbers, including after a reload.
+ const offset=roll06()
+ for(let i=0;i<n;i++){
+   const a=(turn11(offset+i*.618034)-.5)*1.76
+   const r=(n>32?14:15.4)*(.94+roll06()*.12)
+   const d=190-r,theta=-a*.33+(roll06()-.56)*1.1,v=556+roll06()*298
+   q.grains.push({r,x:-Math.cos(a)*d,y:Math.sin(a)*d,vx:v*Math.cos(theta),vy:v*Math.sin(theta),
+     rot:i*3.36+2.6,spin:(roll06()-.5)*28,flash:0,entry:30+Math.round(55*i/n)})
+ }
+ r.phase='spin'
 }
+// Preserve any saved build 11 spin, including an already judged result.
+function upgradeBowl12(q){
+ if(q.step12!=null)return
+ q.step12=Math.floor(q.elapsed*bowl12.hz);q.oil12=s.oil
+ q.grains=q.grains.map((g,i)=>{
+   const a=(g.a+q.elapsed*g.coast+Math.sin(q.elapsed*2.9+g.lane)*.035)*circle11
+   const d=g.d+3.6*Math.sin(q.elapsed*4+g.a*circle11),x=Math.sin(a)*d,y=-Math.cos(a)*d
+   return {r:14,x,y,vx:-y*g.coast*circle11,vy:x*g.coast*circle11,rot:i*3.36+(1+q.elapsed)*7,spin:7,flash:0,entry:-1}
+ })
+}
+// Inward normal and a tangent at each contact. The moving metal transfers
+// angular momentum to the shell. Resting contacts have no restitution.
+function bank12(g,nx,ny,depth,rimSpeed){
+ g.x+=nx*depth;g.y+=ny*depth
+ const approach=g.vx*nx+g.vy*ny
+ if(approach>=0)return
+ const kick=-approach*(approach<-28?1.81:1)
+ const slip=-g.vx*ny+g.vy*nx-g.spin*g.r-rimSpeed
+ const drag=Math.max(-kick*.18,Math.min(kick*.18,-slip/3))
+ g.vx+=nx*kick-ny*drag;g.vy+=ny*kick+nx*drag
+ g.spin-=2*drag/g.r
+ if(approach<-123)g.flash=Math.min(1,-approach/355)
+}
+function limits12(g,omega){
+ let d2=g.x*g.x+g.y*g.y
+ if(d2>155*155)for(const z of bowl12.stops){
+    const x=g.x-z.x,y=g.y-z.y,d=x*x+y*y,limit=g.r+bowl12.stud
+    if(d>=limit*limit)continue
+    const l=Math.sqrt(d)||1
+    bank12(g,x/l,y/l,limit-l,0)
+ }
+ const outer=bowl12.wall-g.r,hub=bowl12.hub+g.r
+ d2=g.x*g.x+g.y*g.y
+ if(d2>outer*outer||d2<hub*hub){
+    const d=Math.sqrt(d2),nx=d?g.x/d:1,ny=d?g.y/d:0
+    if(d>outer)bank12(g,-nx,-ny,d-outer,0)
+    else bank12(g,nx,ny,hub-d,bowl12.hub*omega)
+ }
+}
+function collide12(a,b,dx,dy,d2,gap){
+ const dist=Math.sqrt(d2),nx=dist?dx/dist:1,ny=dist?dy/dist:0
+ const wa=b.r*b.r/(a.r*a.r+b.r*b.r),wb=1-wa
+ const depth=gap-dist
+ a.x-=nx*depth*wa;a.y-=ny*depth*wa
+ b.x+=nx*depth*wb;b.y+=ny*depth*wb
+ const dvx=b.vx-a.vx,dvy=b.vy-a.vy,vn=dvx*nx+dvy*ny
+ if(vn>=0)return
+ const j=-(vn<-18?1.83:1)*vn
+ const slip=-dvx*ny+dvy*nx-a.spin*a.r-b.spin*b.r
+ const k=Math.max(-j*.135,Math.min(j*.135,-slip/3))
+ const x=nx*j-ny*k,y=ny*j+nx*k
+ a.vx-=x*wa;a.vy-=y*wa;b.vx+=x*wb;b.vy+=y*wb
+ a.spin-=2*wa*k/a.r;b.spin-=2*wb*k/b.r
+ if(vn<-125)a.flash=b.flash=Math.min(1,-vn/480)
+}
+function stepBowl12(q,brake=false){
+ const dt=1/bowl12.hz,step=++q.step12,grains=q.grains
+ const omega=brake?0:circle11*q.omega*(1-Math.exp(-8*step*dt))
+ const grip=[1.43,1.32,1.20,1.08][q.oil12]||1.43
+ let count=0
+ for(const g of grains){
+   if(g.entry>step)break
+   count++
+   // The rotating floor pulls sideways. The sloping outer lip pushes
+   // back toward the hub; the whole pan is tipped slightly toward us.
+   const slope=5+Math.max(0,g.x*g.x+g.y*g.y-20600)*.00105
+   const ax=-slope*g.x-grip*omega*g.y*.59-(grip+.36)*g.vx
+   const ay=196-slope*g.y+grip*omega*g.x*.59-(grip+.36)*g.vy
+   g.vx+=ax*dt;g.vy+=ay*dt
+   const speed2=g.vx*g.vx+g.vy*g.vy
+   if(speed2>980*980){const f=980/Math.sqrt(speed2);g.vx*=f;g.vy*=f}
+   g.x+=g.vx*dt;g.y+=g.vy*dt
+   g.spin+=(omega-g.spin)*dt*1.5
+   g.spin=Math.min(35,Math.max(-35,g.spin))
+   g.rot+=dt*g.spin
+   g.flash=Math.max(0,g.flash-dt*8)
+ }
+ // Non-penetration passes also separate kernels that entered together.
+ for(let pass=0;pass<4;pass++){
+   let push=false
+   for(let i=0;i<count;i++){
+     const a=grains[i]
+     for(let j=i+1;j<count;j++){
+       const b=grains[j],gap=a.r+b.r,x=b.x-a.x
+       if(x>gap||x< -gap)continue
+       const y=b.y-a.y,d2=x*x+y*y
+       if(d2>=gap*gap)continue
+       if(d2<(gap-.02)**2)push=true
+       collide12(a,b,x,y,d2,gap)
+     }
+     limits12(a,omega)
+   }
+   if(!push&&pass>0)break
+ }
+}
+function advanceBowl12(q){
+ const target=Math.floor(q.elapsed*bowl12.hz+1e-7)
+ while(q.step12<target)stepBowl12(q)
+}
+// On an immediate stop, brake the plate at once. Let the last grains
+// actually fall in before scoring. Replay their short coast under the
+// countdown so the saved result and the visible positions always agree.
+function finishFeed12(q){
+ if(q.step12>=bowl12.feedEnd||q.grains[0]?.entry<0)return
+ q.coast12=(bowl12.feedEnd-q.step12)/bowl12.hz
+ const path=q.runout12={start:q.step12,frames:[]}
+ const snap=()=>path.frames.push(q.grains.map(g=>[g.x,g.y,g.rot]))
+ snap()
+ while(q.step12<bowl12.feedEnd){
+   stepBowl12(q,true)
+   if((q.step12-path.start)%3===0||q.step12===bowl12.feedEnd)snap()
+ }
+}
+function rollingPose12(q,g,i,step){
+ const h=q.runout12
+ if(!h||step>=bowl12.feedEnd)return g
+ const k=Math.floor((step-h.start)/3),start=h.start+3*k
+ const a=h.frames[k][i],b=h.frames[k+1][i],mix=(step-start)/Math.min(3,bowl12.feedEnd-start)
+ return {x:a[0]+(b[0]-a[0])*mix,y:a[1]+(b[1]-a[1])*mix,rot:a[2]+(b[2]-a[2])*mix}
+}
+
+
 function faceAt11(q,point){
  const a=turn11(Math.atan2(point.x,-point.y)/circle11-q.angle)
  return q.pie.find(v=>a<v.b)||q.pie.at(-1)
 }
-function initWheel11(r){
- const n=r.num,lanes=Math.max(2,Math.min(5,Math.ceil(n/14)))
- const grains=[],omega=[1.32,1.02,.78][s.lv[11]]||1.32
- const q=r.wheelData11={pie:faces11(),angle:0,elapsed:0,review:0,omega,grains,snapshot:0}
- // Distribute kernels on concentric lanes. Jitter is generated just once so
- // saving and reloading doesn't reroll any kernel centres.
- let left=n
- for(let j=0;j<lanes;j++){
-   const radius=lanes===2?102+j*64:70+j*115/(lanes-1)
-   const count=j===lanes-1?left:Math.max(1,Math.round(left*(j+2)/((lanes-j)*(j+2+lanes+1)/2)))
-   const off=roll06(),drift=(.11+.028*(lanes-j)+roll06()*.072)*(1-.08*s.oil)
-   const coast=omega*drift
-   for(let m=0;m<count;m++){
-     const a=off+(m+.19*(roll06()-.5))/count
-     grains.push({a,d:radius+5*(roll06()-.5),coast,lane:j})
-   }
-   left-=count
- }
- // Shuffle the order of entry only, not the result. It is still completely
- // determined by the current wheel angle and the centre of each grain.
- for(let i=n-1;i>0;i--){
-    const j=Math.floor(roll06()*(i+1));[grains[i],grains[j]]=[grains[j],grains[i]]
- }
- r.phase='spin'
-}
+
 function wheelScreen11(){
  return s.state==='ready'||s.state==='cook'&&run&&['spin','review11'].includes(run.phase)
 }
@@ -5026,8 +5143,7 @@ function stopWheel11(r){
  if(!r||r.phase!=='spin'||!r.wheelData11)return
  const q=r.wheelData11
  r.phase='review11'
- // If stopped during the pour, the remaining kernels coast to their landing
- // marks on the stationary plate before starting the visible five-second count.
+ finishFeed12(q)
  q.results=q.grains.map((_,i)=>{
    const {mult,f}=faceAt11(q,wheelOf11(q,i));return {mult,f}
  })
@@ -5042,6 +5158,7 @@ function tickWheel11(r,dt){
  if(r.phase==='spin'){
    const old=q.elapsed
    q.elapsed=Math.min(10,old+dt)
+   advanceBowl12(q)
    const t=q.elapsed
    // An accelerating axle, with no dependence on the faster pinball options.
    q.angle=q.omega*(t-.125*(1-Math.exp(-8*t)))
@@ -5053,6 +5170,7 @@ function tickWheel11(r,dt){
    if(q.review>=5-1e-8){skipWheel11(r);return}
    if(Math.floor(q.review)!==Math.floor(old))beep(450+q.review*60,.06)
  }else return
+ if(q.runout12&&(q.review*bowl12.hz+q.runout12.start)>=bowl12.feedEnd)delete q.runout12
  const elapsed=Math.floor(q.elapsed+q.review)
  if(elapsed>q.snapshot){q.snapshot=elapsed;save()}
 }
@@ -5146,7 +5264,7 @@ function rouletteHTML11(){
  const top=ready?galleryWheel11('wheel11',5,s.wheels11||2)+'<strong id="rwModel11">'+wheelModels11[x].name+'</strong>':
   '<div class="rwCount11"><b id="rwSeconds11">'+(review?5:10)+'</b><span>'+(review?'초 뒤 팝!':'초 뒤 자동 정지')+'</span><div><i id="rwGauge11"></i></div></div>'
  let hint=!valid?'옥수수와 오일의 남은 재고를 확인해 주세요.':s.day===1?'첫날은 한 판만 만들어요. 위에서 룰렛을 고른 뒤 팝콘을 만들어 보세요.':s.day===2?'둘째 날도 한 판만 만들어요. 오늘 발주한 옥수수와 오일을 골라 보세요.':'알의 중심이 멈춘 칸에서 배율과 맛이 정해져요.'
- if(!ready)hint=review?'각 알에 칸의 배율이나 맛이 적용돼요. 꽝은 덜 익은 옥수수가 돼요.':'두 배와 세 배 칸에 알이 모일 때 멈춰 보세요!'
+ if(!ready)hint=review?'각 알에 칸의 배율이나 맛이 적용돼요. 꽝은 덜 익은 옥수수가 돼요.':'굴러가는 알이 두 배와 세 배 칸에 모일 때 멈춰 보세요!'
  const cta=ready?'팝콘 만들기':review?'바로 터뜨리기':'멈추기'
  return '<div id="wheel11" data-phase="'+phase+'">'+
    '<div class="rwInfo11"><span>'+icon('sun')+s.day+'일차</span><b>남은 룰렛 '+s.left11+' / '+s.rounds11+'</b></div>'+
@@ -5329,20 +5447,52 @@ function drawWheel11(t=0){
  rim(48,gold,ink,5);rim(37,enamel,'#ab492e',2)
  p.save();p.rotate(angle);star(0,0,29,'#ffdc45','#823232',2.5);p.restore()
  arc(0,0,267,3.4,4.77,'#fff9cc69',4)
- const elapsed=ready?0:q.elapsed,drain=ready?0:q.review
- // Radial lattice keeps even the largest portion distinguishable in the bowl.
+ // Keep the multiplier labels outside the playing surface. Raised bronze
+ // studs on the inner lip sit at their actual collision coordinates.
+ disk(0,0,bowl12.wall,'#ffefc011','#63324588',5)
+ arc(0,0,bowl12.wall-3,3.1,5.9,'#fffbd4bd',3)
+ for(const z of bowl12.stops){
+   disk(z.x,z.y+2,bowl12.stud+1,'#60314599')
+   disk(z.x,z.y,bowl12.stud,'#e89738',ink,2.5)
+   disk(z.x-1,z.y-2,5,'#ffd865');disk(z.x-2,z.y-4,2.5,'#fff6cb')
+ }
+ const step=ready?0:q.runout12?Math.min(bowl12.feedEnd,q.runout12.start+q.review*bowl12.hz):q.step12
+ const coasting=!!q?.runout12&&step<bowl12.feedEnd
+ const drain=ready?0:Math.max(0,q.review-(q.coast12||0))
+ if(review){
+   const stats=surface.parentElement?.querySelector?.('.rwStats11')
+   if(stats)stats.style.visibility=coasting?'hidden':'visible'
+ }
  const n=Math.max(full,1),scale=Math.min(1.47,5.7/Math.sqrt(n))
  const count=ready&&s.corn[s.seed]<=0?0:full
  for(let i=0;i<count;i++){
    const a=2.4*i,d=106*Math.sqrt((i+.35)/n)
-   const bx=-586+Math.sin(a)*d,by=Math.cos(a)*d
-   const phase=ready?0:rub((elapsed+drain-.42*i/n)/.42)
+   const bx=-586+Math.sin(a)*d,by=Math.cos(a)*d,g=q?.grains[i]
+   const phase=ready?0:rub((step-g.entry+30)/30)
    if(!phase){corn(bx,by,i*3.36,scale);continue}
-   const b=wheelOf11(q,i),eff=phase*phase*(3-2*phase)
-   const first=smooth(phase*3.6)
-   const x=bx+(b.x-bx)*eff
-   const y=by*(1-first)+b.y*eff*eff+(1-eff)*Math.sin(i*14+clock*12)*8
-   const hit=review&&phase===1?faceAt11(q,b):null
+   const b=rollingPose12(q,g,i,step)
+   const eff=phase*phase*(3-2*phase)
+   // Draw the short feed over the glass, then use physics coordinates directly.
+   const x=phase===1?b.x:bx+(b.x-bx)*eff
+   const y=phase===1?b.y:by*(1-smooth(phase*2.3))+b.y*eff*eff
+   const hit=review&&!coasting?faceAt11(q,b):null
+   const size=g.r/14.6
+   const angle12=phase===1?b.rot:i*3.36+phase*2.6
+   if(!review&&phase===1){
+     const v=Math.hypot(g.vx,g.vy)
+     if(v>280){
+       p.beginPath();p.moveTo(x,y);p.lineTo(x-g.vx*.039,y-g.vy*.039)
+       end(null,'#fffbd073',g.r*.69)
+     }
+     if(g.flash>.02){
+       p.globalAlpha=g.flash*.8
+       disk(x,y,g.r+5*(1-g.flash),null,'#fff8c3',2.3)
+       p.globalAlpha=1
+     }
+   }
+   disk(x+1.4,y+4,g.r*.96,'#53243d42')
+
+
    let ring=0
    if(hit){
       const pulse=rub((drain-(i%5)*.07)/.72),heat=rub((drain-3.8)/1.2)
@@ -5358,7 +5508,7 @@ function drawWheel11(t=0){
       if(hit.mult===3||hit.f)star(x+12,y-14,3+shimmer*4+ring*7,'#ffffe4','#9a542f',1.8)
       ring+=Math.sin(drain*24+i)*.38*heat
    }
-   corn(x,y,i*3.36+(q.elapsed+phase)*7+ring*.26,scale+(Math.min(1.14,scale)-scale)*eff+ring*.23,hit)
+   corn(x,y,angle12+ring*.26,scale+(size-scale)*eff+ring*.23,hit)
  }
  p.restore()
 }
@@ -5394,7 +5544,7 @@ function pinHover11(r){
  const el=$('pinTip11'),i=hoverPin11
  if(!el)return
  const edit=playable11(r)
- if(!r?.board[i]||d.open||(!edit&&s.state!=='sell')||document.hidden){
+ if(!r?.board[i]||heldBoard12||d.open||(!edit&&s.state!=='sell')||document.hidden){
     if(!el.hidden)el.hidden=true
     lastTip11=''
     return
@@ -5409,11 +5559,12 @@ function pinHover11(r){
  el.style.bottom=(stage.bottom-board.top-(p.y-30)/790*board.height)*unit+'px'
  el.style.setProperty('--tip-offset',(p.x-mid)/3.8+'%')
  el.style.setProperty('--tip-accent',color)
- el.innerHTML='<div><i></i><b>'+name+'</b><strong>'+tag+'</strong></div><p>'+desc+'</p><small>'+(p.in11?'비활성 · 알 통과':'활성')+(edit?'　클릭해서 '+(p.in11?'핀 꺼내기':'핀 넣기'):'　이번 판 종료')+'</small>'
+ el.innerHTML='<div><i></i><b>'+name+'</b><strong>'+tag+'</strong></div><p>'+desc+'</p><small>'+(edit?'왼쪽 버튼을 누르는 동안 모든 핀이 들어가요':'이번 판 종료')+'</small>'
  el.hidden=false
 }
 
 
+if(run?.wheelData11)upgradeBowl12(run.wheelData11)
 render();requestAnimationFrame(frame)
 
 </script></body></html>
